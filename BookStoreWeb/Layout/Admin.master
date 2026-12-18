@@ -1,0 +1,49 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Admin.master.cs" Inherits="AdminMaster" %>
+<!DOCTYPE html>
+<%-- Trang mau cho khu quan tri /admin/* (R13). Moi trang dung master nay phai ke thua AdminPage. --%>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quản trị – Nhà Sách SGK</title>
+    <link rel="icon" href="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" type="image/svg+xml" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= Format.Asset("~/Layout/tokens.css") %>" />
+    <link rel="stylesheet" href="<%= Format.Asset("~/Layout/Style.css") %>" />
+    <link rel="stylesheet" href="<%= Format.Asset("~/Layout/Admin.css") %>" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body class="admin">
+<form id="form1" runat="server">
+    <aside class="admin-side">
+        <a class="admin-side__logo" href="<%= ResolveUrl("~/admin/Default.aspx") %>">
+            <img src="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" alt="" width="34" /><span>Quản trị<br /><b>Nhà Sách SGK</b></span>
+        </a>
+        <nav class="admin-nav" aria-label="Quản trị">
+            <%= RenderNav() %>
+        </nav>
+        <div class="admin-side__foot">
+            <a href="<%= ResolveUrl("~/") %>" target="_blank" rel="noopener">↗ Xem cửa hàng</a>
+        </div>
+    </aside>
+
+    <div class="admin-main">
+        <header class="admin-top">
+            <h1 class="admin-top__title"><asp:ContentPlaceHolder ID="pageTitle" runat="server" /></h1>
+            <div class="admin-top__user">
+                <span class="user-menu__avatar" aria-hidden="true"><%: Initial %></span>
+                <span><%: UserName %></span>
+                <asp:LinkButton ID="lnkLogout" runat="server" CssClass="btn btn--ghost btn--sm" OnClick="lnkLogout_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+            </div>
+        </header>
+        <main class="admin-content">
+            <asp:ContentPlaceHolder ID="main" runat="server" />
+        </main>
+    </div>
+
+    <span data-flash hidden><asp:Literal ID="litFlash" runat="server" /></span>
+    <script src="<%= Format.Asset("~/Layout/js/admin.js") %>"></script>
+    <asp:ContentPlaceHolder ID="scripts" runat="server" />
+</form>
+</body>
+</html>

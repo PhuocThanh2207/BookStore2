@@ -1,0 +1,72 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "0. Database", "0. Database", "{D0000000-0000-4000-8000-0000000000DB}"
+	ProjectSection(SolutionItems) = preProject
+		Database\BOOKSTORE.sql = Database\BOOKSTORE.sql
+		Database\DanhMucSGK.csv = Database\DanhMucSGK.csv
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "5. Tai lieu", "5. Tai lieu", "{D0000005-0000-4000-8000-0000000000D5}"
+	ProjectSection(SolutionItems) = preProject
+		DESIGN_SYSTEM.md = DESIGN_SYSTEM.md
+		HUONG_DAN.md = HUONG_DAN.md
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.Domain", "BookStore.Domain\BookStore.Domain.csproj", "{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BookStore.Application", "BookStore.Application\BookStore.Application.csproj", "{E24A831F-3038-4BE3-BE61-1976361B4BE3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataAccess", "DataAccess\DataAccess.csproj", "{58A9654A-9122-4484-9E2D-4378A2FD0B99}"
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "BookStoreWeb", "BookStoreWeb\", "{C21B4985-0DA7-4ECF-87AA-3B3276853729}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.8"
+		ProjectReferences = "{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}|BookStore.Domain.dll;{E24A831F-3038-4BE3-BE61-1976361B4BE3}|BookStore.Application.dll;{58A9654A-9122-4484-9E2D-4378A2FD0B99}|DataAccess.dll;"
+		Debug.AspNetCompiler.VirtualPath = "/BookStoreWeb"
+		Debug.AspNetCompiler.PhysicalPath = "BookStoreWeb\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\BookStoreWeb\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/BookStoreWeb"
+		Release.AspNetCompiler.PhysicalPath = "BookStoreWeb\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\BookStoreWeb\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "8086"
+		SlnRelativePath = "BookStoreWeb\"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{69EE4B28-FC9A-4464-82F1-24EE7A80C65B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E24A831F-3038-4BE3-BE61-1976361B4BE3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E24A831F-3038-4BE3-BE61-1976361B4BE3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E24A831F-3038-4BE3-BE61-1976361B4BE3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E24A831F-3038-4BE3-BE61-1976361B4BE3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{58A9654A-9122-4484-9E2D-4378A2FD0B99}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{58A9654A-9122-4484-9E2D-4378A2FD0B99}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{58A9654A-9122-4484-9E2D-4378A2FD0B99}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{58A9654A-9122-4484-9E2D-4378A2FD0B99}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C21B4985-0DA7-4ECF-87AA-3B3276853729}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C21B4985-0DA7-4ECF-87AA-3B3276853729}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C21B4985-0DA7-4ECF-87AA-3B3276853729}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{C21B4985-0DA7-4ECF-87AA-3B3276853729}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Design system – Nhà Sách Giáo Khoa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet" />
+<link rel="stylesheet" href="Layout/tokens.css" />
+<link rel="stylesheet" href="Layout/Style.css" />
+<style>
+    /* Chi dung cho trang style guide */
+    .sg-hero { background: linear-gradient(135deg, var(--c-leaf-50), var(--c-sun-100) 60%, var(--c-coral-50)); border-bottom: 1px solid var(--c-line); overflow: hidden; }
+    .sg-hero__in { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--sp-8); padding: var(--sp-14) var(--sp-5); }
+    .sg-hero h1 mark { background: none; color: var(--c-primary); }
+    .sg-hero__art { position: relative; height: 300px; }
+    .sg-hero__art .book3d { position: absolute; }
+    .sg-hero__art .b1 { left: 4%;  top: 40px; transform: rotate(-8deg); }
+    .sg-hero__art .b2 { left: 30%; top: 0; z-index: 2; }
+    .sg-hero__art .b3 { left: 60%; top: 50px; transform: rotate(7deg); }
+    .sg-sec { padding: var(--sp-10) 0; border-bottom: 1px dashed var(--c-line-2); }
+    .sg-sec > h2 { display: flex; align-items: baseline; gap: var(--sp-3); }
+    .sg-sec > h2 small { font-size: var(--fs-sm); font-weight: var(--fw-medium); color: var(--c-mute); }
+    .sg-row { display: flex; flex-wrap: wrap; gap: var(--sp-3); align-items: center; margin-bottom: var(--sp-4); }
+    .sg-ramp { display: grid; grid-template-columns: 140px repeat(7, 1fr); gap: var(--sp-2); align-items: stretch; margin-bottom: var(--sp-2); }
+    .sg-ramp > b { align-self: center; font-size: var(--fs-sm); }
+    .sw { height: 64px; border-radius: var(--r-md); padding: var(--sp-2); font: 600 11px/1.3 var(--font-mono); display: flex; flex-direction: column; justify-content: flex-end; border: 1px solid rgba(0,0,0,.05); }
+    .sw.dk { color: #fff; }
+    .sg-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+    .sg-type div { display: flex; align-items: baseline; gap: var(--sp-4); padding: var(--sp-2) 0; border-bottom: 1px solid var(--c-line); }
+    .sg-type code { width: 120px; flex: 0 0 120px; font-size: var(--fs-xs); color: var(--c-mute); }
+    .sg-box { width: 88px; height: 88px; background: var(--c-surface); border: 1px solid var(--c-line); display: grid; place-items: center; font: 11px var(--font-mono); color: var(--c-mute); }
+    .sg-space { display: flex; align-items: flex-end; gap: var(--sp-3); }
+    .sg-space span { display: block; background: var(--c-leaf-300); border-radius: 2px; }
+    .sg-space figure { margin: 0; text-align: center; font: 11px var(--font-mono); color: var(--c-mute); }
+    @media (max-width: 860px) {
+        .sg-hero__in, .sg-grid2 { grid-template-columns: 1fr; }
+        .sg-ramp { grid-template-columns: 90px repeat(7, 1fr); }
+        .sg-hero__art { height: 250px; max-width: 520px; }
+        .sg-hero__art .book3d--lg .book3d__cover { width: 150px; }
+    }
+</style>
+</head>
+<body>
+
+<!-- ===== Thanh tren ===== -->
+<header class="topbar">
+    <div class="container topbar__in">
+        <a class="logo" href="#"><span class="logo__mark"><img src="Layout/img/cu-bong.svg" alt="" width="30" /></span>Nhà Sách <b>SGK</b></a>
+        <nav class="nav"><a class="active" href="#">Trang chủ</a><a href="#">Tiểu học</a><a href="#">THCS</a><a href="#">THPT</a></nav>
+        <form class="search" onsubmit="return false"><span aria-hidden="true">🔎</span><input type="text" placeholder="Tìm sách theo tên, lớp…" aria-label="Tìm sách" /><button class="btn btn--primary btn--sm">Tìm</button></form>
+        <a class="btn btn--ghost btn--sm" href="#">🛒 Giỏ <span class="badge-count">3</span></a>
+        <a class="btn btn--secondary btn--sm" href="#">Đăng nhập</a>
+    </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="sg-hero">
+    <div class="container sg-hero__in">
+        <div>
+            <span class="chip chip--new">Design system v1</span>
+            <h1 style="margin-top:var(--sp-4)">Cả bộ <mark>sách giáo khoa</mark><br />trong một cú nhấp</h1>
+            <p class="muted" style="font-size:var(--fs-lg)">Bảng màu xanh lá bìa vở, vàng mỏ cú và cam “mua ngay” trên nền màu giấy. Tươi vui cho học sinh, đủ tin cậy cho phụ huynh.</p>
+            <div class="sg-row"><a class="btn btn--cta btn--lg" href="#">Mua sách lớp 1</a><a class="btn btn--secondary btn--lg" href="#">Xem theo cấp học</a></div>
+        </div>
+        <div class="sg-hero__art">
+            <div class="book3d book3d--lg b1"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_1_1t1.jpg" alt="Tiếng Việt 1" /></div></div>
+            <div class="book3d book3d--lg b2"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_6_2t1.jpg" alt="Toán 6" /></div></div>
+            <div class="book3d book3d--lg b3"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_12_17.jpg" alt="Vật lí 12" /></div></div>
+        </div>
+    </div>
+</section>
+
+<main class="container">
+
+<!-- ===== 1. Mau ===== -->
+<section class="sg-sec">
+    <h2>1. Màu sắc <small>tokens.css · các cặp chữ/nền đều đạt WCAG AA (≥ 4.5:1)</small></h2>
+    <div class="sg-ramp"><b>Leaf · chính</b>
+        <div class="sw" style="background:var(--c-leaf-50)">50</div><div class="sw" style="background:var(--c-leaf-100)">100</div><div class="sw" style="background:var(--c-leaf-300)">300</div><div class="sw dk" style="background:var(--c-leaf-500)">500</div><div class="sw dk" style="background:var(--c-leaf-600)">600 ★</div><div class="sw dk" style="background:var(--c-leaf-700)">700</div><div class="sw dk" style="background:var(--c-leaf-800)">800</div></div>
+    <div class="sg-ramp"><b>Sun · nhấn</b>
+        <div class="sw" style="background:var(--c-sun-50)">50</div><div class="sw" style="background:var(--c-sun-100)">100</div><div class="sw" style="background:var(--c-sun-300)">300</div><div class="sw" style="background:var(--c-sun-400)">400 ★</div><div class="sw dk" style="background:var(--c-sun-700)">700</div><div></div><div></div></div>
+    <div class="sg-ramp"><b>Coral · mua</b>
+        <div class="sw" style="background:var(--c-coral-50)">50</div><div class="sw" style="background:var(--c-coral-400)">400</div><div class="sw dk" style="background:var(--c-coral-600)">600 ★</div><div class="sw dk" style="background:var(--c-coral-700)">700</div><div></div><div></div><div></div></div>
+    <div class="sg-ramp"><b>Sky · Grape</b>
+        <div class="sw" style="background:var(--c-sky-50)">sky 50</div><div class="sw dk" style="background:var(--c-sky-600)">sky 600</div><div class="sw" style="background:var(--c-grape-50)">grape 50</div><div class="sw dk" style="background:var(--c-grape-600)">grape 600</div><div></div><div></div><div></div></div>
+    <div class="sg-ramp"><b>Owl · Cú Bông</b>
+        <div class="sw" style="background:var(--c-owl-belly)">belly</div><div class="sw" style="background:var(--c-owl-300)">300</div><div class="sw dk" style="background:var(--c-owl-500)">500</div><div class="sw dk" style="background:var(--c-owl-700)">700</div><div class="sw dk" style="background:var(--c-owl-900)">900</div><div></div><div></div></div>
+    <div class="sg-ramp"><b>Trung tính</b>
+        <div class="sw" style="background:var(--c-paper)">paper</div><div class="sw" style="background:var(--c-surface)">surface</div><div class="sw" style="background:var(--c-sunken)">sunken</div><div class="sw" style="background:var(--c-line)">line</div><div class="sw dk" style="background:var(--c-mute)">mute</div><div class="sw dk" style="background:var(--c-ink-2)">ink-2</div><div class="sw dk" style="background:var(--c-ink)">ink</div></div>
+    <p class="muted" style="margin-top:var(--sp-4)">★ = mức dùng nhiều nhất. Không đặt chữ trên Sun-400 trừ chữ đậm màu tối; Coral-400 chỉ để trang trí.</p>
+    <h3 style="margin-top:var(--sp-6)">Màu theo cấp học</h3>
+    <div class="sg-row"><span class="chip chip--th">Tiểu học · Lớp 1–5</span><span class="chip chip--thcs">THCS · Lớp 6–9</span><span class="chip chip--thpt">THPT · Lớp 10–12</span><span class="chip chip--new">Mới</span><span class="chip">Mặc định</span></div>
+</section>
+
+<!-- ===== 2. Chu ===== -->
+<section class="sg-sec">
+    <h2>2. Chữ <small>Be Vietnam Pro (hỗ trợ đầy đủ dấu tiếng Việt), dự phòng Segoe UI</small></h2>
+    <div class="sg-type">
+        <div><code>5xl · 48 / 800</code><span style="font-size:var(--fs-5xl);font-weight:800;line-height:1.1">Sách giáo khoa</span></div>
+        <div><code>4xl · 38 / 800 h1</code><span style="font-size:var(--fs-4xl);font-weight:800">Lớp 6 – Trung học cơ sở</span></div>
+        <div><code>3xl · 30 / 700 h2</code><span style="font-size:var(--fs-3xl);font-weight:700">Sách mới cập nhật</span></div>
+        <div><code>xl · 20 / 700 h3</code><span style="font-size:var(--fs-xl);font-weight:700">Ngữ văn 9 – Tập một</span></div>
+        <div><code>md · 16 / 400 body</code><span>Đủ bộ sách theo chương trình, giao tận nhà, thanh toán khi nhận hàng hoặc qua VNPay.</span></div>
+        <div><code>sm · 14 / 600 nhãn</code><span style="font-size:var(--fs-sm);font-weight:600">Tên đăng nhập</span></div>
+        <div><code>xs · 12 / 400 phụ</code><span style="font-size:var(--fs-xs)" class="muted">Cập nhật lúc 08:30 · 1.204 lượt xem</span></div>
+    </div>
+</section>
+
+<!-- ===== 3. Khoang cach, bo goc, bong ===== -->
+<section class="sg-sec">
+    <h2>3. Khoảng cách · Bo góc · Đổ bóng</h2>
+    <div class="sg-grid2">
+        <div class="sg-space">
+            <figure><span style="width:4px;height:4px"></span>4</figure><figure><span style="width:8px;height:8px"></span>8</figure><figure><span style="width:12px;height:12px"></span>12</figure>
+            <figure><span style="width:16px;height:16px"></span>16</figure><figure><span style="width:24px;height:24px"></span>24</figure><figure><span style="width:32px;height:32px"></span>32</figure>
+            <figure><span style="width:40px;height:40px"></span>40</figure><figure><span style="width:56px;height:56px"></span>56</figure><figure><span style="width:72px;height:72px"></span>72</figure>
+        </div>
+        <div class="sg-row">
+            <div class="sg-box" style="border-radius:var(--r-sm)">r-sm 6</div><div class="sg-box" style="border-radius:var(--r-md)">r-md 10</div>
+            <div class="sg-box" style="border-radius:var(--r-lg)">r-lg 14</div><div class="sg-box" style="border-radius:var(--r-xl)">r-xl 20</div>
+        </div>
+    </div>
+    <div class="sg-row" style="margin-top:var(--sp-6)">
+        <div class="sg-box" style="box-shadow:var(--sh-1);border-radius:var(--r-lg)">sh-1</div><div class="sg-box" style="box-shadow:var(--sh-2);border-radius:var(--r-lg)">sh-2</div>
+        <div class="sg-box" style="box-shadow:var(--sh-3);border-radius:var(--r-lg)">sh-3</div><div class="sg-box" style="box-shadow:var(--sh-book);border-radius:3px 8px 8px 3px">sh-book</div>
+    </div>
+</section>
+
+<!-- ===== 4. Nut ===== -->
+<section class="sg-sec">
+    <h2>4. Nút bấm <small>.btn + biến thể + cỡ + trạng thái</small></h2>
+    <div class="sg-row"><button class="btn btn--cta">🛒 Thêm vào giỏ</button><button class="btn btn--primary">Đặt hàng</button><button class="btn btn--secondary">Xem chi tiết</button><button class="btn btn--ghost">Bỏ qua</button><button class="btn btn--danger">Hủy đơn</button></div>
+    <div class="sg-row"><button class="btn btn--primary btn--sm">Nhỏ</button><button class="btn btn--primary">Vừa</button><button class="btn btn--primary btn--lg">Lớn</button></div>
+    <div class="sg-row"><button class="btn btn--primary" disabled>Vô hiệu</button><button class="btn btn--primary is-loading">Đang xử lý</button><button class="btn btn--secondary is-loading">Đang tải</button></div>
+    <p class="muted">CTA cam chỉ dùng cho hành động mua (thêm giỏ, thanh toán): tối đa 1 nút CTA mỗi vùng màn hình.</p>
+</section>
+
+<!-- ===== 5. Form ===== -->
+<section class="sg-sec">
+    <h2>5. Form</h2>
+    <div class="sg-grid2">
+        <div>
+            <div class="field"><label class="field__label" for="f1">Họ tên người nhận <span class="req">*</span></label><input id="f1" class="input" placeholder="Nguyễn Văn An" /></div>
+            <div class="field"><label class="field__label" for="f2">Lớp</label><select id="f2" class="select"><option>Lớp 6</option><option>Lớp 7</option></select></div>
+            <label class="check"><input type="checkbox" checked /> Ghi nhớ đăng nhập</label>
+        </div>
+        <div>
+            <div class="field field--error"><label class="field__label" for="f3">Số điện thoại <span class="req">*</span></label><input id="f3" class="input" value="09123" aria-invalid="true" aria-describedby="f3e" /><span id="f3e" class="field__error">Số điện thoại phải có 10 chữ số.</span></div>
+            <div class="field"><label class="field__label" for="f4">Ghi chú</label><textarea id="f4" class="textarea" placeholder="Giao giờ hành chính…"></textarea><span class="field__hint">Tối đa 500 ký tự.</span></div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== 6. Trang thai + thong bao ===== -->
+<section class="sg-sec">
+    <h2>6. Trạng thái đơn · Thông báo</h2>
+    <div class="sg-row"><span class="status status--0">Chờ xác nhận</span><span class="status status--1">Đã xác nhận</span><span class="status status--2">Đang đóng gói</span><span class="status status--3">Đang giao hàng</span><span class="status status--4">Giao thành công</span><span class="status status--5">Đã hủy</span></div>
+    <ol class="steps" style="margin:var(--sp-8) 0">
+        <li class="done">Chờ xác nhận</li><li class="done">Đã xác nhận</li><li class="current">Đang đóng gói</li><li>Đang giao hàng</li><li>Giao thành công</li>
+    </ol>
+    <div style="display:grid;gap:var(--sp-3)">
+        <div class="alert alert--success"><b>Đặt hàng thành công!</b> Mã đơn #1024, email xác nhận đã gửi.</div>
+        <div class="alert alert--warning"><b>Sắp hết hàng:</b> Toán 6 – Tập một chỉ còn 4 cuốn.</div>
+        <div class="alert alert--danger"><b>Thanh toán thất bại.</b> Giao dịch VNPay bị hủy, bạn có thể thử lại.</div>
+        <div class="alert alert--info">Đơn hàng từ 300.000đ được miễn phí giao hàng.</div>
+    </div>
+    <div class="sg-row" style="margin-top:var(--sp-4)"><button class="btn btn--secondary btn--sm" onclick="var t=document.getElementById('t');t.className='toast show';setTimeout(function(){t.className='toast'},2200)">Hiện toast</button><span class="stars" style="--v:4.5" aria-label="4.5 trên 5 sao"></span><span class="muted">4.5 (28 đánh giá)</span></div>
+</section>
+
+<!-- ===== 7. The sach ===== -->
+<section class="sg-sec">
+    <h2>7. Thẻ sách <small>ảnh bìa SGK thật + hiệu ứng bìa 3D, rê chuột để xem</small></h2>
+    <div class="grid-books">
+        <a class="book-card" href="#"><div class="book-card__media"><div class="book3d"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_1_1t2.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="book-card__meta"><span class="chip chip--th">Lớp 1</span><span class="stars" style="--v:5;font-size:12px"></span></div>
+            <span class="book-card__title">Tiếng Việt 1 – Tập hai</span>
+            <div class="book-card__foot"><span class="price">10.000đ</span><span class="btn btn--cta btn--sm">+ Giỏ</span></div></a>
+        <a class="book-card" href="#"><div class="book-card__media"><div class="book3d"><div class="book3d__cover"><img src="uploads/iconpages/sgkai_3_3.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="book-card__meta"><span class="chip chip--th">Lớp 3</span><span class="chip chip--new">Mới</span></div>
+            <span class="book-card__title">Tiếng Anh 3</span>
+            <div class="book-card__foot"><span class="price">21.000đ</span><span class="btn btn--cta btn--sm">+ Giỏ</span></div></a>
+        <a class="book-card" href="#"><div class="book-card__media"><div class="book3d"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_6_19.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="book-card__meta"><span class="chip chip--thcs">Lớp 6</span><span class="stars" style="--v:4;font-size:12px"></span></div>
+            <span class="book-card__title">Sinh học 6</span>
+            <div class="book-card__foot"><span class="price">14.000đ</span><span class="btn btn--cta btn--sm">+ Giỏ</span></div></a>
+        <a class="book-card" href="#"><div class="book-card__media"><div class="book3d"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_9_18.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="book-card__meta"><span class="chip chip--thcs">Lớp 9</span></div>
+            <span class="book-card__title">Hóa học 9</span>
+            <div class="book-card__foot"><span class="price">14.000đ</span><span class="btn btn--cta btn--sm">+ Giỏ</span></div></a>
+        <a class="book-card" href="#"><div class="book-card__media"><div class="book3d"><div class="book3d__cover"><img src="uploads/iconpages/sgkgem_12_20.jpg" alt="" loading="lazy" /></div></div></div>
+            <div class="book-card__meta"><span class="chip chip--thpt">Lớp 12</span></div>
+            <span class="book-card__title">Lịch sử 12</span>
+            <div class="book-card__foot"><span class="price">17.500đ</span><span class="btn btn--cta btn--sm">+ Giỏ</span></div></a>
+    </div>
+</section>
+
+<!-- ===== 8. Bang ===== -->
+<section class="sg-sec">
+    <h2>8. Bảng (GridView) · Phân trang</h2>
+    <table class="table">
+        <thead><tr><th>Mã đơn</th><th>Khách hàng</th><th>Ngày đặt</th><th class="num">Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+            <tr><td><b>#1024</b></td><td>Trần Thị Mai</td><td>13/12/2026</td><td class="num">145.500đ</td><td>VNPay</td><td><span class="status status--0">Chờ xác nhận</span></td></tr>
+            <tr><td><b>#1023</b></td><td>Lê Văn Hùng</td><td>12/12/2026</td><td class="num">96.000đ</td><td>COD</td><td><span class="status status--3">Đang giao hàng</span></td></tr>
+            <tr><td><b>#1022</b></td><td>Phạm Ngọc Lan</td><td>11/12/2026</td><td class="num">212.000đ</td><td>VNPay</td><td><span class="status status--4">Giao thành công</span></td></tr>
+        </tbody>
+    </table>
+    <div class="pager"><a href="#">‹</a><span>1</span><a href="#">2</a><a href="#">3</a><a href="#">›</a></div>
+</section>
+
+<!-- ===== 9. Cu Bong + trang rong ===== -->
+<section class="sg-sec" style="border-bottom:0">
+    <h2>9. Cú Bông · Trạng thái rỗng</h2>
+    <div class="sg-grid2">
+        <div class="card" style="display:flex;align-items:center;gap:var(--sp-5)">
+            <img src="Layout/img/cu-bong.svg" alt="Cú Bông" width="140" />
+            <div><h3>Cú Bông</h3><p class="muted" style="margin:0">Linh vật SVG nổi khối: chuyển màu tạo khối, mắt chớp, trang sách tự lật. Tắt chuyển động khi người dùng chọn “giảm chuyển động”. File: <code>Layout/img/cu-bong.svg</code>.</p></div>
+        </div>
+        <div class="card empty">
+            <img class="owl" src="Layout/img/cu-bong.svg" alt="" />
+            <h3>Giỏ hàng đang trống</h3>
+            <p>Cú Bông chưa thấy cuốn sách nào trong giỏ của bạn.</p>
+            <a class="btn btn--primary" href="#">Chọn sách ngay</a>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- Linh vat noi -->
+<div class="mascot">
+    <div class="mascot__bubble">Bạn tìm sách lớp mấy? Hỏi Cú Bông nhé! 📚</div>
+    <button class="mascot__btn" type="button" aria-label="Mở khung chat tư vấn"><img src="Layout/img/cu-bong.svg" alt="" width="96" /></button>
+</div>
+<div class="toast" id="t" role="status" aria-live="polite">✓ Đã thêm “Toán 6 – Tập một” vào giỏ</div>
+</body>
+</html>

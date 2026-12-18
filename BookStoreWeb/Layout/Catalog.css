@@ -1,0 +1,108 @@
+/* ==========================================================================
+   Trang danh muc / chi tiet / tim kiem (BookLists, ViewBook, Search)
+   Chi dung token trong tokens.css.
+   ========================================================================== */
+
+/* ---------- Duong dan vi tri ---------- */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); padding: var(--sp-5) 0 var(--sp-3); font-size: var(--fs-sm); color: var(--c-mute); }
+.crumbs a { color: var(--c-ink-2); text-decoration: none; }
+.crumbs a:hover { color: var(--c-primary); text-decoration: underline; }
+.crumbs > * + *::before { content: "›"; margin-right: var(--sp-2); color: var(--c-line-2); }
+.crumbs [aria-current] { color: var(--c-ink); font-weight: var(--fw-semi); max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Dau trang danh muc ---------- */
+.page-head {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-5);
+    padding: var(--sp-6) var(--sp-6); margin-bottom: var(--sp-5); border-radius: var(--r-md);
+    background: var(--c-sunken); border: var(--bw) solid var(--c-line); border-left: 4px solid var(--c-line-2);
+}
+.page-head--th   { border-left-color: var(--c-level-th); }
+.page-head--thcs { border-left-color: var(--c-level-thcs); }
+.page-head--thpt { border-left-color: var(--c-level-thpt); }
+.page-head--tk   { border-left-color: var(--c-level-tk); }
+.page-head h1 { margin: var(--sp-2) 0 var(--sp-1); font-size: var(--fs-3xl); }
+.page-head p { margin: 0; }
+
+.set-box { display: grid; gap: var(--sp-1); justify-items: start; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-lg); background: var(--c-surface); box-shadow: var(--sh-1); }
+.price--lg { font-size: var(--fs-2xl); }
+.price--xl { font-size: var(--fs-3xl); }
+
+/* ---------- Chip chon lop ---------- */
+.grade-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-5); }
+.grade-chips--center { justify-content: center; margin-top: var(--sp-4); }
+.grade-chip {
+    padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); border: var(--bw) solid var(--c-line);
+    background: var(--c-surface); color: var(--c-ink-2); font-size: var(--fs-sm); font-weight: var(--fw-semi); text-decoration: none;
+}
+.grade-chip:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.grade-chip.is-on { background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+
+/* ---------- Sap xep + so dong ---------- */
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.sortbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-1); font-size: var(--fs-sm); }
+.sortbar .muted { margin-right: var(--sp-1); }
+.sortbar__opt { padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); color: var(--c-ink-2); font-weight: var(--fw-semi); text-decoration: none; }
+.sortbar__opt:hover { background: var(--c-primary-soft); color: var(--c-primary); }
+.sortbar__opt.is-on { background: var(--c-primary-soft); color: var(--c-primary); box-shadow: inset 0 0 0 1px var(--c-primary); }
+.list-tools__info { font-size: var(--fs-sm); }
+
+.pager em { min-width: 24px; display: grid; place-items: center; font-style: normal; color: var(--c-mute); }
+.chip--out { background: var(--c-danger-bg); color: var(--c-danger); }
+
+/* ---------- Chi tiet sach ---------- */
+.detail { display: grid; grid-template-columns: minmax(260px, 5fr) 7fr; gap: var(--sp-10); align-items: start; padding-top: var(--sp-3); }
+.detail__media {
+    display: grid; place-items: center; padding: var(--sp-10) var(--sp-5); border-radius: var(--r-md);
+    background: var(--c-sunken); border: var(--bw) solid var(--c-line);
+    position: sticky; top: 96px;
+}
+.book3d--lg .book3d__cover { width: 260px; }
+.detail__chips { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-sm); }
+.detail__info h1 { margin: var(--sp-3) 0 var(--sp-4); font-size: var(--fs-3xl); }
+.detail__facts { display: grid; grid-template-columns: max-content 1fr; gap: var(--sp-2) var(--sp-5); margin: 0 0 var(--sp-5); font-size: var(--fs-sm); }
+.detail__facts dt { color: var(--c-mute); }
+.detail__facts dd { margin: 0; font-weight: var(--fw-semi); }
+.detail__buy { display: grid; gap: var(--sp-4); }
+.detail__price { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--sp-3); }
+.detail__form { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); }
+.detail__form .field__label { flex-basis: 100%; }
+.detail__perks { list-style: none; margin: 0; padding: var(--sp-3) 0 0; border-top: var(--bw) dashed var(--c-line); display: grid; gap: var(--sp-1); font-size: var(--fs-sm); color: var(--c-ink-2); }
+.detail__summary { margin-top: var(--sp-5); color: var(--c-ink-2); line-height: var(--lh-body); }
+
+.stock { font-size: var(--fs-sm); font-weight: var(--fw-semi); padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); }
+.stock--ok  { background: var(--c-success-bg); color: var(--c-success); }
+.stock--low { background: var(--c-warning-bg); color: var(--c-warning); }
+.stock--out { background: var(--c-danger-bg);  color: var(--c-danger); }
+
+.qty { display: inline-flex; align-items: stretch; border: var(--bw) solid var(--c-line); border-radius: var(--r-md); overflow: hidden; background: var(--c-surface); }
+.qty__btn { width: 44px; border: 0; background: var(--c-sunken); font-size: var(--fs-lg); font-weight: var(--fw-bold); color: var(--c-ink); cursor: pointer; }
+.qty__btn:hover { background: var(--c-primary-soft); color: var(--c-primary); }
+.qty .qty__input { width: 64px; border: 0; border-radius: 0; text-align: center; -moz-appearance: textfield; }
+.qty .qty__input::-webkit-inner-spin-button, .qty .qty__input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+
+.prose { line-height: var(--lh-body); color: var(--c-ink-2); }
+.prose p { margin: 0 0 var(--sp-3); }
+.prose p:last-child { margin-bottom: 0; }
+.prose img { max-width: 100%; height: auto; }
+
+@media (max-width: 860px) {
+    .detail { grid-template-columns: 1fr; gap: var(--sp-6); }
+    .detail__media { position: static; padding: var(--sp-6) var(--sp-4); }
+    .book3d--lg .book3d__cover { width: 190px; }
+    .page-head { padding: var(--sp-5) var(--sp-4); }
+    .page-head h1, .detail__info h1 { font-size: var(--fs-2xl); }
+    .set-box { width: 100%; }
+}
+
+/* Danh gia (R12) */
+.rating-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); margin: calc(-1 * var(--sp-2)) 0 var(--sp-4); font-size: var(--fs-sm); }
+.reviews { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--sp-4); }
+.review { margin: 0; display: grid; gap: var(--sp-2); }
+.review blockquote { margin: 0; line-height: var(--lh-body); }
+.review figcaption { font-size: var(--fs-xs); }
+
+/* Bo loc tim kiem (R4: ten + lop + khoang gia) */
+.search-filter { display: flex; flex-wrap: wrap; align-items: end; gap: var(--sp-3); margin-bottom: var(--sp-5); }
+.search-filter .field { margin: 0; }
+.search-filter .grow { flex: 1 1 220px; }
+.search-filter .price-field { width: 130px; }

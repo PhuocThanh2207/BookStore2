@@ -1,0 +1,147 @@
+/* =====================================================================
+   DESIGN TOKENS - Nha Sach Giao Khoa (BookStore2)
+   Moi mau / co chu / khoang cach trong web PHAI lay tu file nay.
+   Khong viet ma mau hex truc tiep trong Style.css hay trang .aspx.
+   Ty le tuong phan da kiem tra theo WCAG AA (ghi o cuoi moi dong).
+   ===================================================================== */
+:root {
+    /* ---------- 1. Mau thuong hieu ---------- */
+    /* Xanh la "bia vo": tin cay, hoc tap. Mau chinh cua web */
+    --c-leaf-50:  #E3F4EA;
+    --c-leaf-100: #C3E8D2;
+    --c-leaf-300: #6FCB98;
+    --c-leaf-500: #1F9A63;
+    --c-leaf-600: #14794F;   /* chu trang tren nen nay: 5.4:1 */
+    --c-leaf-700: #0F6B45;   /* chu trang: 6.5:1 */
+    --c-leaf-800: #0B4F33;
+
+    /* Vang "mo cu": vui tuoi. Chi dung lam nen / diem nhan, chu dat tren la mau toi */
+    --c-sun-50:  #FFF9E8;
+    --c-sun-100: #FFF4D6;
+    --c-sun-300: #FFD873;
+    --c-sun-400: #FFC23D;    /* chu #2A2416 tren nen nay: 9.6:1 */
+    --c-sun-700: #8A5A00;    /* chu tren nen sun-100: 5.4:1 */
+
+    /* Cam "mua ngay": nut hanh dong chinh (them gio, dat hang) */
+    --c-coral-50:  #FFEDE3;
+    --c-coral-400: #FF8A5B;  /* chi trang tri, khong dat chu */
+    --c-coral-600: #C2410C;  /* chu trang: 5.2:1 */
+    --c-coral-700: #9A3412;
+
+    /* Xanh troi + tim: phan biet cap hoc va trang thai */
+    --c-sky-50:    #E5F1FB;
+    --c-sky-600:   #1E6FB8;  /* chu trang: 5.2:1 */
+    --c-grape-50:  #EEEDFC;
+    --c-grape-600: #5146C8;  /* chu trang: 6.9:1 */
+
+    /* Mau long cu Cu Bong */
+    --c-owl-300: #BCAAA4;
+    --c-owl-500: #8D6E63;
+    --c-owl-700: #6D4C41;
+    --c-owl-900: #4E342E;
+    --c-owl-belly: #EFE6DC;
+
+    /* ---------- 2. Mau trung tinh (am, mau giay) ---------- */
+    --c-paper:    #FFFFFF;   /* nen trang: trang, khong kem */
+    --c-surface:  #FFFFFF;   /* nen the, o nhap */
+    --c-sunken:   #F3F5F2;   /* nen chim: thanh tim kiem, hang chan bang */
+    --c-line:     #E1E6E1;
+    --c-line-2:   #C9D1CA;
+    --c-ink:      #1E2A24;   /* chu chinh tren paper: 14.4:1 */
+    --c-ink-2:    #3C4A43;
+    --c-mute:     #56635C;   /* chu phu tren nen trang: 6.1:1 */
+
+    /* ---------- 3. Mau ngu nghia (dung cai nay trong component) ---------- */
+    --c-primary:        var(--c-leaf-600);
+    --c-primary-hover:  var(--c-leaf-700);
+    --c-primary-soft:   var(--c-leaf-50);
+    --c-cta:            var(--c-coral-600);
+    --c-cta-hover:      var(--c-coral-700);
+    --c-cta-soft:       var(--c-coral-50);
+    --c-accent:         var(--c-sun-400);
+    --c-link:           var(--c-leaf-700);
+    --c-price:          var(--c-coral-600);
+    --c-focus:          #2F80ED;
+
+    --c-success:      var(--c-leaf-700);  --c-success-bg: var(--c-leaf-50);
+    --c-warning:      var(--c-sun-700);   --c-warning-bg: var(--c-sun-100);
+    --c-danger:       #B4232A;            --c-danger-bg:  #FDE8E6;   /* 5.6:1 */
+    --c-info:         var(--c-sky-600);   --c-info-bg:    var(--c-sky-50);
+
+    /* Mau theo cap hoc (chip, vien the sach) */
+    --c-level-th:   var(--c-coral-600);   --c-level-th-bg:   var(--c-coral-50);  /* Tieu hoc */
+    --c-level-thcs: var(--c-leaf-700);    --c-level-thcs-bg: var(--c-leaf-50);   /* THCS */
+    --c-level-thpt: var(--c-grape-600);   --c-level-thpt-bg: var(--c-grape-50);  /* THPT */
+    --c-level-tk: var(--c-sky-600);       --c-level-tk-bg: var(--c-sky-50);      /* Sach tham khao */
+
+    /* Giay vo o ly (chi dung o hero trang chu) */
+    --c-grid-line:   #D5DDF0;   /* dong ke o ly */
+    --c-grid-margin: #E8838A;   /* duong le do ben trai trang vo */
+
+    /* ---------- 4. Chu ---------- */
+    --font-sans: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    --font-mono: Consolas, "Cascadia Mono", monospace;
+
+    --fs-xs:  12px;
+    --fs-sm:  14px;
+    --fs-md:  16px;   /* chu than bai */
+    --fs-lg:  18px;
+    --fs-xl:  20px;
+    --fs-2xl: 24px;
+    --fs-3xl: 30px;
+    --fs-4xl: 38px;
+    --fs-5xl: 48px;
+
+    --fw-regular: 400;
+    --fw-medium:  500;
+    --fw-semi:    600;
+    --fw-bold:    700;
+    --fw-black:   800;
+
+    --lh-tight: 1.2;
+    --lh-snug:  1.4;
+    --lh-body:  1.6;
+
+    /* ---------- 5. Khoang cach (buoc 4px) ---------- */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 20px;
+    --sp-6: 24px;
+    --sp-8: 32px;
+    --sp-10: 40px;
+    --sp-14: 56px;
+    --sp-18: 72px;
+
+    --container: 1180px;
+
+    /* ---------- 6. Bo goc, vien ---------- */
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --r-xl: 20px;
+    --r-pill: 999px;
+    --bw: 1px;
+
+    /* ---------- 7. Do bong (am mau giay, khong xam lanh) ---------- */
+    --sh-1: 0 1px 2px rgba(20, 36, 28, .06);
+    --sh-2: 0 4px 12px rgba(20, 36, 28, .08);
+    --sh-3: 0 12px 32px rgba(20, 36, 28, .14);
+    --sh-book: -6px 8px 18px rgba(40, 30, 10, .28);   /* bong bia sach 3D */
+    --ring: 0 0 0 3px rgba(47, 128, 237, .35);         /* vien focus ban phim */
+
+    /* ---------- 8. Chuyen dong ---------- */
+    --dur-fast: 120ms;
+    --dur-base: 200ms;
+    --dur-slow: 320ms;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --ease-bounce: cubic-bezier(.34, 1.56, .64, 1);
+
+    /* ---------- 9. Lop chong (z-index) ---------- */
+    --z-sticky: 100;
+    --z-dropdown: 200;
+    --z-mascot: 900;
+    --z-chat: 950;
+    --z-toast: 1000;
+}

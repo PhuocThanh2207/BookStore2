@@ -1,0 +1,152 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<%-- Trang mau cho phia khach hang (Chuong 2.3 Layout + Chuong 7 MasterPage) --%>
+<html lang="vi">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nhà Sách SGK</title>
+    <link rel="icon" href="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap&subset=vietnamese" rel="stylesheet" />
+    <link rel="stylesheet" href="<%= Format.Asset("~/Layout/tokens.css") %>" />
+    <link rel="stylesheet" href="<%= Format.Asset("~/Layout/Style.css") %>" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body data-root="<%= ResolveUrl("~/") %>">
+<form id="form1" runat="server">
+
+    <!-- ===== Thanh tren ===== -->
+    <header class="topbar">
+        <div class="container topbar__in">
+            <a class="logo" href="<%= ResolveUrl("~/") %>">
+                <span class="logo__mark"><img src="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" alt="" width="30" /></span>Nhà Sách <b>SGK</b>
+            </a>
+
+            <nav class="nav" aria-label="Danh mục sách">
+                <a href="<%= ResolveUrl("~/") %>" class="<%= IsHome ? "active" : "" %>">Trang chủ</a>
+                <asp:Repeater ID="rptMenu" runat="server">
+                    <ItemTemplate>
+                        <div class="nav__item">
+                            <a href="<%# ResolveUrl("~/BookLists.aspx?id=" + Eval("Id")) %>"><%#: ShortLevel((string)Eval("Name")) %> ▾</a>
+                            <div class="nav__drop">
+                                <asp:Repeater runat="server" DataSource='<%# Eval("Children") %>'>
+                                    <ItemTemplate><a href="<%# ResolveUrl("~/BookLists.aspx?id=" + Eval("Id")) %>"><%#: Eval("Name") %></a></ItemTemplate>
+                                </asp:Repeater>
+                            </div>
+                        </div>
+                    </ItemTemplate>
+                </asp:Repeater>
+            </nav>
+
+            <asp:Panel ID="pnlSearch" runat="server" CssClass="search" DefaultButton="btnSearch">
+                <asp:TextBox ID="txtSearch" runat="server" placeholder="Tìm sách theo tên, lớp…" aria-label="Tìm sách" MaxLength="100" />
+                <asp:Button ID="btnSearch" runat="server" Text="Tìm" CssClass="btn btn--primary btn--sm" OnClick="btnSearch_Click" CausesValidation="false" />
+            </asp:Panel>
+
+            <div class="topbar__actions">
+                <%-- Quan tri vien khong mua hang -> khong thay gio (R13) --%>
+                <asp:PlaceHolder ID="phCart" runat="server">
+                    <a class="btn btn--ghost btn--sm" href="<%= ResolveUrl("~/Cart.aspx") %>">Giỏ hàng <span class="badge-count" data-cart-count><asp:Literal ID="litCartCount" runat="server" Text="0" /></span></a>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phGuest" runat="server">
+                    <a class="btn btn--secondary btn--sm" href="<%= LoginUrl %>">Đăng nhập</a>
+                </asp:PlaceHolder>
+
+                <asp:PlaceHolder ID="phUser" runat="server" Visible="false">
+                    <div class="nav__item user-menu">
+                        <a class="btn btn--secondary btn--sm user-menu__btn" href="<%= ResolveUrl(IsAdminUser ? "~/admin/Default.aspx" : "~/Account.aspx") %>">
+                            <span class="user-menu__avatar" aria-hidden="true"><%: Initial %></span><span class="user-menu__name"><%: DisplayName %></span> ▾
+                        </a>
+                        <div class="nav__drop nav__drop--right">
+                            <asp:PlaceHolder ID="phAdminLink" runat="server"><a href="<%= ResolveUrl("~/admin/Default.aspx") %>">Trang quản trị</a></asp:PlaceHolder>
+                            <a href="<%= ResolveUrl("~/Account.aspx") %>">Tài khoản của tôi</a>
+                            <asp:PlaceHolder ID="phOrdersLink" runat="server"><a href="<%= ResolveUrl("~/Orders.aspx") %>">Đơn hàng của tôi</a></asp:PlaceHolder>
+                            <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
+                        </div>
+                    </div>
+                </asp:PlaceHolder>
+            </div>
+        </div>
+    </header>
+
+    <asp:ContentPlaceHolder ID="hero" runat="server" />
+
+    <main class="container">
+        <asp:ContentPlaceHolder ID="main" runat="server" />
+    </main>
+
+    <!-- ===== Chan trang ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div>
+                    <h4>Nhà Sách SGK</h4>
+                    <p>Đủ bộ sách giáo khoa lớp 1 – 12, giao tận nhà. Thanh toán khi nhận hàng hoặc qua VNPay.</p>
+                    <p>Cao Lãnh, Đồng Tháp<br />Điện thoại: 0900 000 001</p>
+                </div>
+                <div>
+                    <h4>Mua sắm</h4>
+                    <ul>
+                        <li><a href="<%= ResolveUrl("~/BookLists.aspx?id=1") %>">Tiểu học</a></li>
+                        <li><a href="<%= ResolveUrl("~/BookLists.aspx?id=2") %>">Trung học cơ sở</a></li>
+                        <li><a href="<%= ResolveUrl("~/BookLists.aspx?id=3") %>">Trung học phổ thông</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Hỗ trợ</h4>
+                    <ul>
+                        <li>Tư vấn 7h30 – 21h</li>
+                        <li>Giao hàng 2 – 3 ngày</li>
+                        <li>Đổi trả trong 7 ngày</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <span>© <%= DateTime.Now.Year %> Nhà Sách SGK. Đồ án Lập trình web ASP.NET</span>
+                <span>Lượt truy cập: <b><%= Application["SoLuotTruyCap"] %></b>, đang online: <b><%= Application["SoNguoiOnline"] %></b></span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== Linh vat Cu Bong: chatbot (R21) + chat voi nhan vien (R20) ===== -->
+    <div class="mascot">
+        <button type="button" class="mascot__bubble" id="mascotBubble" aria-controls="chatw">Cần tìm sách lớp mấy? Hỏi Cú Bông.</button>
+        <button class="mascot__btn" id="mascotBtn" type="button" aria-label="Mở khung hỏi Cú Bông" aria-controls="chatw" aria-expanded="false">
+            <img src="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" alt="" width="96" /><span class="mascot__dot" id="mascotDot" hidden></span>
+        </button>
+    </div>
+
+    <section class="chatw" id="chatw" hidden aria-label="Hỏi Cú Bông"
+             data-login="<%= LoginUrl %>" data-user="<%= ChatRole %>" data-admin-chat="<%= ResolveUrl("~/admin/Chat.aspx") %>">
+        <header class="chatw__head">
+            <img src="<%= ResolveUrl("~/Layout/img/cu-bong.svg") %>" alt="" width="40" />
+            <div><b id="chatwTitle">Cú Bông</b><small id="chatwSub">Trả lời tự động</small></div>
+            <button type="button" class="chatw__close" id="chatwClose" aria-label="Đóng">✕</button>
+        </header>
+        <div class="chatw__tabs" role="tablist">
+            <button type="button" role="tab" id="tabBot" aria-selected="true" aria-controls="chatwBot">Cú Bông</button>
+            <button type="button" role="tab" id="tabStaff" aria-selected="false" aria-controls="chatwStaff">Nhân viên <span class="mascot__dot mascot__dot--inline" id="tabDot" hidden></span></button>
+        </div>
+        <div class="chatw__log" id="chatwBot" role="log" aria-live="polite"></div>
+        <div class="chatw__log" id="chatwStaff" role="log" aria-live="polite" hidden></div>
+        <div class="chatw__chips" id="chatwChips">
+            <button type="button">Sách lớp 6 bao nhiêu tiền?</button>
+            <button type="button">Giao hàng mấy ngày?</button>
+            <button type="button">Thanh toán thế nào?</button>
+            <button type="button">Truyện cổ tích</button>
+        </div>
+        <div class="chatw__form">
+            <input type="text" id="chatwInput" class="input" maxlength="300" autocomplete="off" placeholder="Hỏi Cú Bông…" aria-label="Nội dung tin nhắn" />
+            <button type="button" class="btn btn--primary btn--sm" id="chatwSend">Gửi</button>
+        </div>
+    </section>
+
+    <span data-flash hidden><asp:Literal ID="litFlash" runat="server" /></span>
+    <script src="<%= Format.Asset("~/Layout/js/cart.js") %>"></script>
+    <script src="<%= Format.Asset("~/Layout/js/chat.js") %>"></script>
+    <asp:ContentPlaceHolder ID="scripts" runat="server" />
+</form>
+</body>
+</html>

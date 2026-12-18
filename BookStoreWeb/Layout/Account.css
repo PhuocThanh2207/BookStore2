@@ -1,0 +1,45 @@
+/* ==========================================================================
+   Trang tai khoan: Login, Register, Account (chi dung token)
+   ========================================================================== */
+.auth { display: grid; grid-template-columns: 5fr 6fr; gap: var(--sp-8); align-items: center; max-width: 980px; margin: var(--sp-10) auto 0; }
+.auth__aside {
+    position: relative; overflow: hidden; padding: var(--sp-8); border-radius: var(--r-md); min-height: 100%;
+    background: var(--c-primary-soft);
+    border: var(--bw) solid var(--c-line);
+}
+.auth__aside h2 { font-size: var(--fs-2xl); }
+.auth__aside ul { list-style: none; padding: 0; margin: var(--sp-5) 0 0; display: grid; gap: var(--sp-3); color: var(--c-ink-2); }
+.auth__owl { width: 130px; margin-bottom: var(--sp-4); }
+.auth__card { padding: var(--sp-8); }
+.auth__card h1 { font-size: var(--fs-3xl); margin-bottom: var(--sp-1); }
+.auth__card > .muted { margin: 0 0 var(--sp-6); }
+.auth__alt { margin: var(--sp-5) 0 0; text-align: center; font-size: var(--fs-sm); color: var(--c-mute); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--sp-4); }
+.form-grid .field--wide { grid-column: 1 / -1; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); margin-top: var(--sp-2); }
+.field__hint { font-size: var(--fs-xs); color: var(--c-mute); }
+
+/* Trang tai khoan */
+.account { display: grid; grid-template-columns: 260px 1fr; gap: var(--sp-6); align-items: start; margin-top: var(--sp-6); }
+.account__side { display: grid; gap: var(--sp-1); position: sticky; top: 96px; }
+.account__who { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.account__avatar { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--c-primary); color: #fff; font-size: var(--fs-xl); font-weight: var(--fw-bold); }
+.account__side a { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-md); color: var(--c-ink-2); font-weight: var(--fw-semi); text-decoration: none; }
+.account__side a:hover, .account__side a.is-on { background: var(--c-primary-soft); color: var(--c-primary); }
+.account__main { display: grid; gap: var(--sp-6); }
+.account__main h2 { font-size: var(--fs-xl); }
+
+@media (max-width: 860px) {
+    .auth, .account { grid-template-columns: 1fr; margin-top: var(--sp-5); }
+    .auth__aside { display: none; }
+    .auth__card { padding: var(--sp-5); }
+    .account__side { position: static; }
+    .form-grid { grid-template-columns: 1fr; }
+}
+
+/* Quen mat khau: 1 cot hep */
+.auth--narrow { grid-template-columns: 1fr; max-width: 480px; }
+.auth__owl-sm { width: 74px; margin-bottom: var(--sp-3); }
+.otp-input { font-size: var(--fs-2xl); letter-spacing: .5em; text-align: center; font-weight: var(--fw-bold); }
+.auth__card code { font-size: .95em; }

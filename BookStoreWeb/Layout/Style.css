@@ -1,0 +1,360 @@
+/* =====================================================================
+   STYLE.CSS - Thanh phan giao dien dung chung (BookStore2)
+   Chi dung bien trong tokens.css. Dat ten lop theo kieu: .khoi, .khoi--bien-the, .khoi__phan
+   ===================================================================== */
+/* tokens.css duoc nap rieng (co ?v= theo ngay sua) truoc file nay trong Site.master / Admin.master */
+
+/* ---------- 1. Nen tang ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--c-paper); color: var(--c-ink);
+    font: var(--fw-regular) var(--fs-md)/var(--lh-body) var(--font-sans);
+}
+h1, h2, h3, h4 { margin: 0 0 var(--sp-3); line-height: var(--lh-tight); font-weight: var(--fw-bold); color: var(--c-ink); }
+h1 { font-size: var(--fs-4xl); font-weight: var(--fw-black); letter-spacing: -.02em; }
+h2 { font-size: var(--fs-3xl); letter-spacing: -.01em; }
+h3 { font-size: var(--fs-xl); }
+h4 { font-size: var(--fs-lg); }
+p  { margin: 0 0 var(--sp-4); }
+a  { color: var(--c-link); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: none; box-shadow: var(--ring); border-radius: var(--r-sm); }
+.container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 var(--sp-5); }
+.muted { color: var(--c-mute); }
+[hidden] { display: none !important; }   /* thuoc tinh hidden luon thang cac lop dat display */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 2. Nut bam ---------- */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
+    height: 42px; padding: 0 var(--sp-5); border: var(--bw) solid transparent; border-radius: var(--r-sm);
+    font: var(--fw-semi) var(--fs-sm)/1 var(--font-sans); text-decoration: none !important; white-space: nowrap;
+    cursor: pointer; transition: background var(--dur-fast), border-color var(--dur-fast), transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast);
+}
+.btn--primary   { background: var(--c-primary); color: #fff; }
+.btn--primary:hover { background: var(--c-primary-hover); }
+.btn--cta       { background: var(--c-cta); color: #fff; }
+.btn--cta:hover { background: var(--c-cta-hover); }
+.btn--secondary { background: var(--c-surface); color: var(--c-ink); border-color: var(--c-line-2); }
+.btn--secondary:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.btn--ghost     { background: transparent; color: var(--c-primary); }
+.btn--ghost:hover { background: var(--c-primary-soft); }
+.btn--danger    { background: var(--c-danger); color: #fff; }
+.btn--danger:hover { filter: brightness(.92); }
+.btn--sm { height: 34px; padding: 0 var(--sp-4); font-size: var(--fs-xs); }
+.btn--lg { height: 52px; padding: 0 var(--sp-8); font-size: var(--fs-md); }
+.btn--block { width: 100%; }
+.btn:disabled, .btn.is-disabled, .aspNetDisabled.btn { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.is-loading { color: transparent !important; position: relative; pointer-events: none; }
+.btn.is-loading::after {
+    content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.5); border-top-color: #fff; animation: spin .7s linear infinite;
+}
+.btn--secondary.is-loading::after, .btn--ghost.is-loading::after { border-color: var(--c-line-2); border-top-color: var(--c-primary); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- 3. Form ---------- */
+.field { display: flex; flex-direction: column; gap: var(--sp-1); margin-bottom: var(--sp-4); }
+.field__label { font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--c-ink-2); }
+.field__label .req { color: var(--c-danger); }
+.input, .select, .textarea {
+    width: 100%; height: 44px; padding: 0 var(--sp-4); border: var(--bw) solid var(--c-line-2); border-radius: var(--r-md);
+    background: var(--c-surface); color: var(--c-ink); font: var(--fs-md) var(--font-sans);
+    transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.textarea { height: auto; min-height: 110px; padding: var(--sp-3) var(--sp-4); resize: vertical; }
+.input::placeholder, .textarea::placeholder { color: #8E978F; }
+.input:hover, .select:hover, .textarea:hover { border-color: var(--c-mute); }
+.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--c-focus); box-shadow: var(--ring); }
+.input:disabled { background: var(--c-sunken); color: var(--c-mute); }
+.field--error .input, .field--error .select, .field--error .textarea { border-color: var(--c-danger); }
+.field__hint  { font-size: var(--fs-xs); color: var(--c-mute); }
+.field__error, .validator { font-size: var(--fs-xs); color: var(--c-danger); font-weight: var(--fw-medium); }
+.check { display: inline-flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--c-primary); }
+
+/* ---------- 4. Nhan, chip ---------- */
+.chip {
+    display: inline-flex; align-items: center; gap: var(--sp-1); height: 26px; padding: 0 var(--sp-3);
+    border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: var(--fw-semi); line-height: 1; white-space: nowrap;
+    background: var(--c-sunken); color: var(--c-ink-2);
+}
+.chip--th   { background: var(--c-level-th-bg);   color: var(--c-level-th); }
+.chip--thcs { background: var(--c-level-thcs-bg); color: var(--c-level-thcs); }
+.chip--thpt { background: var(--c-level-thpt-bg); color: var(--c-level-thpt); }
+.chip--tk   { background: var(--c-level-tk-bg);   color: var(--c-level-tk); }
+.chip--new  { background: var(--c-accent); color: #2A2416; }
+.badge-count {
+    display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--r-pill);
+    background: var(--c-cta); color: #fff; font-size: 11px; font-weight: var(--fw-bold);
+}
+
+/* Trang thai don hang: 0..5 */
+.status { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 var(--sp-3); border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: var(--fw-semi); }
+.status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.status--0 { background: var(--c-warning-bg); color: var(--c-warning); }   /* Cho xac nhan */
+.status--1 { background: var(--c-info-bg);    color: var(--c-info); }      /* Da xac nhan */
+.status--2 { background: var(--c-grape-50);   color: var(--c-grape-600); } /* Dang dong goi */
+.status--3 { background: var(--c-coral-50);   color: var(--c-coral-600); } /* Dang giao */
+.status--4 { background: var(--c-success-bg); color: var(--c-success); }   /* Giao thanh cong */
+.status--5 { background: var(--c-sunken);     color: var(--c-mute); }      /* Da huy */
+
+/* ---------- 5. Thong bao ---------- */
+.alert { display: block; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); font-size: var(--fs-sm); border-left: 4px solid currentColor; }
+.alert--success { background: var(--c-success-bg); color: var(--c-success); }
+.alert--warning { background: var(--c-warning-bg); color: var(--c-warning); }
+.alert--danger  { background: var(--c-danger-bg);  color: var(--c-danger); }
+.alert--info    { background: var(--c-info-bg);    color: var(--c-info); }
+.alert b { color: inherit; }
+.form-alert { margin-bottom: var(--sp-5); }
+
+.toast {
+    position: fixed; left: 50%; bottom: var(--sp-8); z-index: var(--z-toast); transform: translate(-50%, 20px);
+    padding: var(--sp-3) var(--sp-5); border-radius: var(--r-sm); background: var(--c-ink); color: #fff;
+    font-size: var(--fs-sm); font-weight: var(--fw-medium); box-shadow: var(--sh-3);
+    opacity: 0; pointer-events: none; transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.toast.err  { background: var(--c-danger); }
+
+/* ---------- 6. The (card) ---------- */
+.card { background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--sh-1); padding: var(--sp-5); }
+.card--flat { box-shadow: none; }
+
+/* ---------- 7. Bia sach 3D (dung lai anh bia SGK that) ---------- */
+.book3d { perspective: 900px; display: inline-block; }
+.book3d__cover {
+    position: relative; width: 150px; aspect-ratio: 3 / 4; border-radius: 3px 8px 8px 3px;
+    transform: rotateY(-22deg); transform-style: preserve-3d; transform-origin: left center;
+    box-shadow: var(--sh-book); transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-slow);
+    background: var(--c-sunken);
+}
+.book3d__cover img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+/* gay sach ben trai */
+.book3d__cover::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 14px; border-radius: 3px 0 0 3px;
+    background: linear-gradient(90deg, rgba(0,0,0,.28), rgba(255,255,255,.18) 45%, rgba(0,0,0,.08));
+}
+/* gay trang giay ben phai */
+.book3d__cover::after {
+    content: ""; position: absolute; top: 3px; bottom: 3px; right: -10px; width: 10px;
+    background: repeating-linear-gradient(90deg, #fff 0 1px, #EDE6D4 1px 2px);
+    transform: rotateY(90deg); transform-origin: left center;
+}
+.book3d--sm .book3d__cover { width: 90px; }
+.book3d--lg .book3d__cover { width: 240px; }
+
+/* The sach trong danh sach */
+.book-card {
+    display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-4); background: var(--c-surface);
+    border: var(--bw) solid var(--c-line); border-radius: var(--r-md); transition: border-color var(--dur-fast);
+}
+.book-card:hover { border-color: var(--c-line-2); }
+a.book-card, a.book-card:hover { color: var(--c-ink); text-decoration: none; }
+/* Ten sach la link phu kin ca the; nut "+ Gio" nam tren lop link */
+.book-card { position: relative; }
+a.book-card__title { text-decoration: none; }
+a.book-card__title::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+a.book-card__title:hover { color: var(--c-primary); }
+a.book-card__title:focus-visible { outline: none; }
+.book-card:focus-within { box-shadow: var(--ring); }
+.book-card__foot .btn { position: relative; z-index: 1; }
+.book-card__media { display: grid; place-items: center; padding: var(--sp-4) 0 var(--sp-3); background: var(--c-sunken); border-radius: var(--r-sm); }
+.book-card__title { font-size: var(--fs-sm); font-weight: var(--fw-semi); line-height: var(--lh-snug); color: var(--c-ink); min-height: 2.8em;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.book-card__meta  { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.book-card__foot  { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+.price { color: var(--c-price); font-weight: var(--fw-bold); font-size: var(--fs-lg); }
+.price del { color: var(--c-mute); font-weight: var(--fw-regular); font-size: var(--fs-sm); margin-left: var(--sp-1); }
+.grid-books { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--sp-5); }
+
+/* ---------- 8. Sao danh gia ---------- */
+.stars { --v: 0; position: relative; display: inline-block; font-size: var(--fs-md); letter-spacing: 2px; line-height: 1; color: var(--c-line-2); }
+.stars::before { content: "★★★★★"; }
+.stars::after { content: "★★★★★"; position: absolute; left: 0; top: 0; width: calc(var(--v) / 5 * 100%); overflow: hidden; color: var(--c-sun-400); }
+
+/* ---------- 9. Thanh tien trinh don hang ---------- */
+.steps { display: flex; list-style: none; margin: 0; padding: 0; counter-reset: s; }
+.steps li { flex: 1; position: relative; text-align: center; font-size: var(--fs-xs); color: var(--c-mute); padding-top: 38px; }
+.steps li::before {
+    counter-increment: s; content: counter(s); position: absolute; top: 0; left: 50%; transform: translateX(-50%); z-index: 1;
+    width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--c-surface); border: 2px solid var(--c-line-2); font-weight: var(--fw-bold); color: var(--c-mute);
+}
+.steps li + li::after { content: ""; position: absolute; top: 14px; right: 50%; width: 100%; height: 3px; background: var(--c-line); }
+.steps li.done::before { content: "✓"; background: var(--c-primary); border-color: var(--c-primary); color: #fff; }
+.steps li.done + li::after, .steps li.done::after { background: var(--c-primary); }
+.steps li.current { color: var(--c-ink); font-weight: var(--fw-semi); }
+.steps li.current::before { border-color: var(--c-primary); color: var(--c-primary); box-shadow: 0 0 0 5px var(--c-primary-soft); }
+
+/* ---------- 10. Bang (GridView) ---------- */
+.table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); overflow: hidden; font-size: var(--fs-sm); }
+.table th { background: var(--c-sunken); color: var(--c-ink-2); font-weight: var(--fw-semi); text-align: left; padding: var(--sp-3) var(--sp-4); border-bottom: var(--bw) solid var(--c-line); }
+.table td { padding: var(--sp-3) var(--sp-4); border-bottom: var(--bw) solid var(--c-line); vertical-align: middle; }
+.table tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover td { background: var(--c-sun-50); }
+.table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Phan trang (GridView PagerStyle) */
+.pager { display: flex; gap: var(--sp-1); justify-content: center; margin: var(--sp-6) 0; }
+.pager a, .pager span { min-width: 38px; height: 38px; display: grid; place-items: center; padding: 0 var(--sp-2); border-radius: var(--r-md); font-weight: var(--fw-semi); font-size: var(--fs-sm); }
+.pager a { color: var(--c-ink-2); border: var(--bw) solid var(--c-line); background: var(--c-surface); text-decoration: none; }
+.pager a:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.pager span { background: var(--c-primary); color: #fff; }
+
+/* ---------- 11. Thanh tren ---------- */
+.topbar { position: sticky; top: 0; z-index: var(--z-sticky); background: rgba(255, 255, 255, .96); border-bottom: var(--bw) solid var(--c-line); }
+.topbar__in { display: flex; align-items: center; gap: var(--sp-5); height: 68px; }
+.logo { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-black); font-size: var(--fs-lg); color: var(--c-ink); text-decoration: none !important; }
+.logo__mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--c-primary); box-shadow: inset 0 -3px 0 var(--c-leaf-800); }
+.logo b { color: var(--c-primary); }
+.search { flex: 1 1 auto; min-width: 0; max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-2); height: 44px; padding: 0 var(--sp-1) 0 var(--sp-4); border-radius: var(--r-sm); background: var(--c-sunken); border: var(--bw) solid var(--c-line); }
+.search:focus-within { border-color: var(--c-focus); box-shadow: var(--ring); background: var(--c-surface); }
+.search input[type=text], .search input[type=search] { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: var(--fs-sm) var(--font-sans); color: var(--c-ink); }
+.search .btn { height: 36px; }
+.nav { display: flex; gap: var(--sp-1); }
+.nav a { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); color: var(--c-ink-2); font-weight: var(--fw-semi); font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.nav a:hover, .nav a.active { background: var(--c-primary-soft); color: var(--c-primary); }
+
+/* Menu cap hoc -> lop (tha xuong khi re chuot / dung phim Tab) */
+.nav__item { position: relative; }
+.nav__drop {
+    position: absolute; left: 0; top: 100%; z-index: var(--z-dropdown); min-width: 180px; margin-top: 6px; padding: var(--sp-2);
+    display: grid; gap: 2px; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--sh-3);
+    opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity var(--dur-fast), transform var(--dur-fast), visibility var(--dur-fast);
+}
+.nav__drop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
+.nav__item:hover .nav__drop, .nav__item:focus-within .nav__drop { opacity: 1; visibility: visible; transform: none; }
+.nav__drop a { border-radius: var(--r-md); }
+.topbar__actions { display: flex; align-items: center; gap: var(--sp-2); flex: 0 0 auto; }
+
+/* ---------- Khung trang ---------- */
+.section { padding: var(--sp-14) 0 0; }
+.section__head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.section__head h2 { margin: 0; }
+.section__head p { margin: var(--sp-1) 0 0; color: var(--c-mute); }
+
+.footer { margin-top: var(--sp-18); padding: var(--sp-10) 0 var(--sp-8); background: var(--c-leaf-800); color: var(--c-leaf-100); font-size: var(--fs-sm); }
+.footer a { color: #fff; }
+.footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: var(--sp-8); }
+.footer h4 { color: #fff; font-size: var(--fs-md); margin-bottom: var(--sp-3); }
+.footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--sp-2); }
+.footer__bottom { margin-top: var(--sp-8); padding-top: var(--sp-4); border-top: 1px solid rgba(255,255,255,.15); display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; color: var(--c-leaf-300); }
+@media (max-width: 760px) { .footer__grid { grid-template-columns: 1fr; } }
+
+/* ---------- The bo sach theo lop ---------- */
+.grid-sets { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-5); }
+.set-card {
+    position: relative; display: flex; flex-direction: column; gap: var(--sp-3); padding: var(--sp-5); overflow: hidden;
+    background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-md); color: var(--c-ink); text-decoration: none !important;
+    transition: border-color var(--dur-fast);
+}
+.set-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 120px; background: var(--set-bg, var(--c-sunken)); }
+.set-card--th   { --set-bg: var(--c-level-th-bg); }
+.set-card--thcs { --set-bg: var(--c-level-thcs-bg); }
+.set-card--thpt { --set-bg: var(--c-level-thpt-bg); }
+.set-card:hover { border-color: var(--c-line-2); }
+.set-card__stack { position: relative; height: 150px; margin: 0 auto; width: 200px; }
+.set-card__stack img {
+    position: absolute; bottom: 0; width: 92px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 2px 6px 6px 2px;
+    box-shadow: var(--sh-book); transition: transform var(--dur-slow) var(--ease-out);
+}
+.set-card__stack img:nth-child(1) { left: 6px;  transform: rotate(-9deg); z-index: 1; }
+.set-card__stack img:nth-child(2) { left: 54px; transform: translateY(-10px); z-index: 3; }
+.set-card__stack img:nth-child(3) { left: 102px; transform: rotate(9deg); z-index: 2; }
+.set-card__name { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.set-card__name h3 { margin: 0; font-size: var(--fs-2xl); font-weight: var(--fw-black); }
+.set-card__meta { display: flex; align-items: baseline; justify-content: space-between; color: var(--c-mute); font-size: var(--fs-sm); }
+
+/* ---------- 12. Trang rong ---------- */
+.empty { text-align: center; padding: var(--sp-10) var(--sp-5); color: var(--c-mute); }
+.empty .owl { width: 110px; margin: 0 auto var(--sp-4); }
+.empty h3 { color: var(--c-ink); }
+
+/* ---------- 13. Linh vat Cu Bong (SVG 3D) ---------- */
+.owl { display: block; overflow: visible; }
+.owl .owl-eyes { transform-box: fill-box; transform-origin: center; animation: owl-blink 4.5s infinite; }
+.owl .owl-page { transform-box: view-box; transform-origin: 60px 97px; animation: owl-flip 2.8s ease-in-out infinite; }
+.owl .owl-pupils { animation: owl-read 2.8s ease-in-out infinite; }
+@keyframes owl-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+@keyframes owl-flip { 0%, 35% { transform: scaleX(1); } 75%, 100% { transform: scaleX(-1); } }
+@keyframes owl-read { 0%, 30% { transform: translate(-1.5px, 1px); } 45%, 60% { transform: translate(1.5px, 1px); } 80%, 100% { transform: translate(-1.5px, 1px); } }
+
+.mascot { position: fixed; right: var(--sp-5); bottom: var(--sp-4); z-index: var(--z-mascot); display: flex; align-items: flex-end; gap: var(--sp-2); }
+.mascot__btn { border: 0; background: none; padding: 0; cursor: pointer; }
+.mascot__bubble {
+    position: relative; max-width: 220px; margin-bottom: 72px; padding: var(--sp-3) var(--sp-4);
+    background: var(--c-surface); border: 2px solid var(--c-sun-400); border-radius: var(--r-lg) var(--r-lg) 4px var(--r-lg);
+    font-size: var(--fs-sm); line-height: var(--lh-snug); box-shadow: var(--sh-2);
+}
+@media (prefers-reduced-motion: reduce) {
+    .owl *, .mascot__btn, .book3d__cover, .btn, .book-card { animation: none !important; transition: none !important; }
+}
+@media (max-width: 1100px) {
+    .nav { display: none; }
+    .topbar__in { gap: var(--sp-3); }
+}
+@media (max-width: 720px) {
+    /* Thanh tren 2 hang: logo + nut o tren, o tim kiem rong het o duoi */
+    .topbar__in { flex-wrap: wrap; height: auto; padding: var(--sp-3) var(--sp-4); row-gap: var(--sp-2); }
+    .topbar__actions { margin-left: auto; }
+    .search { order: 3; flex: 1 1 100%; max-width: none; }
+}
+@media (max-width: 640px) {
+    h1 { font-size: var(--fs-3xl); }
+    h2 { font-size: var(--fs-2xl); }
+    .logo { font-size: var(--fs-md); }
+    .mascot__bubble { display: none; }
+}
+
+/* ---------- Menu nguoi dung (thanh tren) ---------- */
+.user-menu__btn { gap: var(--sp-2); padding-left: var(--sp-1); }
+.user-menu__avatar { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c-primary); color: #fff; font-size: var(--fs-xs); font-weight: var(--fw-bold); }
+.user-menu__name { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav__drop--right { left: auto; right: 0; }
+.user-menu .nav__drop a { padding: var(--sp-2) var(--sp-3); color: var(--c-ink-2); font-size: var(--fs-sm); font-weight: var(--fw-semi); text-decoration: none; white-space: nowrap; }
+.user-menu .nav__drop a:hover { background: var(--c-primary-soft); color: var(--c-primary); }
+
+/* ---------- Nut gio nhay khi them sach (Ajax) ---------- */
+.badge-count.is-bump { animation: bump .35s ease-out; }
+@keyframes bump { 40% { transform: scale(1.35); } }
+
+/* ---------- Khung chat Cu Bong (R20, R21) ---------- */
+.mascot__bubble { border: 0; font: inherit; cursor: pointer; text-align: left; }
+.mascot__btn { position: relative; }
+.mascot__dot { position: absolute; top: 6px; right: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--c-cta); box-shadow: 0 0 0 3px var(--c-surface); }
+.mascot__dot--inline { position: static; display: inline-block; width: 9px; height: 9px; box-shadow: none; margin-left: 4px; vertical-align: middle; }
+.chatw {
+    position: fixed; right: var(--sp-5); bottom: 128px; z-index: var(--z-toast); width: min(380px, calc(100vw - 24px)); height: min(540px, calc(100vh - 160px));
+    display: flex; flex-direction: column; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-xl); box-shadow: var(--sh-3); overflow: hidden;
+}
+.chatw[hidden] { display: none; }
+.chatw__head { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); background: var(--c-leaf-800); color: #fff; }
+.chatw__head img { background: #fff; border-radius: 50%; padding: 2px; }
+.chatw__head div { display: grid; flex: 1; line-height: 1.25; }
+.chatw__head small { opacity: .85; font-size: var(--fs-xs); }
+.chatw__close { border: 0; background: transparent; color: #fff; font-size: var(--fs-lg); cursor: pointer; width: 34px; height: 34px; border-radius: 50%; }
+.chatw__close:hover { background: rgba(255,255,255,.15); }
+.chatw__tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: var(--bw) solid var(--c-line); }
+.chatw__tabs button { border: 0; background: var(--c-paper); padding: var(--sp-2); font: inherit; font-size: var(--fs-sm); font-weight: var(--fw-semi); color: var(--c-mute); cursor: pointer; border-bottom: 3px solid transparent; }
+.chatw__tabs button[aria-selected="true"] { background: var(--c-surface); color: var(--c-primary); border-bottom-color: var(--c-primary); }
+.chatw__log { flex: 1; overflow-y: auto; padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); background: var(--c-paper); }
+.chatw__msg { max-width: 85%; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-lg); font-size: var(--fs-sm); line-height: var(--lh-snug); }
+.chatw__msg p { margin: 0; white-space: pre-wrap; word-wrap: break-word; }
+.chatw__msg small { display: block; margin-top: 2px; font-size: 11px; opacity: .75; }
+.chatw__msg--bot, .chatw__msg--staff { align-self: flex-start; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-bottom-left-radius: 4px; }
+.chatw__msg--me { align-self: flex-end; background: var(--c-primary); color: #fff; border-bottom-right-radius: 4px; }
+.chatw__links { display: grid; gap: var(--sp-1); margin-top: var(--sp-2); }
+.chatw__links a { display: grid; padding: var(--sp-2); border-radius: var(--r-md); background: var(--c-primary-soft); color: var(--c-ink); text-decoration: none; font-size: var(--fs-xs); }
+.chatw__links a b { font-size: var(--fs-sm); color: var(--c-primary); }
+.chatw__links a:hover { box-shadow: inset 0 0 0 1px var(--c-primary); }
+.chatw__links .btn, .chatw__msg .btn { justify-self: start; margin-top: var(--sp-1); }
+.chatw__chips { display: flex; gap: var(--sp-1); overflow-x: auto; padding: var(--sp-2) var(--sp-3) 0; background: var(--c-surface); }
+.chatw__chips[hidden] { display: none; }
+.chatw__chips button { flex: none; border: var(--bw) solid var(--c-line); background: var(--c-surface); border-radius: var(--r-sm); padding: 4px 10px; font: inherit; font-size: var(--fs-xs); cursor: pointer; color: var(--c-ink-2); }
+.chatw__chips button:hover { border-color: var(--c-primary); color: var(--c-primary); }
+.chatw__form { display: flex; gap: var(--sp-2); padding: var(--sp-3); background: var(--c-surface); }
+.chatw__form .input { flex: 1; min-width: 0; }
+@media (max-width: 640px) { .chatw { right: 12px; bottom: 112px; } }

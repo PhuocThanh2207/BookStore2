@@ -1,0 +1,870 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>Báo cáo đồ án – Nhà Sách SGK</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 18mm; }
+body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.5; color: #111; max-width: 820px; margin: 24px auto; }
+h1 { font-size: 20pt; text-align: center; margin: 0 0 6pt; }
+h2 { font-size: 16pt; margin: 22pt 0 8pt; border-bottom: 1.5pt solid #14794F; padding-bottom: 3pt; color: #0B4F33; page-break-after: avoid; }
+h3 { font-size: 13.5pt; margin: 14pt 0 6pt; color: #14794F; page-break-after: avoid; }
+p, li { text-align: justify; }
+table { border-collapse: collapse; width: 99.6%; margin: 8pt 0 12pt; font-size: 11pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.75pt solid #999; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+th { background: #E6F4EC; }
+code { font-family: Consolas, monospace; font-size: 10.5pt; background: #F4F1EA; padding: 0 2pt; }
+pre { background: #F7F5EF; border: 0.75pt solid #D9D2C2; padding: 8pt; font-size: 9pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+blockquote { border-left: 3pt solid #FFC23D; background: #FFF8E6; margin: 8pt 0; padding: 6pt 10pt; font-style: italic; }
+figure { margin: 10pt 0 14pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; border: 0.75pt solid #CCC; }
+figcaption { font-size: 11pt; font-style: italic; color: #333; margin-top: 4pt; }
+hr { border: 0; page-break-after: always; }
+@media print { body { max-width: none; margin: 0; } }
+@media screen { hr { border-top: 1px dashed #bbb; margin: 28px 0; } }
+</style></head><body><h1>BÁO CÁO ĐỒ ÁN MÔN LẬP TRÌNH WEB VỚI ASP.NET</h1>
+<h2>Đề tài: Website bán sách giáo khoa lớp 1 – 12 “Nhà Sách SGK”</h2>
+<p><strong>Sinh viên thực hiện:</strong> «Họ tên» – MSSV «…» – Lớp «…»</p>
+<p><strong>Giảng viên hướng dẫn:</strong> «…»</p>
+<p><strong>Thời gian thực hiện:</strong> 14 ngày (tháng 12/2026)</p>
+<blockquote>
+<p>Các chỗ đánh dấu «…» là phần bạn tự điền. Mục 2 và mục 6 là phần khảo sát – so sánh <strong>của riêng bạn</strong> (cần tự vào 5 website và nhận xét); báo cáo chỉ dựng sẵn khung và tiêu chí.</p>
+</blockquote>
+<hr />
+<h2>MỤC LỤC</h2>
+<ol>
+<li>Giới thiệu đề tài</li>
+<li>Khảo sát 5 website cùng chủ đề</li>
+<li>Phân tích thiết kế</li>
+<li>Cài đặt</li>
+<li>Kết quả</li>
+<li>So sánh với website tốt nhất / tệ nhất</li>
+<li>Kết luận và hướng phát triển</li>
+</ol>
+<p>Phụ lục A – Hướng dẫn chạy · Phụ lục B – Bảng đối chiếu yêu cầu</p>
+<hr />
+<h2>1. Giới thiệu đề tài</h2>
+<h3>1.1 Lý do chọn đề tài</h3>
+<p>Mỗi năm học, phụ huynh phải mua trọn bộ 5 – 14 cuốn sách giáo khoa cho từng lớp. Mua lẻ ở nhà sách dễ thiếu cuốn, mất thời gian; các trang bán sách lớn lại trộn sách giáo khoa với hàng chục nghìn đầu sách khác nên khó tìm đúng bộ. “Nhà Sách SGK” tập trung vào một việc: <strong>chọn lớp → thấy trọn bộ → đặt một lần</strong>, giao tận nhà ở khu vực Cao Lãnh – Đồng Tháp, thanh toán khi nhận hàng hoặc qua VNPay.</p>
+<h3>1.2 Mục tiêu</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mục tiêu</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G1</td>
+<td>Phủ đủ kiến thức giáo trình Ch.1–7, thể hiện OOP / SOLID / Clean Architecture</td>
+<td>Bảng ánh xạ ở mục 4.2</td>
+</tr>
+<tr>
+<td>G2</td>
+<td>Tự giải thích được toàn bộ code</td>
+<td>Mỗi Use Case đi qua 4 tầng theo cùng một khuôn (mục 4.3)</td>
+</tr>
+<tr>
+<td>G3</td>
+<td>Luồng mua hàng chạy trọn vẹn, cả COD lẫn thanh toán online</td>
+<td><code>Tests/e2e_flow.py</code>: <strong>17/17 bước đạt</strong> (mục 5.4)</td>
+</tr>
+<tr>
+<td>G4</td>
+<td>Quy tắc phụ thuộc không bị phá</td>
+<td>Trong <code>BookStoreWeb</code> chỉ <code>CompositionRoot.cs</code> dùng <code>DataAccess</code> (mục 4.1)</td>
+</tr>
+<tr>
+<td>G5</td>
+<td>Xong phần bắt buộc (P0) hết ngày 10</td>
+<td>P0 xong ngày 10, P1 xong ngày 12</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3 Phạm vi và công nghệ</h3>
+<ul>
+<li><strong>Người dùng:</strong> khách vãng lai, khách hàng (đã đăng nhập), quản trị viên.</li>
+<li><strong>Công nghệ (đúng giáo trình):</strong> ASP.NET Web Forms (.NET Framework 4.8), C#, SQL Server, LINQ to SQL, IIS Express.</li>
+<li><strong>Nâng cao:</strong> Clean Architecture 4 project, REST API (ASP.NET Web API 2) + Ajax JSON, Chart.js, cổng thanh toán VNPay (HMAC-SHA512), gửi email (Gmail SMTP), chatbot theo từ khóa.</li>
+<li><strong>Không làm</strong> (giữ phạm vi 14 ngày / 1 người): ứng dụng di động, nhiều kho hàng, mã giảm giá, chatbot gọi AI trả phí.</li>
+</ul>
+<hr />
+<h2>2. Khảo sát 5 website cùng chủ đề</h2>
+<blockquote>
+<p><strong>Phần này bạn tự khảo sát.</strong> Gợi ý chọn website: trang bán sách giáo khoa của nhà xuất bản, các nhà sách lớn có bán online, sàn thương mại điện tử có gian hàng sách giáo khoa, nhà sách địa phương có website. Với mỗi trang, mở trên máy tính <strong>và</strong> điện thoại, thử tìm “trọn bộ sách lớp 6” rồi đi tới bước thanh toán (không cần đặt thật).</p>
+</blockquote>
+<h3>2.1 Tiêu chí đánh giá (thang 1 – 5)</h3>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Cách kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tìm đúng bộ sách theo lớp</td>
+<td>Có lọc theo lớp / bộ trọn gói không? Mấy lần bấm thì thấy đủ bộ lớp 6?</td>
+</tr>
+<tr>
+<td>Thông tin sách</td>
+<td>Có ảnh bìa, giá, tồn kho, nội dung giới thiệu, đánh giá?</td>
+</tr>
+<tr>
+<td>Giỏ hàng và đặt hàng</td>
+<td>Số bước từ giỏ tới đặt xong; có bắt đăng ký trước không?</td>
+</tr>
+<tr>
+<td>Thanh toán</td>
+<td>COD, chuyển khoản, cổng online (VNPay, ví…)?</td>
+</tr>
+<tr>
+<td>Theo dõi đơn</td>
+<td>Có trang đơn hàng, trạng thái, email thông báo?</td>
+</tr>
+<tr>
+<td>Giao diện, điện thoại</td>
+<td>Có tràn màn hình, chữ quá nhỏ, nút khó bấm trên điện thoại?</td>
+</tr>
+<tr>
+<td>Tốc độ, hỗ trợ</td>
+<td>Trang tải nhanh không? Có chat / hotline?</td>
+</tr>
+</tbody>
+</table>
+<h3>2.2 Kết quả khảo sát</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Website (địa chỉ)</th>
+<th>Tìm theo lớp</th>
+<th>Thông tin sách</th>
+<th>Đặt hàng</th>
+<th>Thanh toán</th>
+<th>Theo dõi đơn</th>
+<th>Điện thoại</th>
+<th>Hỗ trợ</th>
+<th>Tổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>«…»</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+<td>« »</td>
+</tr>
+<tr>
+<td>2</td>
+<td>«…»</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>«…»</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>«…»</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td>«…»</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 Website tốt nhất và tệ nhất</h3>
+<ul>
+<li><strong>Tốt nhất:</strong> «tên website» – vì «…» (chụp 1–2 ảnh màn hình minh họa).</li>
+<li><strong>Tệ nhất:</strong> «tên website» – vì «…».</li>
+<li><strong>Rút ra cho đồ án:</strong> «những điểm tốt sẽ học theo, điểm dở sẽ tránh» – ví dụ: lọc theo lớp ngay trang chủ, nút “thêm cả bộ vào giỏ”, cho xem giỏ khi chưa đăng nhập…</li>
+</ul>
+<hr />
+<h2>3. Phân tích thiết kế</h2>
+<h3>3.1 Tác nhân và use case</h3>
+<figure><img src="so_do/5-use-case.png" alt="Hình 3.5 – Sơ đồ use case"/><figcaption>Hình 3.5 – Sơ đồ use case</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Tác nhân</th>
+<th>Chức năng chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Khách vãng lai</td>
+<td>Xem sách / bộ sách theo lớp, tìm kiếm (tên + lớp + khoảng giá), giỏ hàng trong Session, hỏi chatbot Cú Bông, đăng ký, đăng nhập, quên mật khẩu bằng mã OTP qua email</td>
+</tr>
+<tr>
+<td>Khách hàng</td>
+<td>Mọi chức năng của khách vãng lai + giỏ lưu CSDL (gộp khi đăng nhập), đặt hàng COD / VNPay, xem – hủy đơn, in hóa đơn, đánh giá đơn đã giao, sửa hồ sơ, đổi mật khẩu, chat với nhân viên</td>
+</tr>
+<tr>
+<td>Quản trị viên</td>
+<td>Danh mục, sách (ảnh bìa, mô tả), xử lý đơn 6 trạng thái, khóa / phân quyền tài khoản, thống kê doanh thu, trả lời chat</td>
+</tr>
+<tr>
+<td>VNPay</td>
+<td>Nhận yêu cầu thanh toán, trả kết quả về trang web và gọi IPN</td>
+</tr>
+<tr>
+<td>Gmail (SMTP)</td>
+<td>Gửi email xác nhận đơn, đổi trạng thái đơn, mã OTP</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 Sơ đồ tuần tự</h3>
+<p><strong>Đặt hàng (COD).</strong> Ghi đơn, trừ kho, xóa giỏ nằm trong <strong>một giao dịch</strong>; email gửi <strong>sau</strong> khi lưu, gửi lỗi không làm hỏng đơn.</p>
+<figure><img src="so_do/3-tuan-tu-dat-hang.png" alt="Hình 3.3 – Sơ đồ tuần tự đặt hàng"/><figcaption>Hình 3.3 – Sơ đồ tuần tự đặt hàng</figcaption></figure>
+<p><strong>Thanh toán VNPay.</strong> Trang trả về và IPN dùng chung một hàm <code>HandleCallback</code>: kiểm chữ ký → kiểm số tiền → <code>TxnRef</code> đã có trong bảng <code>Payments</code> thì bỏ qua, nên VNPay gọi lại nhiều lần cũng chỉ xử lý một lần. Thất bại thì trả sách lại kho; khách có thể thanh toán lại.</p>
+<figure><img src="so_do/4-tuan-tu-vnpay.png" alt="Hình 3.4 – Sơ đồ tuần tự thanh toán VNPay"/><figcaption>Hình 3.4 – Sơ đồ tuần tự thanh toán VNPay</figcaption></figure>
+<h3>3.3 Cơ sở dữ liệu</h3>
+<figure><img src="so_do/2-erd.png" alt="Hình 3.2 – Lược đồ CSDL BOOKSTORE"/><figcaption>Hình 3.2 – Lược đồ CSDL BOOKSTORE</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Bảng</th>
+<th>Ý nghĩa</th>
+<th>Ràng buộc đáng chú ý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accounts</td>
+<td>Tài khoản</td>
+<td>Email UNIQUE (cần cho quên mật khẩu); Permission 0 khách / 1 quản trị; Lock</td>
+</tr>
+<tr>
+<td>Menus</td>
+<td>Cấp học (Parent = 0) và lớp</td>
+<td>Tên bảng/cột giữ theo CSDL NEWS của giáo trình</td>
+</tr>
+<tr>
+<td>PageItems</td>
+<td>Sách</td>
+<td>Price ≥ 0, Stock ≥ 0; OrderKey = lượt xem</td>
+</tr>
+<tr>
+<td>Carts</td>
+<td>Giỏ của khách đã đăng nhập</td>
+<td>Khóa (Username, ID_P); Quantity 1–999</td>
+</tr>
+<tr>
+<td>Orders / OrderDetails</td>
+<td>Đơn và dòng đơn</td>
+<td>Status 0–5; PaymentMethod; PaymentStatus; giá chốt lúc đặt</td>
+</tr>
+<tr>
+<td>Payments</td>
+<td>Kết quả VNPay trả về</td>
+<td>TxnRef UNIQUE – chống xử lý trùng</td>
+</tr>
+<tr>
+<td>PasswordResets</td>
+<td>Mã OTP</td>
+<td>Lưu bản băm SHA-256; hết hạn 10 phút; Used; Attempts (sai 5 lần thì hủy)</td>
+</tr>
+<tr>
+<td>Reviews</td>
+<td>Đánh giá đơn</td>
+<td>ID_OD UNIQUE – mỗi đơn 1 lần; Stars 1–5</td>
+</tr>
+<tr>
+<td>ChatMessages</td>
+<td>Tin nhắn khách ↔ cửa hàng</td>
+<td>FromAdmin, IsRead (đếm tin chưa đọc)</td>
+</tr>
+</tbody>
+</table>
+<p>Khóa chính sinh bằng <strong>Max + 1</strong> trong code (theo giáo trình). Khi hai người lưu cùng lúc bị trùng khóa, <code>UseCaseBase.RunWithRetry</code> đọc lại và thử lại.</p>
+<h3>3.4 Kiến trúc</h3>
+<figure><img src="so_do/1-kien-truc.png" alt="Hình 3.1 – Clean Architecture"/><figcaption>Hình 3.1 – Clean Architecture</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Nguyên tắc</th>
+<th>Thể hiện trong code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S</strong> – Một trách nhiệm</td>
+<td>Mỗi nhóm Use Case một lớp (<code>CartUseCases</code>, <code>OrderUseCases</code>, <code>PaymentUseCases</code>…); <code>EntityMapper</code> chỉ chuyển đổi dòng CSDL ↔ Entity</td>
+</tr>
+<tr>
+<td><strong>O</strong> – Mở rộng không sửa</td>
+<td>Thêm cách gửi email mới = thêm lớp hiện thực <code>IEmailSender</code>, không sửa Use Case (đã có <code>SmtpEmailSender</code> và <code>PickupDirectoryEmailSender</code>)</td>
+</tr>
+<tr>
+<td><strong>L</strong> – Thay thế được</td>
+<td><code>CustomerPage</code> / <code>ShopperPage</code> / <code>AdminPage</code> thay được <code>BasePage</code>; <code>RequireAdmin</code> kế thừa <code>RequireCustomer</code></td>
+</tr>
+<tr>
+<td><strong>I</strong> – Interface nhỏ</td>
+<td>Mỗi port một việc: <code>IClock</code>, <code>IPasswordHasher</code>, <code>IOtpService</code>, <code>ISiteLinks</code>, <code>ICartStore</code>…</td>
+</tr>
+<tr>
+<td><strong>D</strong> – Phụ thuộc vào trừu tượng</td>
+<td>Use Case chỉ biết interface; <code>CompositionRoot</code> tiêm hiện thực cụ thể</td>
+</tr>
+</tbody>
+</table>
+<h3>3.5 Thiết kế giao diện</h3>
+<p>Hệ thống thiết kế riêng (<code>DESIGN_SYSTEM.md</code>, <code>Layout/tokens.css</code>): màu xanh lá chủ đạo, cam cho nút hành động, mỗi cấp học một màu; mọi cặp màu chữ / nền đạt tương phản WCAG AA ≥ 4.5:1. Ảnh bìa SGK thật hiển thị dạng sách 3D; linh vật <strong>Cú Bông</strong> (SVG tự vẽ) là lối vào chatbot.</p>
+<hr />
+<h2>4. Cài đặt</h2>
+<h3>4.1 Cấu trúc 4 project</h3>
+<pre><code>BookStore2/
+├─ BookStore.Domain/        Entity, Value Object, Enum, DomainException   (không tham chiếu project nào)
+├─ BookStore.Application/   Use Case, DTO, Port (interface), Result&lt;T&gt;    (→ Domain)
+├─ DataAccess/              LINQ to SQL (.dbml), Repository, Adapter      (→ Application, Domain)
+├─ BookStoreWeb/            Web Forms + Web API 2 + CompositionRoot       (DataAccess CHỈ ở CompositionRoot)
+├─ Database/                BOOKSTORE.sql (tạo lại CSDL + dữ liệu mẫu), BOOKSTORE.bak
+└─ Tests/                   api_test.py, e2e_flow.py, chup_anh.ps1
+</code></pre>
+<p>Khoảng 8.400 dòng C# (không tính file sinh tự động), 27 trang <code>.aspx</code> / MasterPage, 9 Web API controller. Kiểm tra quy tắc phụ thuộc (G4): tìm chữ <code>DataAccess</code> trong <code>BookStoreWeb</code> chỉ ra <code>App_Code/CompositionRoot.cs</code>; Domain và Application không <code>using System.Web</code> / <code>System.Data</code>.</p>
+<h3>4.2 Ánh xạ giáo trình</h3>
+<table>
+<thead>
+<tr>
+<th>Kiến thức</th>
+<th>Thể hiện ở</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ch.1 Tổng quan</td>
+<td>Web Site ASP.NET .NET 4.8 chạy trên IIS Express; <code>Global.asax</code></td>
+</tr>
+<tr>
+<td>SQL Server</td>
+<td>CSDL BOOKSTORE 10 bảng, khóa ngoại, CHECK, UNIQUE, chỉ mục; script <code>BOOKSTORE.sql</code>; sao lưu <code>BOOKSTORE.bak</code></td>
+</tr>
+<tr>
+<td>Ch.2 HTML / CSS / Layout</td>
+<td><code>Layout/Site.master</code>, <code>Layout/Admin.master</code>; CSS theo BEM + biến CSS (<code>tokens.css</code>)</td>
+</tr>
+<tr>
+<td>Ch.3.1 C# / OOP</td>
+<td>Entity có hành vi (<code>Book.TakeStock</code>, <code>Order.MoveNext</code>), Value Object (<code>Money</code>, <code>Quantity</code>, <code>Rating</code>), kế thừa <code>BasePage</code>, interface Port</td>
+</tr>
+<tr>
+<td>Ch.3.2 LINQ to SQL</td>
+<td><code>DataAccess/Persistence/BookStore.dbml</code>, <code>Linq*Repository</code>, <code>LinqUnitOfWork</code> (SubmitChanges = 1 giao dịch)</td>
+</tr>
+<tr>
+<td>Ch.4 Controls</td>
+<td>Form đăng ký / đặt hàng / sửa sách; <code>RequiredFieldValidator</code>, <code>RegularExpressionValidator</code>, <code>CompareValidator</code>, <code>RangeValidator</code>; <code>Repeater</code>, <code>DropDownList</code>, <code>FileUpload</code></td>
+</tr>
+<tr>
+<td>Ch.5 List – Detail – Find</td>
+<td><code>BookLists.aspx</code> (phân trang, sắp xếp), <code>ViewBook.aspx</code>, <code>Search.aspx</code> (tên + lớp + khoảng giá, không phân biệt dấu)</td>
+</tr>
+<tr>
+<td>Ch.6 Upload – Editor</td>
+<td><code>admin/BookEdit.aspx</code>: tải ảnh bìa (kiểm nội dung file, ≤ 2 MB) + trình soạn thảo mô tả (HTML được lọc ở máy chủ)</td>
+</tr>
+<tr>
+<td>Ch.7 Hoàn chỉnh</td>
+<td>Session (đăng nhập, giỏ), MD5, phân quyền <code>AdminPage</code>, trang quản trị, biến <code>Application</code> đếm truy cập / người online</td>
+</tr>
+<tr>
+<td>Web API / Ajax JSON</td>
+<td>9 controller Web API 2 (JSON camelCase); nút “+ Giỏ”, chatbot, chat, thống kê gọi API bằng <code>fetch</code></td>
+</tr>
+<tr>
+<td>Tích hợp bên ngoài</td>
+<td>VNPay (HMAC-SHA512, IPN), Gmail SMTP, Chart.js</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 Một Use Case đi qua 4 tầng (ví dụ: đặt hàng)</h3>
+<ol>
+<li><strong>Presentation</strong> – <code>Checkout.aspx.cs</code> kiểm tra form bằng Validator rồi gọi <code>CompositionRoot.Orders.PlaceOrder(...)</code>.</li>
+<li><strong>Application</strong> – <code>OrderUseCases.PlaceOrder</code> lấy giỏ, gọi Domain, lưu, gửi email:</li>
+</ol>
+<pre><code class="language-csharp">var placed = RunWithRetry(uow =&gt;
+{
+    var cart = uow.Carts.Get(_user.Username);
+    if (cart.IsEmpty) return Result.Fail&lt;long&gt;(&quot;Giỏ hàng đang trống, chưa đặt được đơn.&quot;);
+    // ... lấy từng cuốn sách trong giỏ ...
+    var order = Order.Place(uow.Orders.NextId(), _user.Username, r.RecipientName, r.Phone, r.Address,
+                            r.Note, r.PaymentMethod, _clock.Now, items);
+    foreach (var item in items) uow.Books.Update(item.Key);   // đã trừ kho
+    uow.Orders.Add(order);
+    cart.Clear();
+    uow.Carts.Save(_user.Username, cart, _clock.Now);
+    return Result.Ok(order.Id);                               // Run() Commit 1 giao dịch
+});
+</code></pre>
+<ol>
+<li><strong>Domain</strong> – luật nằm trong Entity, không phụ thuộc CSDL:</li>
+</ol>
+<pre><code class="language-csharp">public void TakeStock(Quantity quantity)
+{
+    DomainException.When(IsHidden, &quot;Sách “&quot; + Title + &quot;” đã ngừng bán.&quot;);
+    DomainException.When(quantity.Value &gt; Stock, &quot;Sách “&quot; + Title + &quot;” chỉ còn &quot; + Stock + &quot; cuốn.&quot;);
+    Stock -= quantity.Value;
+}
+</code></pre>
+<ol>
+<li><strong>Infrastructure</strong> – <code>LinqUnitOfWork.Commit()</code> gọi <code>SubmitChanges()</code>; trùng khóa hoặc dữ liệu vừa bị người khác sửa thì ném lỗi riêng để <code>RunWithRetry</code> thử lại:</li>
+</ol>
+<pre><code class="language-csharp">protected Result&lt;T&gt; RunWithRetry&lt;T&gt;(Func&lt;IUnitOfWork, Result&lt;T&gt;&gt; work)
+{
+    for (int attempt = 1; ; attempt++)
+    {
+        try { return Run(work); }
+        catch (Exception ex) when (IsRetryable(ex) &amp;&amp; attempt &lt; MaxRetry) { /* đọc lại, thử lại */ }
+        catch (Exception ex) when (IsRetryable(ex)) { return Result.Fail&lt;T&gt;(&quot;Hệ thống đang bận, bạn vui lòng thử lại.&quot;); }
+    }
+}
+</code></pre>
+<h3>4.4 Chữ ký VNPay</h3>
+<pre><code class="language-csharp">private string Sign(string data)      // data = các tham số vnp_* sắp xếp theo tên, đã UrlEncode
+{
+    using (var hmac = new HMACSHA512(Encoding.UTF8.GetBytes(_hashSecret)))
+    {
+        var hash = hmac.ComputeHash(Encoding.UTF8.GetBytes(data));
+        var sb = new StringBuilder(hash.Length * 2);
+        foreach (var b in hash) sb.Append(b.ToString(&quot;x2&quot;));
+        return sb.ToString();
+    }
+}
+</code></pre>
+<h3>4.5 Danh sách API (tiền tố <code>/api</code>, JSON)</h3>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Endpoint</th>
+<th>Quyền</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sách</td>
+<td><code>GET books</code>, <code>GET books/{id}</code>, <code>GET books/search?q=&amp;grade=&amp;min=&amp;max=</code>, <code>GET books/{id}/reviews</code>, <code>GET books/new</code>, <code>GET books/popular</code>, <code>GET categories</code></td>
+<td>Công khai</td>
+</tr>
+<tr>
+<td>Giỏ</td>
+<td><code>GET cart</code>, <code>POST cart/items</code>, <code>PUT cart/items/{id}</code>, <code>DELETE cart/items/{id}</code></td>
+<td>Công khai (Session / CSDL)</td>
+</tr>
+<tr>
+<td>Đơn</td>
+<td><code>POST orders</code>, <code>GET orders/mine</code>, <code>GET orders/{id}</code>, <code>POST orders/{id}/cancel</code>, <code>POST orders/{id}/review</code></td>
+<td>Khách đã đăng nhập</td>
+</tr>
+<tr>
+<td>Thanh toán</td>
+<td><code>POST payments/vnpay/{orderId}</code>, <code>GET payments/vnpay/ipn</code></td>
+<td>Khách / VNPay</td>
+</tr>
+<tr>
+<td>Chat</td>
+<td><code>POST chatbot/ask</code>, <code>GET/POST chat/messages</code>, <code>GET chat/unread</code></td>
+<td>Công khai / Khách</td>
+</tr>
+<tr>
+<td>Quản trị</td>
+<td><code>GET admin/dashboard?from=&amp;to=</code>, <code>POST admin/orders/{id}/next</code>, <code>POST admin/orders/{id}/cancel</code>, <code>GET admin/chat/threads</code>, <code>GET/POST admin/chat/{username}</code></td>
+<td>Quản trị viên</td>
+</tr>
+</tbody>
+</table>
+<p>Mã lỗi: dữ liệu sai <strong>400</strong>, chưa đăng nhập <strong>401</strong>, không đủ quyền <strong>403</strong>, không có <strong>404</strong>.</p>
+<h3>4.6 Các biện pháp an toàn</h3>
+<table>
+<thead>
+<tr>
+<th>Nguy cơ</th>
+<th>Cách chặn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Giả mạo yêu cầu (CSRF) qua API</td>
+<td>Request ghi phải có header <code>X-Requested-With</code> (trang khác không gửi được)</td>
+</tr>
+<tr>
+<td>Chèn mã (XSS)</td>
+<td>Mọi dữ liệu người dùng <code>HtmlEncode</code> / <code>textContent</code>; mô tả sách lọc bằng <code>HtmlSanitizer</code> (bỏ <code>&lt;script&gt;</code>, <code>onclick</code>, <code>javascript:</code>)</td>
+</tr>
+<tr>
+<td>SQL Injection</td>
+<td>Chỉ dùng LINQ to SQL (truy vấn có tham số)</td>
+</tr>
+<tr>
+<td>Đoán mật khẩu</td>
+<td>Sai 5 lần / 10 phút → khóa đăng nhập 5 phút</td>
+</tr>
+<tr>
+<td>Cố định phiên (session fixation)</td>
+<td>Đăng nhập / đăng ký xong thì đổi mã phiên mới</td>
+</tr>
+<tr>
+<td>Dò tài khoản qua “Quên mật khẩu”</td>
+<td>Email có hay không cũng hiện cùng một câu</td>
+</tr>
+<tr>
+<td>Sửa URL kết quả thanh toán</td>
+<td>Kiểm chữ ký HMAC-SHA512 + số tiền; xử lý trùng chặn bằng <code>TxnRef</code> UNIQUE</td>
+</tr>
+<tr>
+<td>Tải file độc lên</td>
+<td>Chỉ JPG / PNG / GIF ≤ 2 MB, kiểm byte đầu file, đặt tên ngẫu nhiên</td>
+</tr>
+<tr>
+<td>Lộ khóa bí mật</td>
+<td>Khóa Gmail / VNPay để trong <code>Secrets.config</code> (không nộp kèm, chặn tải qua web)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>5. Kết quả</h2>
+<h3>5.1 Giao diện khách hàng</h3>
+<figure><img src="anh/01-trang-chu.png" alt="Trang chủ: bìa SGK 3D, nút chọn bộ sách theo lớp"/><figcaption>Hình 5.1 – Trang chủ: bìa SGK 3D, nút chọn bộ sách theo lớp</figcaption></figure>
+<figure><img src="anh/02-bo-sach-theo-lop.png" alt="Bộ sách theo lớp: số cuốn và giá trọn bộ"/><figcaption>Hình 5.2 – Bộ sách theo lớp: số cuốn và giá trọn bộ</figcaption></figure>
+<figure><img src="anh/04-danh-sach-lop-6.png" alt="Danh sách Lớp 6: nút thêm cả bộ vào giỏ, sắp xếp, phân trang"/><figcaption>Hình 5.3 – Danh sách Lớp 6: nút thêm cả bộ vào giỏ, sắp xếp, phân trang</figcaption></figure>
+<figure><img src="anh/05-chi-tiet-sach.png" alt="Chi tiết sách: tồn kho, điểm đánh giá trung bình, nhận xét"/><figcaption>Hình 5.4 – Chi tiết sách: tồn kho, điểm đánh giá trung bình, nhận xét</figcaption></figure>
+<figure><img src="anh/06-tim-kiem-loc-gia.png" alt="Tìm kiếm theo tên + lớp + khoảng giá (gõ không dấu)"/><figcaption>Hình 5.5 – Tìm kiếm theo tên + lớp + khoảng giá (gõ không dấu)</figcaption></figure>
+<figure><img src="anh/07-chatbot-cu-bong.png" alt="Chatbot Cú Bông trả lời giá trọn bộ và tìm sách"/><figcaption>Hình 5.6 – Chatbot Cú Bông trả lời giá trọn bộ và tìm sách</figcaption></figure>
+<figure><img src="anh/09-gio-hang.png" alt="Giỏ hàng"/><figcaption>Hình 5.7 – Giỏ hàng</figcaption></figure>
+<figure><img src="anh/10-dat-hang.png" alt="Đặt hàng: chọn COD hoặc VNPay"/><figcaption>Hình 5.8 – Đặt hàng: chọn COD hoặc VNPay</figcaption></figure>
+<figure><img src="anh/13-don-cua-toi.png" alt="Đơn của tôi: lọc theo trạng thái"/><figcaption>Hình 5.9 – Đơn của tôi: lọc theo trạng thái</figcaption></figure>
+<figure><img src="anh/14-chi-tiet-don-da-danh-gia.png" alt="Chi tiết đơn: thanh tiến trình, đánh giá đã gửi"/><figcaption>Hình 5.10 – Chi tiết đơn: thanh tiến trình, đánh giá đã gửi</figcaption></figure>
+<figure><img src="anh/15-hoa-don.png" alt="Hóa đơn in được"/><figcaption>Hình 5.11 – Hóa đơn in được</figcaption></figure>
+<figure><img src="anh/17-chat-nhan-vien.png" alt="Chat với nhân viên trong khung Cú Bông"/><figcaption>Hình 5.12 – Chat với nhân viên trong khung Cú Bông</figcaption></figure>
+<figure><img src="anh/30-dien-thoai-trang-chu.png" alt="Giao diện điện thoại"/><figcaption>Hình 5.13 – Giao diện điện thoại</figcaption></figure>
+<h3>5.2 Thanh toán VNPay và email</h3>
+<figure><img src="anh/11-cong-thanh-toan-gia-lap.png" alt="Cổng thanh toán (bản giả lập trên máy, ký giống VNPay)"/><figcaption>Hình 5.14 – Cổng thanh toán (bản giả lập trên máy, ký giống VNPay)</figcaption></figure>
+<figure><img src="anh/12-thanh-toan-thanh-cong.png" alt="Kết quả thanh toán thành công"/><figcaption>Hình 5.15 – Kết quả thanh toán thành công</figcaption></figure>
+<figure><img src="anh/18-email-don-hang.png" alt="Email xác nhận đơn hàng"/><figcaption>Hình 5.16 – Email xác nhận đơn hàng</figcaption></figure>
+<blockquote>
+<p>«Khi đã có tài khoản VNPay sandbox và Gmail: chụp thêm trang thanh toán thật của VNPay và email trong hộp thư Gmail để thay hai ảnh trên.»</p>
+</blockquote>
+<h3>5.3 Giao diện quản trị</h3>
+<figure><img src="anh/20-qt-tong-quan.png" alt="Tổng quan"/><figcaption>Hình 5.17 – Tổng quan</figcaption></figure>
+<figure><img src="anh/21-qt-thong-ke.png" alt="Thống kê doanh thu (Chart.js)"/><figcaption>Hình 5.18 – Thống kê doanh thu (Chart.js)</figcaption></figure>
+<figure><img src="anh/22-qt-don-hang.png" alt="Danh sách đơn hàng theo trạng thái"/><figcaption>Hình 5.19 – Danh sách đơn hàng theo trạng thái</figcaption></figure>
+<figure><img src="anh/23-qt-xu-ly-don.png" alt="Xử lý đơn: chỉ một nút bước kế tiếp + Hủy"/><figcaption>Hình 5.20 – Xử lý đơn: chỉ một nút bước kế tiếp + Hủy</figcaption></figure>
+<figure><img src="anh/24-qt-sach.png" alt="Quản lý sách: lọc, cảnh báo sắp hết hàng"/><figcaption>Hình 5.21 – Quản lý sách: lọc, cảnh báo sắp hết hàng</figcaption></figure>
+<figure><img src="anh/25-qt-sua-sach.png" alt="Sửa sách: tải ảnh bìa, soạn mô tả"/><figcaption>Hình 5.22 – Sửa sách: tải ảnh bìa, soạn mô tả</figcaption></figure>
+<figure><img src="anh/26-qt-danh-muc.png" alt="Danh mục"/><figcaption>Hình 5.23 – Danh mục</figcaption></figure>
+<figure><img src="anh/27-qt-tai-khoan.png" alt="Tài khoản: khóa, phân quyền"/><figcaption>Hình 5.24 – Tài khoản: khóa, phân quyền</figcaption></figure>
+<figure><img src="anh/28-qt-chat.png" alt="Chat với khách"/><figcaption>Hình 5.25 – Chat với khách</figcaption></figure>
+<h3>5.4 Kiểm thử</h3>
+<table>
+<thead>
+<tr>
+<th>Bộ kiểm thử</th>
+<th>Nội dung</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tests/e2e_flow.py</code> (G3)</td>
+<td>Tìm sách → giỏ → đặt VNPay → thanh toán → email → quản trị xử lý 4 bước (4 email) → đánh giá → điểm trung bình; luồng COD</td>
+<td><strong>17/17 bước đạt</strong></td>
+</tr>
+<tr>
+<td><code>Tests/api_test.py</code> (R18)</td>
+<td>Mã lỗi của mọi API theo 3 vai, chống CSRF, đặt / hủy đơn qua API, đổi mã phiên khi đăng nhập, chặn đoán mật khẩu, thống kê, chat</td>
+<td><strong>44/44 đạt</strong></td>
+</tr>
+<tr>
+<td>Kiểm tra tay trên trình duyệt</td>
+<td>Mỗi chức năng R1–R22 (Phụ lục B), cả màn hình máy tính và điện thoại</td>
+<td>Đạt</td>
+</tr>
+<tr>
+<td>Đối chiếu số liệu</td>
+<td>Thống kê 30 ngày so với câu SQL viết tay (720.000đ / 12 đơn giao / 29 đơn đặt / 4 đơn chờ)</td>
+<td>Khớp</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>6. So sánh với website tốt nhất / tệ nhất</h2>
+<blockquote>
+<p><strong>Phần này bạn tự điền</strong> sau khi làm mục 2. Gợi ý: so theo đúng các tiêu chí ở mục 2.1 và nói rõ đồ án hơn / kém ở đâu, vì sao.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>Website tốt nhất «…»</th>
+<th>Website tệ nhất «…»</th>
+<th>Nhà Sách SGK</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tìm đúng bộ sách theo lớp</td>
+<td>« »</td>
+<td>« »</td>
+<td>Chọn lớp ngay trang chủ; thấy số cuốn + giá trọn bộ; thêm cả bộ bằng 1 nút</td>
+</tr>
+<tr>
+<td>Thông tin sách</td>
+<td>« »</td>
+<td>« »</td>
+<td>Ảnh bìa thật, tồn kho, giới thiệu, điểm đánh giá từ đơn đã giao</td>
+</tr>
+<tr>
+<td>Đặt hàng</td>
+<td>« »</td>
+<td>« »</td>
+<td>Giỏ dùng được khi chưa đăng nhập, gộp khi đăng nhập; đặt trong 1 trang</td>
+</tr>
+<tr>
+<td>Thanh toán</td>
+<td>« »</td>
+<td>« »</td>
+<td>COD + VNPay (thử lại được khi thất bại)</td>
+</tr>
+<tr>
+<td>Theo dõi đơn</td>
+<td>« »</td>
+<td>« »</td>
+<td>6 trạng thái, email mỗi lần đổi, hóa đơn in được</td>
+</tr>
+<tr>
+<td>Điện thoại</td>
+<td>« »</td>
+<td>« »</td>
+<td>Bố cục tự co giãn, không tràn ngang</td>
+</tr>
+<tr>
+<td>Hỗ trợ</td>
+<td>« »</td>
+<td>« »</td>
+<td>Chatbot trả lời ngay + chat với nhân viên</td>
+</tr>
+<tr>
+<td>Quy mô, độ tin cậy</td>
+<td>« »</td>
+<td>« »</td>
+<td>Đồ án sinh viên: ít đầu sách, chưa vận hành thật</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>7. Kết luận và hướng phát triển</h2>
+<h3>7.1 Đã làm được</h3>
+<ul>
+<li>Đủ 18 yêu cầu bắt buộc (R1–R18) và 4 yêu cầu nâng cao (R19–R22) của đặc tả; luồng mua hàng trọn vẹn cả COD lẫn VNPay.</li>
+<li>Clean Architecture 4 project với quy tắc phụ thuộc được kiểm tra; nghiệp vụ nằm trong Domain, không lẫn vào trang.</li>
+<li>Có bộ kiểm thử tự động (61 phép thử) và bản sao lưu CSDL.</li>
+</ul>
+<h3>7.2 Hạn chế (nói thẳng)</h3>
+<ul>
+<li><strong>VNPay và Gmail chưa chạy với tài khoản thật:</strong> đang dùng cổng giả lập trên máy (ký đúng chuẩn VNPay) và ghi email ra file. Khi có khóa chỉ cần điền <code>Secrets.config</code>.</li>
+<li><strong>Khác đặc tả:</strong> dùng <code>fetch</code> thay vì jQuery <code>$.ajax</code>; menu thả xuống bằng CSS thay vì jQuery; trình soạn thảo tự viết thay CuteEditor / CKEditor (chưa có thư viện trong máy).</li>
+<li><strong>MD5</strong> băm mật khẩu theo giáo trình – yếu với tấn công dò bảng băm; hệ thống thật nên dùng PBKDF2 / bcrypt có salt.</li>
+<li>Bộ đếm truy cập nằm trong bộ nhớ, về 0 khi khởi động lại web; thống kê tính theo ngày đặt đơn (CSDL không lưu ngày giao).</li>
+<li>Chatbot hiểu theo từ khóa, không hiểu câu phức tạp.</li>
+</ul>
+<h3>7.3 Hướng phát triển (P2)</h3>
+<ul>
+<li>Mã giảm giá, phí giao hàng theo khu vực, nhiều địa chỉ giao hàng.</li>
+<li>Đăng nhập bằng Google; xác minh email khi đăng ký.</li>
+<li>Lưu ngày giao / ngày thanh toán để thống kê chính xác; xuất báo cáo Excel.</li>
+<li>Chat thời gian thực bằng SignalR thay cho hỏi lại 3 giây.</li>
+<li>Chatbot dùng mô hình ngôn ngữ (có giới hạn chi phí), gợi ý sách theo lịch sử mua.</li>
+</ul>
+<hr />
+<h2>Phụ lục A – Hướng dẫn chạy</h2>
+<p>Chi tiết trong <code>HUONG_DAN.md</code>. Tóm tắt:</p>
+<ol>
+<li>Tạo CSDL: <code>sqlcmd -S . -E -f 65001 -i Database\BOOKSTORE.sql</code> (hoặc phục hồi <code>Database\BOOKSTORE.bak</code>).</li>
+<li>Mở <code>BookStore2.sln</code> bằng Visual Studio, Build; chạy <code>BookStoreWeb</code> trên IIS Express (cổng 8086).</li>
+<li>Tài khoản mẫu: <code>admin / 123456</code> (quản trị), <code>khach / 123456</code> (khách hàng).</li>
+<li>(Tùy chọn) Chép <code>Secrets.config.example</code> thành <code>Secrets.config</code>, điền Gmail và VNPay sandbox.</li>
+<li>Kiểm thử: <code>python Tests/api_test.py</code>, <code>python Tests/e2e_flow.py</code> (khi web đang chạy).</li>
+</ol>
+<h2>Phụ lục B – Bảng đối chiếu yêu cầu</h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Yêu cầu</th>
+<th>Trạng thái</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R1</td>
+<td>Khung 4 project + CompositionRoot</td>
+<td>Đạt</td>
+<td>Mục 4.1; kiểm tra G4</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>CSDL 10 bảng, script chạy lại được, <code>.bak</code></td>
+<td>Đạt</td>
+<td><code>Database/BOOKSTORE.sql</code>, <code>BOOKSTORE.bak</code> (đã <code>RESTORE VERIFYONLY</code>)</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>Giao diện khách, menu 2 cấp từ CSDL, trang chủ</td>
+<td>Đạt</td>
+<td>Mục 5.1</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>Danh sách / chi tiết / tìm kiếm (tên + lớp + khoảng giá), điểm đánh giá</td>
+<td>Đạt</td>
+<td>Mục 5.1; <code>api_test.py</code></td>
+</tr>
+<tr>
+<td>R5</td>
+<td>Giỏ Session + CSDL, gộp khi đăng nhập, không vượt tồn kho</td>
+<td>Đạt</td>
+<td><code>api_test.py</code>; kiểm tra tay</td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Đăng ký, đăng nhập MD5, hồ sơ, đổi mật khẩu, tài khoản khóa</td>
+<td>Đạt</td>
+<td>Kiểm tra tay; <code>api_test.py</code></td>
+</tr>
+<tr>
+<td>R7</td>
+<td>Quên mật khẩu OTP qua email (10 phút, 1 lần)</td>
+<td>Đạt (email ghi ra file)</td>
+<td>Kiểm tra tay: sai mã, hết hạn, dùng lại, sai 5 lần</td>
+</tr>
+<tr>
+<td>R8</td>
+<td>Đặt hàng COD (1 giao dịch, trừ kho, xóa giỏ)</td>
+<td>Đạt</td>
+<td><code>e2e_flow.py</code></td>
+</tr>
+<tr>
+<td>R9</td>
+<td>Thanh toán VNPay, IPN không xử lý trùng</td>
+<td>Đạt (cổng giả lập)</td>
+<td><code>e2e_flow.py</code>; IPN trả 02 / 97</td>
+</tr>
+<tr>
+<td>R10</td>
+<td>Email đặt đơn / đổi trạng thái, lỗi gửi không hỏng đơn</td>
+<td>Đạt (ghi ra file)</td>
+<td><code>e2e_flow.py</code>; thử chặn ghi thư mục mail</td>
+</tr>
+<tr>
+<td>R11</td>
+<td>Đơn của tôi, thanh tiến trình, hủy, hóa đơn</td>
+<td>Đạt</td>
+<td>Mục 5.1</td>
+</tr>
+<tr>
+<td>R12</td>
+<td>Đánh giá đơn đã giao, mỗi đơn 1 lần</td>
+<td>Đạt</td>
+<td><code>e2e_flow.py</code></td>
+</tr>
+<tr>
+<td>R13</td>
+<td>Phân quyền trang khách / quản trị</td>
+<td>Đạt</td>
+<td><code>api_test.py</code> (401 / 403)</td>
+</tr>
+<tr>
+<td>R14</td>
+<td>Quản trị danh mục, xóa hàng loạt, không xóa danh mục còn sách</td>
+<td>Đạt</td>
+<td>Kiểm tra tay</td>
+</tr>
+<tr>
+<td>R15</td>
+<td>Quản trị sách: lọc, ẩn/hiện, xóa, upload ảnh, mô tả, cảnh báo tồn kho</td>
+<td>Đạt</td>
+<td>Kiểm tra tay (file giả ảnh, ảnh 3 MB, HTML độc)</td>
+</tr>
+<tr>
+<td>R16</td>
+<td>Quản trị đơn 6 trạng thái, chỉ nút bước kế tiếp + Hủy</td>
+<td>Đạt</td>
+<td><code>e2e_flow.py</code></td>
+</tr>
+<tr>
+<td>R17</td>
+<td>Khóa / phân quyền, không tự khóa mình</td>
+<td>Đạt</td>
+<td>Kiểm tra tay</td>
+</tr>
+<tr>
+<td>R18</td>
+<td>REST API, JSON camelCase, mã lỗi đúng</td>
+<td>Đạt</td>
+<td><code>api_test.py</code> 44/44</td>
+</tr>
+<tr>
+<td>R19</td>
+<td>Dashboard Chart.js, chỉ tính đơn giao thành công</td>
+<td>Đạt</td>
+<td>Mục 5.3; đối chiếu SQL</td>
+</tr>
+<tr>
+<td>R20</td>
+<td>Chat với nhân viên, tin chưa đọc, hỏi lại 3 giây</td>
+<td>Đạt</td>
+<td>Kiểm tra tay; <code>api_test.py</code></td>
+</tr>
+<tr>
+<td>R21</td>
+<td>Chatbot Cú Bông theo từ khóa, tìm sách, gặp nhân viên</td>
+<td>Đạt</td>
+<td>Mục 5.1</td>
+</tr>
+<tr>
+<td>R22</td>
+<td>Đếm lượt truy cập / người online</td>
+<td>Đạt</td>
+<td>Chân trang</td>
+</tr>
+</tbody>
+</table></body></html>

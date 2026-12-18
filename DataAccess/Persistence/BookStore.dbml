@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database Name="BOOKSTORE" EntityNamespace="DataAccess.Persistence" ContextNamespace="DataAccess.Persistence" Class="BookStoreDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Table Name="dbo.Accounts" Member="Accounts">
+    <Type Name="Account">
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Password" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Fullname" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="Permission" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Lock" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="Phone" Type="System.String" DbType="VarChar(15)" CanBeNull="true" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Carts__Username__5BE2A6F2" Member="Carts" ThisKey="Username" OtherKey="Username" Type="Cart" DeleteRule="NO ACTION" />
+      <Association Name="FK__ChatMessa__Admin__6C190EBB" Member="AdminChatMessages" ThisKey="Username" OtherKey="AdminUser" Type="ChatMessage" DeleteRule="NO ACTION" />
+      <Association Name="FK__ChatMessa__Usern__6B24EA82" Member="ChatMessages" ThisKey="Username" OtherKey="Username" Type="ChatMessage" DeleteRule="NO ACTION" />
+      <Association Name="FK__Orders__Username__4BAC3F29" Member="Orders" ThisKey="Username" OtherKey="Username" Type="Order" DeleteRule="NO ACTION" />
+      <Association Name="FK__PasswordR__Usern__66603565" Member="PasswordResets" ThisKey="Username" OtherKey="Username" Type="PasswordReset" DeleteRule="NO ACTION" />
+      <Association Name="FK__Reviews__Usernam__73BA3083" Member="Reviews" ThisKey="Username" OtherKey="Username" Type="Review" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Carts" Member="Carts">
+    <Type Name="Cart">
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ID_P" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Carts__ID_P__5CD6CB2B" Member="PageItem" ThisKey="ID_P" OtherKey="ID_P" Type="PageItem" IsForeignKey="true" />
+      <Association Name="FK__Carts__Username__5BE2A6F2" Member="Account" ThisKey="Username" OtherKey="Username" Type="Account" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.ChatMessages" Member="ChatMessages">
+    <Type Name="ChatMessage">
+      <Column Name="ID_TN" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="AdminUser" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="Contents" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="FromAdmin" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__ChatMessa__Admin__6C190EBB" Member="AdminAccount" ThisKey="AdminUser" OtherKey="Username" Type="Account" IsForeignKey="true" />
+      <Association Name="FK__ChatMessa__Usern__6B24EA82" Member="Account" ThisKey="Username" OtherKey="Username" Type="Account" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Menus" Member="Menus">
+    <Type Name="Menu">
+      <Column Name="ID_MN" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Parent" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Pos" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="Lable" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Hide" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="FK__PageItems__ID_MN__4316F928" Member="PageItems" ThisKey="ID_MN" OtherKey="ID_MN" Type="PageItem" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.OrderDetails" Member="OrderDetails">
+    <Type Name="OrderDetail">
+      <Column Name="ID_OD" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ID_P" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Quantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Association Name="FK__OrderDeta__ID_OD__5629CD9C" Member="Order" ThisKey="ID_OD" OtherKey="ID_OD" Type="Order" IsForeignKey="true" />
+      <Association Name="FK__OrderDetai__ID_P__571DF1D5" Member="PageItem" ThisKey="ID_P" OtherKey="ID_P" Type="PageItem" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Orders" Member="Orders">
+    <Type Name="Order">
+      <Column Name="ID_OD" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Fullname" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="Phone" Type="System.String" DbType="VarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="Address" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Note" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Total" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Status" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentMethod" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="PaymentStatus" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Association Name="FK__OrderDeta__ID_OD__5629CD9C" Member="OrderDetails" ThisKey="ID_OD" OtherKey="ID_OD" Type="OrderDetail" DeleteRule="NO ACTION" />
+      <Association Name="FK__Orders__Username__4BAC3F29" Member="Account" ThisKey="Username" OtherKey="Username" Type="Account" IsForeignKey="true" />
+      <Association Name="FK__Payments__ID_OD__628FA481" Member="Payments" ThisKey="ID_OD" OtherKey="ID_OD" Type="Payment" DeleteRule="NO ACTION" />
+      <Association Name="FK__Reviews__ID_OD__72C60C4A" Member="Review" ThisKey="ID_OD" OtherKey="ID_OD" Type="Review" Cardinality="One" DeleteRule="NO ACTION" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PageItems" Member="PageItems">
+    <Type Name="PageItem">
+      <Column Name="ID_P" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ID_MN" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Title" Type="System.String" DbType="NVarChar(200) NOT NULL" CanBeNull="false" />
+      <Column Name="Sumary" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="Contents" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="Image" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="Author" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Publisher" Type="System.String" DbType="NVarChar(200)" CanBeNull="true" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="Stock" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="OrderKey" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Column Name="ModiDate" Type="System.DateTime" DbType="SmallDateTime" CanBeNull="true" />
+      <Column Name="Hide" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Carts__ID_P__5CD6CB2B" Member="Carts" ThisKey="ID_P" OtherKey="ID_P" Type="Cart" DeleteRule="NO ACTION" />
+      <Association Name="FK__OrderDetai__ID_P__571DF1D5" Member="OrderDetails" ThisKey="ID_P" OtherKey="ID_P" Type="OrderDetail" DeleteRule="NO ACTION" />
+      <Association Name="FK__PageItems__ID_MN__4316F928" Member="Menu" ThisKey="ID_MN" OtherKey="ID_MN" Type="Menu" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.PasswordResets" Member="PasswordResets">
+    <Type Name="PasswordReset">
+      <Column Name="ID_RS" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="OtpHash" Type="System.String" DbType="VarChar(64) NOT NULL" CanBeNull="false" />
+      <Column Name="ExpireAt" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Column Name="Used" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__PasswordR__Usern__66603565" Member="Account" ThisKey="Username" OtherKey="Username" Type="Account" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Payments" Member="Payments">
+    <Type Name="Payment">
+      <Column Name="ID_PM" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ID_OD" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Amount" Type="System.Decimal" DbType="Decimal(18,0) NOT NULL" CanBeNull="false" />
+      <Column Name="TxnRef" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="BankCode" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="ResponseCode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="PayDate" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="RawData" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="DateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Payments__ID_OD__628FA481" Member="Order" ThisKey="ID_OD" OtherKey="ID_OD" Type="Order" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Reviews" Member="Reviews">
+    <Type Name="Review">
+      <Column Name="ID_DG" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
+      <Column Name="ID_OD" Type="System.Int64" DbType="BigInt NOT NULL" CanBeNull="false" />
+      <Column Name="Username" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="Stars" Type="System.Byte" DbType="TinyInt NOT NULL" CanBeNull="false" />
+      <Column Name="Contents" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="CreaDate" Type="System.DateTime" DbType="SmallDateTime NOT NULL" CanBeNull="false" />
+      <Association Name="FK__Reviews__ID_OD__72C60C4A" Member="Order" ThisKey="ID_OD" OtherKey="ID_OD" Type="Order" IsForeignKey="true" />
+      <Association Name="FK__Reviews__Usernam__73BA3083" Member="Account" ThisKey="Username" OtherKey="Username" Type="Account" IsForeignKey="true" />
+    </Type>
+  </Table>
+</Database>

@@ -1,0 +1,33 @@
+/* Hoa don in (Invoice.aspx): kho A4, in trang den, an thanh cong cu khi in */
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--c-sunken); color: #1a1a1a; font-family: "Be Vietnam Pro", system-ui, sans-serif; font-size: 14px; line-height: 1.5; }
+.toolbar { max-width: 794px; margin: 24px auto 12px; display: flex; justify-content: space-between; align-items: center; }
+.toolbar a { color: var(--c-primary); font-weight: 600; text-decoration: none; }
+.toolbar button { font: inherit; font-weight: 700; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--c-primary); color: #fff; cursor: pointer; }
+.invoice { max-width: 794px; margin: 0 auto 40px; padding: 44px 48px; background: #fff; box-shadow: var(--sh-2); border-radius: 6px; }
+.invoice__head { display: flex; justify-content: space-between; gap: 24px; padding-bottom: 18px; border-bottom: 3px double #1a1a1a; }
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand strong { font-size: 20px; }
+.brand span { color: #555; font-size: 12px; }
+.invoice__no { text-align: right; }
+.invoice__no h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: .04em; }
+.invoice__parties { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 22px 0; }
+.invoice__parties h2 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: #555; }
+.invoice__parties p { margin: 0; }
+.invoice__table { width: 100%; border-collapse: collapse; }
+.invoice__table th, .invoice__table td { padding: 8px 10px; border: 1px solid #c9c9c9; vertical-align: top; }
+.invoice__table th { background: #f2f2f2; text-align: left; font-size: 12px; text-transform: uppercase; }
+.invoice__table .num { text-align: right; white-space: nowrap; }
+.invoice__table tfoot td { font-weight: 600; text-align: right; }
+.invoice__table tfoot td.num { text-align: right; }
+.invoice__table .grand td { font-size: 16px; font-weight: 800; background: #f7f7f7; }
+.invoice__note { margin: 16px 0 0; }
+.invoice__sign { display: grid; grid-template-columns: 1fr 1fr; text-align: center; margin-top: 40px; min-height: 120px; }
+.invoice__thanks { text-align: center; color: #555; margin: 0; }
+@media (max-width: 700px) { .invoice { padding: 24px 18px; } .invoice__head, .invoice__parties { display: block; } .invoice__no { text-align: left; margin-top: 12px; } .toolbar { padding: 0 12px; } }
+@media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .invoice { box-shadow: none; margin: 0; padding: 0; max-width: none; }
+    @page { size: A4; margin: 16mm; }
+}

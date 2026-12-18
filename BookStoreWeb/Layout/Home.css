@@ -1,0 +1,46 @@
+/* ===== Trang chu ===== */
+
+/* Hero ve nhu trang vo o ly: o lon 32px, dong ke nho moi 8px, duong le do ben trai */
+.hero {
+    background-color: var(--c-paper);
+    background-image:
+        linear-gradient(to bottom, var(--c-grid-line) 1px, transparent 1px),
+        linear-gradient(to right, var(--c-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(213, 221, 240, .5) 1px, transparent 1px);
+    background-size: 32px 32px, 32px 32px, 8px 8px;
+    border-bottom: var(--bw) solid var(--c-line);
+    overflow: hidden;
+}
+.hero__in { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: var(--sp-8); padding: var(--sp-14) var(--sp-5) var(--sp-14) var(--sp-14); min-height: 420px; }
+.hero__in::before { content: ""; position: absolute; top: 0; bottom: 0; left: var(--sp-8); width: 2px; background: var(--c-grid-margin); }
+.hero h1 { max-width: 15ch; }
+.hero__lead { color: var(--c-ink-2); font-size: var(--fs-lg); max-width: 34em; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+.hero__art { position: relative; height: 320px; }
+.hero__art .book3d { position: absolute; }
+.hero__art .b1 { left: 2%;  top: 50px; transform: rotate(-8deg); }
+.hero__art .b2 { left: 30%; top: 0; z-index: 2; }
+.hero__art .b3 { left: 59%; top: 60px; transform: rotate(7deg); }
+.hero__art .book3d__cover { width: 220px; }
+
+/* Bon dieu khach can biet truoc khi mua: chu thuong, khong the, khong bieu tuong */
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--sp-6); margin: 0; padding: var(--sp-6) 0; border-bottom: var(--bw) solid var(--c-line); }
+.facts div { margin: 0; }
+.facts dt { font-weight: var(--fw-semi); }
+.facts dd { margin: 0; font-size: var(--fs-sm); color: var(--c-mute); }
+
+.level-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.level-links a.chip { text-decoration: none; }
+.level-links a.chip:hover { box-shadow: inset 0 0 0 1px currentColor; }
+
+@media (max-width: 960px) {
+    .hero__in { grid-template-columns: 1fr; min-height: 0; padding-left: var(--sp-10); }
+    .hero__in::before { left: var(--sp-5); }
+    .hero__art { height: 250px; max-width: 520px; }
+    .hero__art .book3d__cover { width: 150px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+    .facts { grid-template-columns: 1fr; gap: var(--sp-3); }
+    .hero__art .book3d__cover { width: 120px; }
+}

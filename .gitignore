@@ -1,0 +1,37 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# Build outputs
+BookStore.Domain/bin/
+BookStore.Domain/obj/
+BookStore.Application/bin/
+BookStore.Application/obj/
+DataAccess/bin/
+DataAccess/obj/
+PrecompiledWeb/
+BookStoreWeb/bin/*.dll
+BookStoreWeb/bin/*.pdb
+BookStoreWeb/bin/*.xml
+!BookStoreWeb/bin/*.dll.refresh
+
+# Secrets & runtime data
+BookStoreWeb/Secrets.config
+BookStoreWeb/App_Data/Logs/*
+!BookStoreWeb/App_Data/Logs/.gitkeep
+BookStoreWeb/App_Data/Mail/*
+!BookStoreWeb/App_Data/Mail/.gitkeep
+
+# Old database backup (keep latest BOOKSTORE.bak & SQL scripts)
+Database/BOOKSTORE_14-12.bak
+
+# OS / Python cache
+Thumbs.db
+Desktop.ini
+.DS_Store
+__pycache__/
+*.pyc

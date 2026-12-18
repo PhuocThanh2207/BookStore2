@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="owl" viewBox="0 0 120 130" role="img" aria-label="Cú Bông">
+  <style>
+    .owl-eyes { transform-box: fill-box; transform-origin: center; animation: b 4.5s infinite; }
+    .owl-page { transform-box: view-box; transform-origin: 60px 97px; animation: f 2.8s ease-in-out infinite; }
+    .owl-pupils { animation: r 2.8s ease-in-out infinite; }
+    @keyframes b { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
+    @keyframes f { 0%, 35% { transform: scaleX(1); } 75%, 100% { transform: scaleX(-1); } }
+    @keyframes r { 0%, 30% { transform: translate(-1.5px, 1px); } 45%, 60% { transform: translate(1.5px, 1px); } 80%, 100% { transform: translate(-1.5px, 1px); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs>
+    <radialGradient id="cbBody" cx="38%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#B89A8E"/>
+      <stop offset=".55" stop-color="#8D6E63"/>
+      <stop offset="1" stop-color="#5D4037"/>
+    </radialGradient>
+    <radialGradient id="cbBelly" cx="45%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#FFF8F0"/>
+      <stop offset=".7" stop-color="#EFE6DC"/>
+      <stop offset="1" stop-color="#D2C2B4"/>
+    </radialGradient>
+    <linearGradient id="cbWing" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7B5B4F"/>
+      <stop offset="1" stop-color="#4E342E"/>
+    </linearGradient>
+    <radialGradient id="cbEye" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E8E2D8"/>
+    </radialGradient>
+    <linearGradient id="cbBeak" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD54F"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <linearGradient id="cbBook" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1F9A63"/>
+      <stop offset="1" stop-color="#0B4F33"/>
+    </linearGradient>
+    <radialGradient id="cbShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="rgba(40,30,10,.32)"/>
+      <stop offset="1" stop-color="rgba(40,30,10,0)"/>
+    </radialGradient>
+  </defs>
+  <!-- bong do duoi chan -->
+  <ellipse cx="60" cy="122" rx="40" ry="7" fill="url(#cbShadow)"/>
+  <!-- tai -->
+  <path d="M30 40 L23 13 L47 30 Z" fill="url(#cbWing)"/>
+  <path d="M90 40 L97 13 L73 30 Z" fill="url(#cbWing)"/>
+  <!-- than + bung -->
+  <ellipse cx="60" cy="72" rx="40" ry="46" fill="url(#cbBody)"/>
+  <ellipse cx="60" cy="84" rx="27" ry="30" fill="url(#cbBelly)"/>
+  <path d="M48 76 q3 3 6 0 M60 76 q3 3 6 0 M54 84 q3 3 6 0" stroke="#C9B6A6" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  <!-- vien sang tren dau -->
+  <path d="M34 44 Q44 28 64 27" stroke="rgba(255,255,255,.35)" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- mat -->
+  <circle cx="44" cy="54" r="15.5" fill="url(#cbEye)" stroke="#5D4037" stroke-width="1.5"/>
+  <circle cx="76" cy="54" r="15.5" fill="url(#cbEye)" stroke="#5D4037" stroke-width="1.5"/>
+  <g class="owl-eyes">
+    <g class="owl-pupils">
+      <circle cx="46" cy="57" r="7.5" fill="#263238"/>
+      <circle cx="74" cy="57" r="7.5" fill="#263238"/>
+      <circle cx="48.5" cy="54" r="2.6" fill="#fff"/>
+      <circle cx="76.5" cy="54" r="2.6" fill="#fff"/>
+      <circle cx="44" cy="59.5" r="1" fill="#fff" opacity=".7"/>
+      <circle cx="72" cy="59.5" r="1" fill="#fff" opacity=".7"/>
+    </g>
+  </g>
+  <!-- ma hong -->
+  <ellipse cx="31" cy="68" rx="5" ry="3" fill="#FF8A5B" opacity=".35"/>
+  <ellipse cx="89" cy="68" rx="5" ry="3" fill="#FF8A5B" opacity=".35"/>
+  <!-- mo -->
+  <path d="M54.5 65 L65.5 65 L60 75 Z" fill="url(#cbBeak)"/>
+  <path d="M56 65.6 L64 65.6" stroke="#FFF3C4" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- sach mo -->
+  <path d="M28 86 V110.7 Q45.6 106.9 60 114.5 Q74.4 106.9 92 110.7 V86Z" fill="url(#cbBook)"/>
+  <path d="M60 86 Q47.2 80.3 32.8 84.1 V106.9 Q47.2 103.1 60 108.8Z" fill="#FFFDF7"/>
+  <path d="M60 86 Q72.8 80.3 87.2 84.1 V106.9 Q72.8 103.1 60 108.8Z" fill="#FFFDF7"/>
+  <path d="M40.8 91.7 H56.8 M40.8 97.4 H55.2 M40.8 103 H52 M66.4 91.7 H82.4 M66.4 97.4 H79.2" stroke="#C3E8D2" stroke-width="2" stroke-linecap="round"/>
+  <g class="owl-page">
+    <path d="M60 86 Q72.8 80.3 87.2 84.1 V106.9 Q72.8 103.1 60 108.8Z" fill="#F6F1E5" stroke="#DCD5C3" stroke-width="1"/>
+    <path d="M66.4 91.7 H82.4 M66.4 97.4 H79.2 M66.4 103 H76" stroke="#D8D0BC" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M60 86 V108.8" stroke="#0B4F33" stroke-width="1.6"/>
+  <!-- canh om sach -->
+  <ellipse cx="26" cy="96" rx="9.5" ry="13.5" fill="url(#cbWing)"/>
+  <ellipse cx="94" cy="96" rx="9.5" ry="13.5" fill="url(#cbWing)"/>
+  <ellipse cx="23.5" cy="91" rx="3" ry="5" fill="rgba(255,255,255,.18)"/>
+  <ellipse cx="91.5" cy="91" rx="3" ry="5" fill="rgba(255,255,255,.18)"/>
+</svg>
