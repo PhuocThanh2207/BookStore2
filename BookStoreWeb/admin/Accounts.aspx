@@ -6,6 +6,44 @@
 <asp:Content ContentPlaceHolderID="main" runat="server">
     <asp:Literal ID="litMsg" runat="server" />
 
+    <details class="card">
+        <summary style="cursor:pointer;font-weight:var(--fw-semi);color:var(--c-primary)">+ Tạo nhanh tài khoản nhân viên quản trị</summary>
+        <div class="form-grid" style="margin-top:var(--sp-4)">
+            <div class="field">
+                <label class="field__label" for="<%= txtNewUser.ClientID %>">Tên đăng nhập *</label>
+                <asp:TextBox ID="txtNewUser" runat="server" CssClass="input" MaxLength="50" placeholder="vd: nv_banhang" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="<%= txtNewPass.ClientID %>">Mật khẩu *</label>
+                <asp:TextBox ID="txtNewPass" runat="server" CssClass="input" TextMode="Password" MaxLength="50" placeholder="Tối thiểu 6 ký tự" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="<%= txtNewName.ClientID %>">Họ tên *</label>
+                <asp:TextBox ID="txtNewName" runat="server" CssClass="input" MaxLength="100" placeholder="Nguyễn Văn A" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="<%= txtNewEmail.ClientID %>">Email *</label>
+                <asp:TextBox ID="txtNewEmail" runat="server" CssClass="input" TextMode="Email" MaxLength="100" placeholder="nv@sgk.local" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="<%= txtNewPhone.ClientID %>">Số điện thoại</label>
+                <asp:TextBox ID="txtNewPhone" runat="server" CssClass="input" MaxLength="15" placeholder="0901234567" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="<%= ddlTemplate.ClientID %>">Nhóm quyền mẫu</label>
+                <asp:DropDownList ID="ddlTemplate" runat="server" CssClass="select">
+                    <asp:ListItem Value="sales">Nhân viên bán hàng (Tổng quan, Đơn hàng, Chat, Đánh giá)</asp:ListItem>
+                    <asp:ListItem Value="warehouse">Nhân viên kho (Tổng quan, Danh mục, Sách)</asp:ListItem>
+                    <asp:ListItem Value="support">Chăm sóc khách hàng (Tổng quan, Chat, Đánh giá)</asp:ListItem>
+                    <asp:ListItem Value="full">Quản lý (Toàn quyền 9/9 menu)</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+            <div class="field field--wide">
+                <asp:Button ID="btnCreateStaff" runat="server" CssClass="btn btn--primary" Text="Tạo nhân viên" OnClick="btnCreateStaff_Click" CausesValidation="false" />
+            </div>
+        </div>
+    </details>
+
     <asp:Panel ID="pnlFilter" runat="server" CssClass="card toolbar" DefaultButton="btnFind">
         <div class="field grow">
             <label class="field__label" for="<%= txtKey.ClientID %>">Tìm tài khoản</label>

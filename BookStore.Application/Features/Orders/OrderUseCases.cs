@@ -51,10 +51,14 @@ namespace BookStore.Application.Features.Orders
 
     public class ReviewDto
     {
+        public long Id { get; set; }
         public int Stars { get; set; }
         public string Content { get; set; }
         public string Username { get; set; }
         public DateTime CreatedAt { get; set; }
+        public bool IsHidden { get; set; }
+        public string AdminReply { get; set; }
+        public DateTime? RepliedAt { get; set; }
     }
 
     public class OrderDetailDto : OrderSummaryDto
@@ -76,6 +80,7 @@ namespace BookStore.Application.Features.Orders
         public string Phone { get; set; }
         public string Address { get; set; }
         public string Note { get; set; }
+        public string CancelReason { get; set; }
         public List<OrderLineDto> Lines { get; set; } = new List<OrderLineDto>();
     }
 
@@ -151,11 +156,15 @@ namespace BookStore.Application.Features.Orders
                 var cart = uow.Carts.Get(_user.Username);
                 if (cart.IsEmpty) return Result.Fail<long>("Giỏ hàng đang trống, chưa đặt được đơn.");
 
+                var categories = uow.Categories.GetAll().ToDictionary(c => c.Id);
                 var items = new List<KeyValuePair<Book, Quantity>>();
                 foreach (var line in cart.Lines)
                 {
                     var book = uow.Books.Get(line.Key);
-                    if (book == null) return Result.Fail<long>("Có sách trong giỏ không còn bán. Bạn mở lại giỏ hàng để kiểm tra nhé.");
+                    bool catOk = book != null
+                        && categories.TryGetValue(book.CategoryId, out var gr) && !gr.IsHidden
+                        && (gr.ParentId == 0 || (categories.TryGetValue(gr.ParentId, out var lv) && !lv.IsHidden));
+                    if (book == null || !catOk) return Result.Fail<long>("Có sách trong giỏ không còn bán. Bạn mở lại giỏ hàng để kiểm tra nhé.");
                     items.Add(new KeyValuePair<Book, Quantity>(book, new Quantity(line.Value)));
                 }
 
@@ -221,7 +230,8 @@ namespace BookStore.Application.Features.Orders
                     RecipientName = order.RecipientName,
                     Phone = order.Phone,
                     Address = order.Address,
-                    Note = order.Note
+                    Note = order.Note,
+                    CancelReason = order.CancelReason
                 }, order, uow, books);
                 var next = order.NextStatus;
                 dto.NextStatusName = next.HasValue ? OrderTexts.Status(next.Value) : null;
@@ -248,8 +258,8 @@ namespace BookStore.Application.Features.Orders
             });
         }
 
-        /// <summary>Khach tu huy don con "Cho xac nhan" va hoan kho (R11).</summary>
-        public Result CancelMyOrder(long id)
+        /// <summary>Khach tu huy don con "Cho xac nhan" (kem ly do), hoan kho va gui email xac nhan (R11).</summary>
+        public Result CancelMyOrder(long id, string reason = null)
         {
             if (!_user.IsAuthenticated) return Result.Fail("Bạn cần đăng nhập.");
             var result = RunWithRetry(uow =>
@@ -258,7 +268,7 @@ namespace BookStore.Application.Features.Orders
                 if (order == null || order.Username != Account.NormalizeUsername(_user.Username))
                     return Result.NotFound<bool>("Không tìm thấy đơn hàng.");
 
-                foreach (var line in order.CancelByCustomer())
+                foreach (var line in order.CancelByCustomer(reason))
                 {
                     var book = uow.Books.Get(line.BookId);
                     if (book == null) continue;
@@ -268,6 +278,7 @@ namespace BookStore.Application.Features.Orders
                 uow.Orders.Update(order);
                 return Result.Ok(true);
             });
+            if (result.IsSuccess && _emails != null) _emails.StatusChanged(id);
             return result.WithoutValue();
         }
 

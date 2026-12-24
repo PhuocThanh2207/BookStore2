@@ -43,6 +43,11 @@ public partial class ViewBookPage : BasePage
 
         pnlBuy.Visible = Book.IsInStock && (CurrentUser == null || !CurrentUser.IsAdmin);
         txtQty.Attributes["max"] = Math.Min(999, Book.Stock).ToString();
+        if (CurrentUser != null && !CurrentUser.IsAdmin)
+        {
+            btnWishlist.Visible = true;
+            UpdateWishlistButton(CompositionRoot.Wishlist.IsSaved(Book.Id));
+        }
 
         phRelated.Visible = Book.Related.Count > 0;
         litRelated.Text = Html.BookGrid(Book.Related);
@@ -61,5 +66,24 @@ public partial class ViewBookPage : BasePage
             ? "<div class=\"alert alert--success\" role=\"status\">" + Server.HtmlEncode(result.Value.Message)
               + " <a href=\"" + ResolveUrl("~/Cart.aspx") + "\"><b>Xem giỏ hàng</b></a></div>"
             : "<div class=\"alert alert--danger\" role=\"alert\">" + Server.HtmlEncode(result.Error) + "</div>";
+    }
+
+    protected void btnWishlist_Click(object sender, EventArgs e)
+    {
+        if (Book == null) return;
+        var r = CompositionRoot.Wishlist.Toggle(Book.Id);
+        if (!r.IsSuccess)
+        {
+            litQtyError.Text = "<div class=\"alert alert--danger\" role=\"alert\">" + Server.HtmlEncode(r.Error) + "</div>";
+            return;
+        }
+        UpdateWishlistButton(r.Value);
+        litQtyError.Text = "<div class=\"alert alert--success\" role=\"status\">"
+            + (r.Value ? "Đã thêm vào danh sách yêu thích. <a href=\"" + ResolveUrl("~/Wishlist.aspx") + "\"><b>Xem danh sách</b></a>" : "Đã bỏ khỏi danh sách yêu thích.") + "</div>";
+    }
+
+    private void UpdateWishlistButton(bool saved)
+    {
+        btnWishlist.Text = saved ? "♥ Đã yêu thích" : "♡ Yêu thích";
     }
 }

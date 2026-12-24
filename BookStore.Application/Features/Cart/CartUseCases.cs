@@ -91,11 +91,42 @@ namespace BookStore.Application.Features.Carts
             return Run(uow =>
             {
                 var book = uow.Books.Get(bookId);
-                if (book == null) return Result.NotFound<CartSummaryDto>("Không tìm thấy sách.");
+                if (book == null || !IsCategoryVisible(uow, book.CategoryId))
+                    return Result.NotFound<CartSummaryDto>("Không tìm thấy sách hoặc sách đã ngừng bán.");
                 var cart = Load(uow);
                 cart.Add(book, new Quantity(quantity));
                 Store(uow, cart);
                 return Result.Ok(Summary(uow, cart, "Đã thêm " + quantity + " cuốn “" + book.Title + "” vào giỏ."));
+            });
+        }
+
+        /// <summary>Them nhieu cuon duoc chon (dung khi mua tron bo co tick chon/bo tung mon).</summary>
+        public Result<CartSummaryDto> AddMany(IEnumerable<long> bookIds)
+        {
+            if (_user.IsAdmin) return Result.Fail<CartSummaryDto>(AdminNoCart);
+            var ids = (bookIds ?? Enumerable.Empty<long>()).Distinct().ToList();
+            if (ids.Count == 0) return Result.Fail<CartSummaryDto>("Vui lòng chọn ít nhất 1 cuốn sách.");
+            return Run(uow =>
+            {
+                var categories = uow.Categories.GetAll().ToDictionary(c => c.Id);
+                var cart = Load(uow);
+                int added = 0, skipped = 0;
+                foreach (var id in ids)
+                {
+                    var book = uow.Books.Get(id);
+                    if (book == null || book.IsHidden || !IsCategoryVisible(categories, book.CategoryId)
+                        || book.Stock <= 0 || cart.QuantityOf(book.Id) > 0 || cart.Lines.Count >= Cart.MaxLines)
+                    {
+                        skipped++;
+                        continue;
+                    }
+                    cart.Add(book, new Quantity(1));
+                    added++;
+                }
+                if (added == 0) return Result.Fail<CartSummaryDto>("Các sách đã chọn đã có trong giỏ hoặc đã hết hàng.");
+                Store(uow, cart);
+                return Result.Ok(Summary(uow, cart, "Đã thêm " + added + " cuốn đã chọn vào giỏ"
+                    + (skipped > 0 ? " (bỏ qua " + skipped + " cuốn đã có hoặc hết hàng)." : ".")));
             });
         }
 
@@ -109,7 +140,7 @@ namespace BookStore.Application.Features.Carts
             return Run(uow =>
             {
                 var grade = uow.Categories.Get(gradeId);
-                if (grade == null || grade.IsHidden || grade.IsLevel)
+                if (grade == null || grade.IsHidden || grade.IsLevel || !IsCategoryVisible(uow, gradeId))
                     return Result.Fail<CartSummaryDto>("Không tìm thấy bộ sách này.");
 
                 var books = uow.Books.FindOnSale(new BookQuery { CategoryIds = new[] { gradeId }, Take = int.MaxValue }).Items;
@@ -158,6 +189,7 @@ namespace BookStore.Application.Features.Carts
 
         public Result Clear()
         {
+            if (_user.IsAdmin) return Result.Fail(AdminNoCart);
             return Run(uow =>
             {
                 var cart = Load(uow);
@@ -197,6 +229,16 @@ namespace BookStore.Application.Features.Carts
 
         // ---------- ho tro ----------
 
+        private static bool IsCategoryVisible(IUnitOfWork uow, long categoryId) =>
+            IsCategoryVisible(uow.Categories.GetAll().ToDictionary(c => c.Id), categoryId);
+
+        private static bool IsCategoryVisible(IDictionary<long, Category> categories, long categoryId)
+        {
+            if (!categories.TryGetValue(categoryId, out var cat) || cat.IsHidden) return false;
+            if (cat.ParentId != 0 && (!categories.TryGetValue(cat.ParentId, out var parent) || parent.IsHidden)) return false;
+            return true;
+        }
+
         private Cart Load(IUnitOfWork uow) =>
             _user.IsAuthenticated ? uow.Carts.Get(_user.Username) : _guestCart.Load();
 
@@ -211,7 +253,13 @@ namespace BookStore.Application.Features.Carts
         {
             var before = cart.Lines.ToDictionary(l => l.Key, l => l.Value);
             var notices = new List<string>();
-            if (!cart.Normalize(uow.Books.Get)) return notices;
+            var categories = uow.Categories.GetAll().ToDictionary(c => c.Id);
+            Book LookupVisible(long id)
+            {
+                var b = uow.Books.Get(id);
+                return (b == null || !IsCategoryVisible(categories, b.CategoryId)) ? null : b;
+            }
+            if (!cart.Normalize(LookupVisible)) return notices;
 
             if (before.Keys.Any(id => !cart.Lines.ContainsKey(id)))
                 notices.Add("Một số sách đã ngừng bán nên được bỏ khỏi giỏ.");

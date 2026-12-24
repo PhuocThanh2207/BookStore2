@@ -40,4 +40,37 @@ public partial class AdminOrdersPage : AdminPage
         Response.Redirect(Html.Query("~/admin/Orders.aspx", "tt", Request.QueryString["tt"], "q", txtKey.Text.Trim()), false);
         Context.ApplicationInstance.CompleteRequest();
     }
+
+    protected void btnExport_Click(object sender, EventArgs e)
+    {
+        string loc = Request.QueryString["tt"] ?? "", q = Request.QueryString["q"] ?? "";
+        var data = CompositionRoot.OrderAdmin.List(loc, q, 1, 5000);
+        var sb = new StringBuilder();
+        sb.AppendLine("MaDon,NgayDat,TaiKhoan,NguoiNhan,SoDienThoai,SoCuon,TongTien,PhuongThuc,ThanhToan,TrangThai");
+        foreach (var o in data.Items)
+        {
+            sb.Append(o.Id).Append(',')
+              .Append(Csv(o.CreatedAt.ToString("dd/MM/yyyy HH:mm"))).Append(',')
+              .Append(Csv(o.Username)).Append(',')
+              .Append(Csv(o.RecipientName)).Append(',')
+              .Append(Csv(o.Phone)).Append(',')
+              .Append(o.TotalQuantity).Append(',')
+              .Append(o.Total.ToString("0")).Append(',')
+              .Append(o.IsOnline ? "VNPay" : "COD").Append(',')
+              .Append(Csv(o.PaymentStatusName)).Append(',')
+              .AppendLine(Csv(o.StatusName));
+        }
+        Response.Clear();
+        Response.ContentType = "text/csv; charset=utf-8";
+        Response.AddHeader("Content-Disposition", "attachment; filename=don-hang-" + DateTime.Now.ToString("yyyyMMdd-HHmm") + ".csv");
+        Response.BinaryWrite(Encoding.UTF8.GetPreamble());
+        Response.BinaryWrite(Encoding.UTF8.GetBytes(sb.ToString()));
+        Response.End();
+    }
+
+    private static string Csv(string v)
+    {
+        v = v ?? "";
+        return "\"" + v.Replace("\"", "\"\"") + "\"";
+    }
 }

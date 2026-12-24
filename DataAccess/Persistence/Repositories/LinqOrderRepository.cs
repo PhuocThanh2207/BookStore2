@@ -121,6 +121,7 @@ namespace DataAccess.Persistence.Repositories
             var row = _db.Orders.Single(o => o.ID_OD == order.Id);
             row.Status = (byte)order.Status;
             row.PaymentStatus = (byte)order.PaymentStatus;
+            row.CancelReason = order.CancelReason;
         }
 
         private static DomainOrder ToEntity(Order row, IEnumerable<OrderDetail> details)
@@ -129,7 +130,7 @@ namespace DataAccess.Persistence.Repositories
                 .Select(d => new DomainOrderLine(d.ID_P, new Quantity(d.Quantity), new Money(d.Price)));
             return new DomainOrder(row.ID_OD, row.Username, row.Fullname, row.Phone, row.Address, row.Note,
                                    new Money(row.Total), row.CreaDate, (OrderStatus)row.Status,
-                                   (PaymentMethod)row.PaymentMethod, (PaymentStatus)row.PaymentStatus, lines);
+                                   (PaymentMethod)row.PaymentMethod, (PaymentStatus)row.PaymentStatus, lines, row.CancelReason);
         }
     }
 }

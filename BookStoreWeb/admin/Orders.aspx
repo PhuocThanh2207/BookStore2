@@ -15,6 +15,7 @@
             <asp:TextBox ID="txtKey" runat="server" CssClass="input" MaxLength="100" placeholder="Mã đơn, số điện thoại, tên người nhận, tên đăng nhập" />
         </div>
         <asp:Button ID="btnFind" runat="server" CssClass="btn btn--secondary" Text="Tìm" OnClick="btnFind_Click" CausesValidation="false" />
+        <asp:Button ID="btnExport" runat="server" CssClass="btn btn--primary" Text="⬇ Xuất Excel (CSV)" OnClick="btnExport_Click" CausesValidation="false" />
     </asp:Panel>
 
     <div class="admin-table-wrap">

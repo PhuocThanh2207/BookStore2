@@ -120,18 +120,24 @@ namespace BookStore.Application.Features.Admin
             if (!_user.HasMenu(AdminMenuCodes.Categories)) return Result.Fail<BulkResult>(NotAdmin);
             return Run(uow =>
             {
-                var all = uow.Categories.GetAll();
+                var all = uow.Categories.GetAll().ToList();
                 var counts = uow.Books.CountByCategory();
                 var report = new BulkResult();
-                foreach (var id in ids.Distinct())
+                var deleted = new HashSet<long>();
+                // Xoa lop con truoc, cap hoc cha sau de cho phep xoa dong thoi ca cap lan cac lop rong ben trong
+                var orderedIds = ids.Distinct()
+                    .Select(id => all.FirstOrDefault(x => x.Id == id))
+                    .Where(c => c != null)
+                    .OrderBy(c => c.IsLevel ? 1 : 0)
+                    .ToList();
+                foreach (var c in orderedIds)
                 {
-                    var c = all.FirstOrDefault(x => x.Id == id);
-                    if (c == null) continue;
-                    int books = counts.TryGetValue(id, out var n) ? n : 0;
-                    int children = all.Count(x => x.ParentId == id);
+                    int books = counts.TryGetValue(c.Id, out var n) ? n : 0;
+                    int children = all.Count(x => x.ParentId == c.Id && !deleted.Contains(x.Id));
                     if (books > 0) { report.Skipped.Add("“" + c.Name + "” còn " + books + " cuốn sách"); continue; }
                     if (children > 0) { report.Skipped.Add("“" + c.Name + "” còn " + children + " lớp bên trong"); continue; }
-                    uow.Categories.Delete(id);
+                    uow.Categories.Delete(c.Id);
+                    deleted.Add(c.Id);
                     report.Done++;
                 }
                 return Result.Ok(report);

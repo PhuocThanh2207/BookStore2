@@ -53,36 +53,51 @@ namespace BookStore.Application.Features.Admin
         public List<AdminMenuDto> Menus { get; set; } = new List<AdminMenuDto>();
     }
 
+    public class CreateStaffRequest
+    {
+        public string Username { get; set; }
+        public string Password { get; set; }
+        public string FullName { get; set; }
+        public string Email { get; set; }
+        public string Phone { get; set; }
+        /// <summary>Ma nhom quyen mau: "full", "sales", "warehouse", "support".</summary>
+        public string Template { get; set; }
+    }
+
     /// <summary>
     /// Quan tri tai khoan (R17): khoa / mo khoa, doi quyen khach <-> quan tri,
-    /// va phan quyen truy cap den tung menu quan tri.
-    /// Khong duoc tu khoa, tu ha quyen, hoac tu bo quyen menu Tai khoan cua chinh minh.
+    /// tao nhanh tai khoan nhan vien kem nhom quyen mau, va phan quyen den tung menu quan tri.
     /// </summary>
     public class AccountAdminUseCases : UseCaseBase
     {
         private const string NotAllowed = "Bạn không có quyền quản lý tài khoản.";
         private readonly ICurrentUser _user;
         private readonly IClock _clock;
+        private readonly IPasswordHasher _hasher;
 
-        public AccountAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user, IClock clock) : base(uowFactory)
+        public static readonly IReadOnlyDictionary<string, string[]> RoleTemplates = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "full",      new[] { AdminMenuCodes.Home, AdminMenuCodes.Categories, AdminMenuCodes.Books, AdminMenuCodes.Orders, AdminMenuCodes.Accounts, AdminMenuCodes.Chat, AdminMenuCodes.Dashboard, AdminMenuCodes.Reviews, AdminMenuCodes.Audit } },
+            { "sales",     new[] { AdminMenuCodes.Home, AdminMenuCodes.Orders, AdminMenuCodes.Chat, AdminMenuCodes.Reviews } },
+            { "warehouse", new[] { AdminMenuCodes.Home, AdminMenuCodes.Categories, AdminMenuCodes.Books } },
+            { "support",   new[] { AdminMenuCodes.Home, AdminMenuCodes.Chat, AdminMenuCodes.Reviews } }
+        };
+
+        public AccountAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user, IClock clock, IPasswordHasher hasher) : base(uowFactory)
         {
             _user = user;
             _clock = clock;
+            _hasher = hasher;
         }
 
         private bool CanManageAccounts => _user.HasMenu(AdminMenuCodes.Accounts);
 
-        /// <summary>Danh sach tat ca menu quan tri (sap theo SortOrder). Dung cho thanh ben Admin.master.</summary>
+        /// <summary>Danh sach tat ca menu quan tri (sap theo SortOrder).</summary>
         public List<AdminMenuDto> GetAllMenus()
         {
             return Query(uow => uow.AdminMenus.GetAll().Select(m => new AdminMenuDto
             {
-                Code = m.Code,
-                Title = m.Title,
-                Url = m.Url,
-                Icon = m.Icon,
-                Description = m.Description,
-                SortOrder = m.SortOrder
+                Code = m.Code, Title = m.Title, Url = m.Url, Icon = m.Icon, Description = m.Description, SortOrder = m.SortOrder
             }).ToList());
         }
 
@@ -121,11 +136,48 @@ namespace BookStore.Application.Features.Admin
             });
         }
 
+        /// <summary>Tao nhanh tai khoan nhan vien quan tri kem nhom quyen mau.</summary>
+        public Result<string> CreateStaff(CreateStaffRequest r)
+        {
+            if (!CanManageAccounts) return Result.Fail<string>(NotAllowed);
+            try
+            {
+                return Run(uow =>
+                {
+                    Account.EnsureValidPassword(r.Password);
+                    var account = Account.Register(r.Username, _hasher.Hash(r.Password), r.FullName, r.Email, r.Phone, null, _clock.Now);
+                    account.ChangeRole(Role.Admin);
+
+                    if (uow.Accounts.Get(account.Username) != null)
+                        return Result.Fail<string>("Tên đăng nhập “" + account.Username + "” đã tồn tại.");
+                    if (uow.Accounts.EmailTaken(account.Email, account.Username))
+                        return Result.Fail<string>("Email “" + account.Email + "” đã được sử dụng.");
+
+                    uow.Accounts.Add(account);
+                    var valid = new HashSet<string>(uow.AdminMenus.GetAll().Select(m => m.Code), StringComparer.OrdinalIgnoreCase);
+                    string tpl = string.IsNullOrWhiteSpace(r.Template) ? "sales" : r.Template.Trim().ToLowerInvariant();
+                    string[] preset;
+                    if (!RoleTemplates.TryGetValue(tpl, out preset)) preset = RoleTemplates["sales"];
+                    var granted = preset.Where(c => valid.Contains(c)).ToList();
+                    uow.AdminMenus.ReplaceForUser(account.Username, granted, _user.Username, _clock.Now);
+
+                    AuditLogUseCases.Record(uow, _user.Username, "Tạo tài khoản nhân viên", "@" + account.Username,
+                        "Nhóm quyền: " + tpl + " (" + granted.Count + "/" + valid.Count + " menu)", _clock.Now);
+                    return Result.Ok("Đã tạo nhân viên @" + account.Username + " (" + granted.Count + "/" + valid.Count + " menu).");
+                });
+            }
+            catch (DuplicateKeyException)
+            {
+                return Result.Fail<string>("Tên đăng nhập hoặc email đã tồn tại.");
+            }
+        }
+
         public Result<string> SetLocked(string username, bool locked)
         {
             return Change(username, (uow, a) =>
             {
                 if (locked) a.Lock(); else a.Unlock();
+                AuditLogUseCases.Record(uow, _user.Username, locked ? "Khóa tài khoản" : "Mở khóa tài khoản", "@" + a.Username, a.FullName, _clock.Now);
                 return (locked ? "Đã khóa " : "Đã mở khóa ") + a.Username + ".";
             }, locked ? "Bạn không thể tự khóa tài khoản của mình." : null);
         }
@@ -144,6 +196,7 @@ namespace BookStore.Application.Features.Admin
                 {
                     uow.AdminMenus.ClearForUser(a.Username);
                 }
+                AuditLogUseCases.Record(uow, _user.Username, isAdmin ? "Cấp quyền quản trị" : "Bỏ quyền quản trị", "@" + a.Username, a.FullName, _clock.Now);
                 return a.Username + (isAdmin ? " giờ là quản trị viên (đã cấp đủ menu, bạn có thể bấm Phân quyền để tùy chỉnh)." : " giờ là khách hàng.");
             }, isAdmin ? null : "Bạn không thể tự bỏ quyền quản trị của mình.");
         }
@@ -161,19 +214,10 @@ namespace BookStore.Application.Features.Admin
                 string me = Account.NormalizeUsername(_user.Username);
                 var dto = new AccountPermissionsDto
                 {
-                    Username = a.Username,
-                    FullName = a.FullName,
-                    Email = a.Email,
-                    IsAdmin = a.IsAdmin,
-                    IsMe = a.Username == me,
+                    Username = a.Username, FullName = a.FullName, Email = a.Email, IsAdmin = a.IsAdmin, IsMe = a.Username == me,
                     Menus = uow.AdminMenus.GetAll().Select(m => new AdminMenuDto
                     {
-                        Code = m.Code,
-                        Title = m.Title,
-                        Url = m.Url,
-                        Icon = m.Icon,
-                        Description = m.Description,
-                        SortOrder = m.SortOrder,
+                        Code = m.Code, Title = m.Title, Url = m.Url, Icon = m.Icon, Description = m.Description, SortOrder = m.SortOrder,
                         Granted = granted.Contains(m.Code)
                     }).ToList()
                 };
@@ -206,6 +250,8 @@ namespace BookStore.Application.Features.Admin
                     return Result.Fail<string>("Bạn không thể tự bỏ quyền menu Tài khoản của chính mình.");
 
                 uow.AdminMenus.ReplaceForUser(a.Username, selected.ToList(), _user.Username, _clock.Now);
+                AuditLogUseCases.Record(uow, _user.Username, "Phân quyền menu", "@" + a.Username,
+                    selected.Count + "/" + valid.Count + " menu: " + string.Join(", ", selected), _clock.Now);
                 return Result.Ok("Đã lưu phân quyền cho " + a.Username + " (" + selected.Count + "/" + valid.Count + " menu).");
             });
         }

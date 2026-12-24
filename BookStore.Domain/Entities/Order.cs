@@ -47,6 +47,7 @@ namespace BookStore.Domain.Entities
         public OrderStatus Status { get; private set; }
         public PaymentMethod PaymentMethod { get; private set; }
         public PaymentStatus PaymentStatus { get; private set; }
+        public string CancelReason { get; private set; }
         public IReadOnlyList<OrderLine> Lines => _lines;
 
         public bool IsCancelled => Status == OrderStatus.Cancelled;
@@ -64,7 +65,7 @@ namespace BookStore.Domain.Entities
         /// <summary>Dung khi doc tu CSDL.</summary>
         public Order(long id, string username, string recipientName, string phone, string address, string note,
                      Money total, DateTime createdAt, OrderStatus status, PaymentMethod paymentMethod,
-                     PaymentStatus paymentStatus, IEnumerable<OrderLine> lines)
+                     PaymentStatus paymentStatus, IEnumerable<OrderLine> lines, string cancelReason = null)
         {
             Id = id;
             Username = username;
@@ -77,6 +78,7 @@ namespace BookStore.Domain.Entities
             Status = status;
             PaymentMethod = paymentMethod;
             PaymentStatus = paymentStatus;
+            CancelReason = cancelReason;
             _lines = (lines ?? Enumerable.Empty<OrderLine>()).ToList();
         }
 
@@ -116,21 +118,24 @@ namespace BookStore.Domain.Entities
         }
 
         /// <summary>Khach tu huy: chi khi con "Cho xac nhan". Tra ve cac dong can hoan kho.</summary>
-        public IReadOnlyList<OrderLine> CancelByCustomer()
+        public IReadOnlyList<OrderLine> CancelByCustomer(string reason = null)
         {
             DomainException.When(PaymentStatus == PaymentStatus.Paid && Status == OrderStatus.Pending,
                 "Đơn đã thanh toán online nên không tự hủy được. Bạn liên hệ cửa hàng để được hoàn tiền nhé.");
             DomainException.When(!CanCustomerCancel, "Đơn đã được cửa hàng xác nhận nên không tự hủy được. Bạn liên hệ cửa hàng nhé.");
-            return Cancel();
+            return Cancel(reason);
         }
 
         /// <summary>Cua hang huy: duoc khi chua giao thanh cong. Tra ve cac dong can hoan kho.</summary>
-        public IReadOnlyList<OrderLine> Cancel()
+        public IReadOnlyList<OrderLine> Cancel(string reason = null)
         {
             DomainException.When(IsCancelled, "Đơn này đã bị hủy trước đó.");
             DomainException.When(IsDelivered, "Đơn đã giao thành công, không hủy được.");
+            reason = (reason ?? "").Trim();
+            DomainException.When(reason.Length > 300, "Lý do hủy đơn tối đa 300 ký tự.");
             bool held = HoldsStock;
             Status = OrderStatus.Cancelled;
+            if (reason.Length > 0) CancelReason = reason;
             // Don VNPay thanh toan that bai da tra kho roi -> khong hoan lan nua
             return held ? (IReadOnlyList<OrderLine>)_lines : new List<OrderLine>();
         }
@@ -174,6 +179,7 @@ namespace BookStore.Domain.Entities
         public void MarkPaid()
         {
             DomainException.When(PaymentMethod != PaymentMethod.VnPay, "Đơn này không thanh toán online.");
+            DomainException.When(IsCancelled, "Đơn hàng đã bị hủy, không thể đánh dấu đã thanh toán.");
             PaymentStatus = PaymentStatus.Paid;
         }
 

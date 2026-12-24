@@ -92,7 +92,7 @@ namespace BookStore.Application.Features.Accounts
             var outcome = RunWithRetry(uow =>
             {
                 var account = uow.Accounts.GetByEmail(email);
-                var reset = account == null ? null : uow.PasswordResets.GetLatest(account.Username);
+                var reset = (account == null || account.IsLocked) ? null : uow.PasswordResets.GetLatest(account.Username);
                 if (reset == null) return Result.Ok(Tuple.Create(OtpCheck.Wrong, -1));
 
                 var check = reset.Check(hash => _otp.Hash(code, Salt(reset.Id, reset.Username)) == hash, _clock.Now);

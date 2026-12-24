@@ -46,7 +46,7 @@ namespace BookStore.Application.Features.Catalog
             return Query(uow =>
             {
                 var all = uow.Categories.GetAll();
-                var referenceLevelIds = all.Where(c => c.IsLevel && !IsTextbookLevel(c)).Select(c => c.Id).ToList();
+                var referenceLevelIds = all.Where(c => c.IsLevel && !c.IsHidden && !IsTextbookLevel(c)).Select(c => c.Id).ToList();
                 var ids = all.Where(c => referenceLevelIds.Contains(c.ParentId) && !c.IsHidden).Select(c => c.Id).ToList();
                 return ToCards(uow, uow.Books.GetNewestIn(ids, take));
             });
@@ -67,7 +67,7 @@ namespace BookStore.Application.Features.Catalog
 
                 return categories.Values
                     .Where(c => !c.IsLevel && !c.IsHidden && byGrade.ContainsKey(c.Id)
-                                && IsTextbookLevel(categories.TryGetValue(c.ParentId, out var lv) ? lv : null))
+                                && categories.TryGetValue(c.ParentId, out var lv) && !lv.IsHidden && IsTextbookLevel(lv))
                     .Select(grade =>
                     {
                         categories.TryGetValue(grade.ParentId, out var level);
@@ -146,6 +146,8 @@ namespace BookStore.Application.Features.Catalog
                     return Result.NotFound<BookDetailDto>("Không tìm thấy cuốn sách này hoặc sách đã ngừng bán.");
 
                 categories.TryGetValue(grade.ParentId, out var level);
+                if (level == null || level.IsHidden)
+                    return Result.NotFound<BookDetailDto>("Không tìm thấy cuốn sách này hoặc sách đã ngừng bán.");
 
                 if (countView)
                 {
@@ -189,13 +191,13 @@ namespace BookStore.Application.Features.Catalog
         /// Tim sach (R4): theo ten sach / ten lop / tac gia (khong phan biet dau), loc them lop (gradeId, hoac cap hoc
         /// = moi lop ben duoi) va khoang gia. Khong co tu khoa lan bo loc nao -> 0 ket qua.
         /// </summary>
-        public SearchResultDto Search(string keyword, long gradeId, decimal? minPrice, decimal? maxPrice, string sort, int page, int pageSize)
+        public SearchResultDto Search(string keyword, long gradeId, decimal? minPrice, decimal? maxPrice, string sort, int page, int pageSize, bool inStockOnly = false)
         {
             var k = TextSearch.Clean(keyword);
             if (minPrice < 0) minPrice = null;
             if (maxPrice < 0) maxPrice = null;
             if (minPrice.HasValue && maxPrice.HasValue && minPrice > maxPrice) { var t = minPrice; minPrice = maxPrice; maxPrice = t; }
-            bool hasFilter = gradeId > 0 || minPrice.HasValue || maxPrice.HasValue;
+            bool hasFilter = gradeId > 0 || minPrice.HasValue || maxPrice.HasValue || inStockOnly;
 
             if (TextSearch.Normalize(k).Length == 0 && !hasFilter)
                 return new SearchResultDto { Keyword = k, Books = new BookPageDto { Page = 1, PageCount = 1, Sort = SortCodeOf(ParseSort(sort)) } };
@@ -205,12 +207,12 @@ namespace BookStore.Application.Features.Catalog
                 var categories = uow.Categories.GetAll().ToDictionary(c => c.Id);
                 IReadOnlyCollection<long> ids = null;
                 if (gradeId > 0 && categories.TryGetValue(gradeId, out var cat))
-                    ids = cat.IsLevel ? categories.Values.Where(c => c.ParentId == cat.Id).Select(c => c.Id).ToList()
+                    ids = cat.IsLevel ? categories.Values.Where(c => c.ParentId == cat.Id && !c.IsHidden).Select(c => c.Id).ToList()
                                       : (IReadOnlyCollection<long>)new List<long> { cat.Id };
                 return new SearchResultDto
                 {
                     Keyword = k,
-                    Books = LoadPage(uow, categories, new BookQuery { Keyword = k, CategoryIds = ids, MinPrice = minPrice, MaxPrice = maxPrice },
+                    Books = LoadPage(uow, categories, new BookQuery { Keyword = k, CategoryIds = ids, MinPrice = minPrice, MaxPrice = maxPrice, InStockOnly = inStockOnly },
                                      sort, page, pageSize)
                 };
             });
@@ -310,10 +312,15 @@ namespace BookStore.Application.Features.Catalog
             };
         }
 
-        /// <summary>Cap hoc -> ma mau CSS. Dua vao thu tu cap hoc (Pos 1, 2, 3, 4).</summary>
-        private static string LevelCodeOf(Category level)
+        /// <summary>Cap hoc -> ma mau CSS. Uu tien theo ten cap hoc (khong bi lech khi doi thu tu Pos).</summary>
+        public static string LevelCodeOf(Category level)
         {
             if (level == null) return "";
+            var n = TextSearch.Normalize(level.Name);
+            if (n.Contains("tham khao") || n.Contains("truyen")) return ReferenceCode;
+            if (n.Contains("tieu hoc")) return "th";
+            if (n.Contains("thcs") || n.Contains("co so")) return "thcs";
+            if (n.Contains("thpt") || n.Contains("pho thong")) return "thpt";
             switch (level.Position)
             {
                 case 1: return "th";

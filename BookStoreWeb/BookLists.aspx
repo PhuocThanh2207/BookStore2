@@ -30,6 +30,40 @@
 
         <asp:Literal ID="litSetMsg" runat="server" />
 
+        <asp:PlaceHolder ID="phSetPicker" runat="server" Visible="false">
+            <details class="card" style="margin-bottom:var(--sp-5)">
+                <summary style="cursor:pointer;font-weight:var(--fw-semi);color:var(--c-primary)">Tùy chọn cuốn trong bộ (bỏ bớt cuốn đã có sẵn)</summary>
+                <div style="margin-top:var(--sp-3);display:grid;gap:var(--sp-2)">
+                    <asp:Repeater ID="rptSetPicker" runat="server">
+                        <ItemTemplate>
+                            <label style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);padding:6px 10px;border:1px solid var(--c-line);border-radius:var(--r-md);background:var(--c-paper);cursor:pointer">
+                                <span style="display:flex;align-items:center;gap:8px">
+                                    <input type="checkbox" name="pickBook" value="<%# Eval("Id") %>" data-price="<%# Eval("Price") %>" <%# ((int)Eval("Stock")) > 0 ? "checked" : "disabled" %> onchange="recalcSetPick()" />
+                                    <span><%#: Eval("Title") %><%# ((int)Eval("Stock")) <= 0 ? " <span class=\"muted\">(Hết hàng)</span>" : "" %></span>
+                                </span>
+                                <b class="price"><%#: Format.Money(Eval("Price")) %></b>
+                            </label>
+                        </ItemTemplate>
+                    </asp:Repeater>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-3);padding-top:var(--sp-2)">
+                        <span class="muted">Đã chọn <b id="pickCount">0</b> cuốn · Tổng <b class="price" id="pickTotal">0đ</b></span>
+                        <asp:Button ID="btnAddSelected" runat="server" CssClass="btn btn--primary" Text="Thêm các cuốn đã chọn vào giỏ" OnClick="btnAddSelected_Click" CausesValidation="false" />
+                    </div>
+                </div>
+            </details>
+            <script>
+                function recalcSetPick() {
+                    var boxes = document.querySelectorAll('input[name="pickBook"]:checked');
+                    var total = 0;
+                    for (var i = 0; i < boxes.length; i++) total += Number(boxes[i].getAttribute('data-price') || 0);
+                    var c = document.getElementById('pickCount'), t = document.getElementById('pickTotal');
+                    if (c) c.textContent = boxes.length;
+                    if (t) t.textContent = total.toLocaleString('vi-VN') + 'đ';
+                }
+                document.addEventListener('DOMContentLoaded', recalcSetPick);
+            </script>
+        </asp:PlaceHolder>
+
         <div class="grade-chips" role="navigation" aria-label="Chọn lớp">
             <asp:Literal ID="litChips" runat="server" />
         </div>

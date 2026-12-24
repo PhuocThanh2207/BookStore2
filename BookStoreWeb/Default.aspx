@@ -47,9 +47,7 @@
                 <p>Mỗi bộ gồm đủ sách giáo khoa các môn của lớp đó.</p>
             </div>
             <nav class="level-links" aria-label="Xem theo cấp học">
-                <a class="chip chip--th" href="<%= ResolveUrl("~/BookLists.aspx?id=1") %>">Tiểu học</a>
-                <a class="chip chip--thcs" href="<%= ResolveUrl("~/BookLists.aspx?id=2") %>">THCS</a>
-                <a class="chip chip--thpt" href="<%= ResolveUrl("~/BookLists.aspx?id=3") %>">THPT</a>
+                <asp:Literal ID="litLevelLinks" runat="server" />
             </nav>
         </div>
         <div class="grid-sets">

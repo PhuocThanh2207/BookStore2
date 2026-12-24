@@ -20,6 +20,8 @@ namespace BookStore.Application.Abstractions.Persistence
         IReportRepository Reports { get; }
         IChatRepository Chats { get; }
         IAdminMenuRepository AdminMenus { get; }
+        IWishlistRepository Wishlists { get; }
+        IAuditLogRepository AuditLogs { get; }
 
         /// <summary>Luu tat ca thay doi. Nem DuplicateKeyException neu trung khoa chinh.</summary>
         void Commit();

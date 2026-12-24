@@ -44,4 +44,24 @@ public partial class AdminAccountsPage : AdminPage
                     + HttpUtility.HtmlEncode(r.IsSuccess ? r.Value : r.Error) + "</div>";
         Bind();
     }
+
+    protected void btnCreateStaff_Click(object sender, EventArgs e)
+    {
+        var r = CompositionRoot.AccountAdmin.CreateStaff(new BookStore.Application.Features.Admin.CreateStaffRequest
+        {
+            Username = txtNewUser.Text,
+            Password = txtNewPass.Text,
+            FullName = txtNewName.Text,
+            Email = txtNewEmail.Text,
+            Phone = txtNewPhone.Text,
+            Template = ddlTemplate.SelectedValue
+        });
+        litMsg.Text = "<div class=\"alert alert--" + (r.IsSuccess ? "success" : "danger") + "\" role=\"status\">"
+                    + HttpUtility.HtmlEncode(r.IsSuccess ? r.Value : r.Error) + "</div>";
+        if (r.IsSuccess)
+        {
+            txtNewUser.Text = ""; txtNewPass.Text = ""; txtNewName.Text = ""; txtNewEmail.Text = ""; txtNewPhone.Text = "";
+        }
+        Bind();
+    }
 }

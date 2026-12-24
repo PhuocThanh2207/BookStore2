@@ -12,7 +12,19 @@ public partial class DefaultPage : BasePage
         var sets = CompositionRoot.Catalog.GetGradeSets();
         rptSets.DataSource = sets;
         rptSets.DataBind();
-        litBookTotal.Text = sets.Sum(s => s.BookCount).ToString();
+        litBookTotal.Text = CompositionRoot.Catalog.ListAll("", 1, 1).Total.ToString();
+
+        var sbLevels = new System.Text.StringBuilder();
+        var menu = CompositionRoot.Catalog.GetMenu();
+        for (int i = 0; i < menu.Count; i++)
+        {
+            var m = menu[i];
+            string cls = i == 0 ? "th" : i == 1 ? "thcs" : i == 2 ? "thpt" : "tk";
+            sbLevels.Append("<a class=\"chip chip--").Append(cls).Append("\" href=\"")
+                    .Append(ResolveUrl("~/BookLists.aspx?id=" + m.Id)).Append("\">")
+                    .Append(Server.HtmlEncode(m.Name)).Append("</a>");
+        }
+        litLevelLinks.Text = sbLevels.ToString();
 
         // Hero: bia dau tien cua 3 lop dai dien 3 cap hoc (lop dau tien cua moi cap)
         rptHero.DataSource = HeroCovers(sets);

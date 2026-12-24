@@ -44,6 +44,12 @@
                         <label class="field__label" for="<%= txtNote.ClientID %>">Ghi chú cho cửa hàng</label>
                         <asp:TextBox ID="txtNote" runat="server" ValidateRequestMode="Disabled" CssClass="textarea" TextMode="MultiLine" Rows="2" MaxLength="500" placeholder="Ví dụ: giao giờ hành chính, gọi trước khi giao…" />
                     </div>
+                    <div class="field field--wide">
+                        <label style="display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);cursor:pointer">
+                            <asp:CheckBox ID="chkSaveAddr" runat="server" Checked="true" />
+                            <span>Lưu số điện thoại và địa chỉ này làm mặc định cho các lần mua sau</span>
+                        </label>
+                    </div>
                 </div>
             </section>
 
@@ -56,8 +62,8 @@
                     </label>
                     <label class="pay-option">
                         <asp:RadioButton ID="rbVnPay" runat="server" GroupName="pay" />
-                        <span><b>Thanh toán online qua VNPay</b> <%= CompositionRoot.RealVnPay ? "" : "<span class=\"chip chip--new\">Thử nghiệm</span>" %><br />
-                            <span class="muted">Thẻ ATM nội địa, Visa/Master, QR ngân hàng. Chuyển sang trang thanh toán rồi tự quay lại.</span></span>
+                        <span><b>Thanh toán online qua mã QR ngân hàng / VNPay</b> <span class="chip chip--new">VietQR</span><br />
+                            <span class="muted">Quét mã QR chuyển khoản tự điền đúng số tiền &amp; mã đơn, hoặc thẻ ATM / Visa / Master.</span></span>
                     </label>
                 </div>
             </section>

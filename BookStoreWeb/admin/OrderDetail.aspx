@@ -18,8 +18,9 @@
             </div>
             <div class="form-actions">
                 <asp:Button ID="btnNext" runat="server" CssClass="btn btn--primary" OnClick="btnNext_Click" CausesValidation="false" />
+                <asp:HiddenField ID="hfCancelReason" runat="server" />
                 <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger" Text="Hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
-                    OnClientClick="return confirm('Hủy đơn này? Sách được trả lại kho và khách nhận email thông báo.');" />
+                    OnClientClick="var r = prompt('Nhập lý do hủy đơn (lưu vào lịch sử & gửi khách):', 'Hết hàng hoặc khách yêu cầu hủy'); if (r === null) return false; document.getElementById(this.id.replace('btnCancel','hfCancelReason')).value = r; return true;" />
                 <a class="btn btn--ghost" href="<%= Html.Query("~/Invoice.aspx", "id", O.Id) %>" target="_blank" rel="noopener">🧾 Hóa đơn</a>
             </div>
         </div>
@@ -50,6 +51,7 @@
                 <h2>Giao tới</h2>
                 <p><b><%: O.RecipientName %></b><br /><a href="tel:<%: O.Phone %>"><%: O.Phone %></a><br /><%: O.Address %></p>
                 <% if (!string.IsNullOrEmpty(O.Note)) { %><h3>Ghi chú của khách</h3><p class="muted"><%: O.Note %></p><% } %>
+                <% if (O.Status == 5 && !string.IsNullOrEmpty(O.CancelReason)) { %><div class="alert alert--warning"><b>Lý do hủy đơn:</b> <%: O.CancelReason %></div><% } %>
                 <h3>Đánh giá</h3>
                 <% if (O.Review != null) { %>
                     <p><span class="stars" style="--v:<%= O.Review.Stars %>" aria-label="<%= O.Review.Stars %> trên 5 sao"></span> <b><%= O.Review.Stars %>/5</b><br />

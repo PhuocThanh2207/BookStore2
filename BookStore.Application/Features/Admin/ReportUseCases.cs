@@ -150,7 +150,7 @@ namespace BookStore.Application.Features.Admin
                 return new LevelRevenueDto
                 {
                     Name = level.Name,
-                    Code = level.Position == 1 ? "th" : level.Position == 2 ? "thcs" : level.Position == 3 ? "thpt" : "tk",
+                    Code = CatalogUseCases.LevelCodeOf(level),
                     Revenue = mine.Sum(x => x.Revenue),
                     Quantity = mine.Sum(x => x.Quantity)
                 };

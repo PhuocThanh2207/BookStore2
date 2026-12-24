@@ -11,6 +11,7 @@ using BookStore.Application.Features.Chat;
 using BookStore.Application.Features.Orders;
 using BookStore.Application.Features.Payments;
 using BookStore.Application.Features.Reviews;
+using BookStore.Application.Features.Wishlist;
 using DataAccess.Persistence;
 using DataAccess.Services;
 
@@ -37,6 +38,8 @@ public static class CompositionRoot
     public static AccountAdminUseCases AccountAdmin { get; private set; }
     public static ReviewUseCases Reviews { get; private set; }
     public static ReportUseCases Reports { get; private set; }
+    public static AuditLogUseCases AuditLogs { get; private set; }
+    public static WishlistUseCases Wishlist { get; private set; }
 
     // ----- Chat (ngay 12) -----
     public static ChatUseCases Chat { get; private set; }
@@ -95,10 +98,12 @@ public static class CompositionRoot
         CategoryAdmin = new CategoryAdminUseCases(uow, new SessionCurrentUser());
         BookAdmin = new BookAdminUseCases(uow, new SessionCurrentUser(),
                                           new FileImageStorage(HostingEnvironment.MapPath("~/uploads/iconpages")), Clock);
-        OrderAdmin = new OrderAdminUseCases(uow, new SessionCurrentUser(), OrderEmails);
-        AccountAdmin = new AccountAdminUseCases(uow, new SessionCurrentUser(), Clock);
+        OrderAdmin = new OrderAdminUseCases(uow, new SessionCurrentUser(), OrderEmails, Clock);
+        AccountAdmin = new AccountAdminUseCases(uow, new SessionCurrentUser(), Clock, PasswordHasher);
         Reviews = new ReviewUseCases(uow, new SessionCurrentUser(), Clock);
         Reports = new ReportUseCases(uow, new SessionCurrentUser(), Clock);
+        AuditLogs = new AuditLogUseCases(uow, new SessionCurrentUser());
+        Wishlist = new WishlistUseCases(uow, new SessionCurrentUser(), Clock);
         Chat = new ChatUseCases(uow, new SessionCurrentUser(), Clock);
         ChatBot = new ChatBotUseCases(uow);
     }

@@ -667,7 +667,36 @@ INSERT INTO AdminMenus (Code, Title, Url, Icon, Description, SortOrder) VALUES
 ('orders',     N'Đơn hàng',       '~/admin/Orders.aspx',     N'📦', N'Xem, duyệt trạng thái và hủy đơn hàng',             4),
 ('accounts',   N'Tài khoản',      '~/admin/Accounts.aspx',   N'👥', N'Khóa/mở khóa, cấp quyền và phân quyền menu',        5),
 ('chat',       N'Chat với khách', '~/admin/Chat.aspx',       N'💬', N'Xem và trả lời tin nhắn hỗ trợ khách hàng',         6),
-('dashboard',  N'Thống kê',       '~/admin/Dashboard.aspx',  N'📈', N'Xem biểu đồ doanh thu, KPI và top sách bán chạy',   7);
+('dashboard',  N'Thống kê',       '~/admin/Dashboard.aspx',  N'📈', N'Xem biểu đồ doanh thu, KPI và top sách bán chạy',   7),
+('reviews',    N'Đánh giá',       '~/admin/Reviews.aspx',    N'⭐', N'Xem, ẩn/hiện nhận xét spam và phản hồi đánh giá',    8),
+('audit',      N'Nhật ký',        '~/admin/AuditLogs.aspx',  N'🧾', N'Theo dõi lịch sử thao tác quản trị hệ thống',       9);
+GO
+
+ALTER TABLE Orders ADD CancelReason NVARCHAR(300) NULL;
+ALTER TABLE Reviews ADD IsHidden BIT NOT NULL CONSTRAINT DF_Reviews_IsHidden DEFAULT 0,
+                        AdminReply NVARCHAR(500) NULL,
+                        RepliedAt SMALLDATETIME NULL;
+GO
+
+CREATE TABLE Wishlists (
+    Username VARCHAR(50)   NOT NULL,
+    ID_P     BIGINT        NOT NULL,
+    CreaDate SMALLDATETIME NOT NULL CONSTRAINT DF_Wishlists_Crea DEFAULT GETDATE(),
+    CONSTRAINT PK_Wishlists PRIMARY KEY (Username, ID_P),
+    CONSTRAINT FK_Wishlists_Accounts FOREIGN KEY (Username) REFERENCES Accounts(Username) ON DELETE CASCADE,
+    CONSTRAINT FK_Wishlists_PageItems FOREIGN KEY (ID_P) REFERENCES PageItems(ID_P) ON DELETE CASCADE
+);
+GO
+
+CREATE TABLE AuditLogs (
+    ID_AL    BIGINT        NOT NULL PRIMARY KEY,
+    Username VARCHAR(50)   NOT NULL,
+    Action   NVARCHAR(100) NOT NULL,
+    Target   NVARCHAR(120) NULL,
+    Detail   NVARCHAR(500) NULL,
+    CreaDate SMALLDATETIME NOT NULL CONSTRAINT DF_AuditLogs_Crea DEFAULT GETDATE(),
+    CONSTRAINT FK_AuditLogs_Accounts FOREIGN KEY (Username) REFERENCES Accounts(Username)
+);
 GO
 
 INSERT INTO AccountMenuPermissions (Username, MenuCode, GrantedAt, GrantedBy)

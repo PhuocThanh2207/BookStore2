@@ -71,7 +71,7 @@ namespace BookStore.Application.Features.Payments
                 var now = _clock.Now;
                 string url = _gateway.CreatePaymentUrl(new PaymentRequest
                 {
-                    TxnRef = order.Id + "-" + now.ToString("yyyyMMddHHmmss"),
+                    TxnRef = order.Id + "-" + now.ToString("yyyyMMddHHmmss") + "-" + Guid.NewGuid().ToString("N").Substring(0, 4),
                     Amount = order.Total.Amount,
                     OrderInfo = "Thanh toan don hang " + order.Id + " tai Nha Sach SGK",
                     ReturnUrl = _links.Absolute("PaymentReturn.aspx"),
@@ -118,6 +118,16 @@ namespace BookStore.Application.Features.Payments
 
                 uow.Payments.Add(new Payment(uow.Payments.NextId(), order.Id, cb.Amount, cb.TxnRef, cb.BankCode,
                                              cb.ResponseCode, cb.PayDate, cb.RawData, _clock.Now));
+                if (order.IsCancelled)
+                {
+                    // Don da bi huy truoc khi callback VNPay ve: van ghi bang Payments de doi soat hoan tien, KHONG doi trang thai / kho
+                    outcome.Kind = PaymentOutcomeKind.Failed;
+                    outcome.OrderIsPaid = false;
+                    outcome.Message = cb.IsSuccess
+                        ? "Đơn #" + order.Id + " đã bị hủy trước khi thanh toán hoàn tất. Giao dịch đã được ghi nhận, vui lòng liên hệ cửa hàng để hoàn tiền."
+                        : "Đơn #" + order.Id + " đã bị hủy.";
+                    return Result.Ok(outcome);
+                }
                 if (cb.IsSuccess)
                 {
                     order.MarkPaid();

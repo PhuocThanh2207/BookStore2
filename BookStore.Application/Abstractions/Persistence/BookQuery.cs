@@ -25,6 +25,7 @@ namespace BookStore.Application.Abstractions.Persistence
         /// <summary>Khoang gia (VND); null = khong gioi han.</summary>
         public decimal? MinPrice { get; set; }
         public decimal? MaxPrice { get; set; }
+        public bool InStockOnly { get; set; }
 
         public BookSort Sort { get; set; }
         public int Skip { get; set; }

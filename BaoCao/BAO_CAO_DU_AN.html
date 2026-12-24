@@ -1,0 +1,254 @@
+﻿<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8" /><title>Báo cáo đồ án – Nhà Sách SGK (BookStore2)</title><style>@page { size: A4; margin: 16mm 15mm 16mm 17mm; }
+body { font-family: "Times New Roman", "Segoe UI", serif; font-size: 12.5pt; line-height: 1.5; color: #111; max-width: 840px; margin: 24px auto; }
+h1 { font-size: 20pt; text-align: center; margin: 0 0 6pt; color: #0B4F33; }
+h2 { font-size: 15.5pt; margin: 20pt 0 8pt; border-bottom: 1.5pt solid #14794F; padding-bottom: 3pt; color: #0B4F33; page-break-after: avoid; }
+h3 { font-size: 13pt; margin: 14pt 0 6pt; color: #14794F; page-break-after: avoid; }
+p, li { text-align: justify; }
+ul, ol { margin: 4pt 0 10pt; padding-left: 20pt; }
+a { color: #0B4F33; }
+table { border-collapse: collapse; width: 100%; margin: 8pt 0 12pt; font-size: 10.5pt; page-break-inside: auto; }
+tr { page-break-inside: avoid; }
+th, td { border: 0.75pt solid #999; padding: 4pt 6pt; vertical-align: top; text-align: left; }
+th { background: #E6F4EC; font-weight: bold; }
+code { font-family: Consolas, monospace; font-size: 10pt; background: #F4F1EA; padding: 1px 3px; border-radius: 3px; }
+pre { background: #F7F5EF; border: 0.75pt solid #D9D2C2; padding: 8pt; font-size: 9.5pt; line-height: 1.35; white-space: pre-wrap; word-break: break-word; page-break-inside: avoid; }
+pre code { background: none; padding: 0; }
+figure { margin: 10pt 0 14pt; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; max-height: 520px; width: auto; border: 0.75pt solid #CCC; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+figure img.mobile-shot { max-width: 300px; max-height: 560px; }
+figcaption { font-size: 10.5pt; font-style: italic; color: #333; margin-top: 4pt; }
+hr { border: 0; page-break-after: always; }
+@media print { body { max-width: none; margin: 0; } figure img { box-shadow: none; } }
+@media screen { hr { border-top: 1px dashed #bbb; margin: 24px 0; } }</style></head><body><h1>B&#193;O C&#193;O ĐỒ &#193;N M&#212;N LẬP TR&#204;NH WEB VỚI ASP.NET</h1>
+<h2>Đề t&#224;i: Website b&#225;n s&#225;ch gi&#225;o khoa &amp; s&#225;ch tham khảo “Nh&#224; S&#225;ch SGK” (<code>BookStore2</code>)</h2>
+<ul>
+<li><strong>Sinh vi&#234;n thực hiện:</strong> Nguyễn Phước Thanh — Email: <code>0024419349@student.dthu.edu.vn</code></li>
+<li><strong>C&#244;ng nghệ cốt l&#245;i:</strong> ASP.NET Web Forms (.NET Framework 4.8), ASP.NET Web API 2, C#, LINQ to SQL, SQL Server, Chart.js, VNPay (HMAC-SHA512)</li>
+<li><strong>Kho m&#227; nguồn:</strong> <a href="https://github.com/PhuocThanh2207/BookStore2">https://github.com/PhuocThanh2207/BookStore2</a></li>
+<li><strong>Thời gian ho&#224;n thiện:</strong> Th&#225;ng 12/2026</li>
+</ul>
+<hr />
+<h2>MỤC LỤC</h2>
+<ol>
+<li>Giới thiệu đề t&#224;i v&#224; mục ti&#234;u</li>
+<li>Kiến tr&#250;c hệ thống (Clean Architecture 4 lớp)</li>
+<li>Ph&#226;n t&#237;ch v&#224; thiết kế hệ thống (Use Case, Tuần tự, Cơ sở dữ liệu 12 bảng)</li>
+<li>Thiết kế REST API v&#224; cơ chế bảo mật</li>
+<li>Minh họa to&#224;n bộ chức năng dự &#225;n (36 ảnh chụp m&#224;n h&#236;nh)</li>
+</ol>
+<ul>
+<li>5.1 Ph&#226;n hệ Kh&#225;ch v&#227;ng lai &amp; T&#236;m kiếm – Chatbot</li>
+<li>5.2 Ph&#226;n hệ T&#224;i khoản (Đăng k&#253;, Đăng nhập, Qu&#234;n/Đặt lại mật khẩu, Hồ sơ)</li>
+<li>5.3 Ph&#226;n hệ Mua h&#224;ng, Thanh to&#225;n COD / VNPay, Đơn h&#224;ng, H&#243;a đơn, Đ&#225;nh gi&#225; &amp; Chat</li>
+<li>5.4 Ph&#226;n hệ Quản trị (7 menu &amp; Ph&#226;n quyền t&#224;i khoản đến từng menu)</li>
+<li>5.5 Giao diện tương th&#237;ch điện thoại (Responsive Mobile)</li>
+</ul>
+<ol>
+<li>Kết quả kiểm thử hệ thống (96/96 kịch bản đạt)</li>
+<li>Hướng dẫn c&#224;i đặt, chạy dự &#225;n v&#224; hướng ph&#225;t triển</li>
+</ol>
+<hr />
+<h2>1. Giới thiệu đề t&#224;i v&#224; mục ti&#234;u</h2>
+<h3>1.1 Đặt vấn đề</h3>
+<p>V&#224;o mỗi đầu năm học, phụ huynh v&#224; học sinh cần mua trọn bộ từ 5 đến 14 cuốn s&#225;ch gi&#225;o khoa đ&#250;ng theo từng lớp (lớp 1 đến lớp 12), k&#232;m theo s&#225;ch tham khảo, truyện cổ t&#237;ch, truyện tranh giải tr&#237;. Việc mua lẻ tại c&#225;c trang thương mại điện tử tổng hợp thường g&#226;y mất thời gian t&#236;m kiếm v&#224; dễ thiếu cuốn.</p>
+<p>Website <strong>“Nh&#224; S&#225;ch SGK” (<code>BookStore2</code>)</strong> được x&#226;y dựng nhằm giải quyết trực tiếp b&#224;i to&#225;n n&#224;y:</p>
+<ul>
+<li><strong>Chọn lớp → xem trọn bộ → th&#234;m cả bộ v&#224;o giỏ chỉ với 1 lần bấm</strong>, gi&#250;p phụ huynh mua đủ s&#225;ch nhanh ch&#243;ng.</li>
+<li>T&#237;ch hợp <strong>338 đầu s&#225;ch</strong> gồm s&#225;ch gi&#225;o khoa lớp 1–12 (125 cuốn), s&#225;ch tham khảo – cổ t&#237;ch – giải b&#224;i tập (24 cuốn) v&#224; truyện tranh c&#243; ảnh b&#236;a (189 cuốn).</li>
+<li>Hỗ trợ đầy đủ cả <strong>thanh to&#225;n khi nhận h&#224;ng (COD)</strong> v&#224; <strong>thanh to&#225;n trực tuyến VNPay</strong> (k&#253; HMAC-SHA512, c&#243; cổng giả lập khi chạy tr&#234;n m&#225;y), gửi email th&#244;ng b&#225;o đơn h&#224;ng/OTP, <strong>chatbot C&#250; B&#244;ng</strong> tư vấn nhanh, <strong>chat trực tiếp</strong> giữa kh&#225;ch v&#224; nh&#226;n vi&#234;n, <strong>thống k&#234; doanh thu bằng biểu đồ Chart.js</strong>, v&#224; <strong>ph&#226;n quyền t&#224;i khoản quản trị đến từng menu</strong>.</li>
+</ul>
+<h3>1.2 Phạm vi đối tượng v&#224; c&#244;ng nghệ</h3>
+<ul>
+<li><strong>T&#225;c nh&#226;n sử dụng:</strong> Kh&#225;ch v&#227;ng lai, Kh&#225;ch h&#224;ng đ&#227; đăng nhập, Quản trị vi&#234;n (được ph&#226;n quyền chi tiết đến từng mục trong 7 menu quản trị), Cổng thanh to&#225;n VNPay v&#224; M&#225;y chủ gửi email SMTP (Gmail).</li>
+<li><strong>Nền tảng &amp; C&#244;ng nghệ:</strong></li>
+<li>Backend: ASP.NET Web Forms (.NET Framework 4.8), ASP.NET Web API 2 (JSON camelCase), C# 7.3 (thư viện) &amp; C# 5 (<code>BookStoreWeb</code>).</li>
+<li>Truy cập dữ liệu: SQL Server 2022/2025, LINQ to SQL (<code>BookStoreDataContext</code>), m&#244; h&#236;nh Repository &amp; Unit of Work.</li>
+<li>Frontend: HTML5, CSS3 (Design Tokens ri&#234;ng tại <code>tokens.css</code>), JavaScript thuần (<code>fetch</code> API), Chart.js 4.4.1.</li>
+</ul>
+<hr />
+<h2>2. Kiến tr&#250;c hệ thống (Clean Architecture 4 lớp)</h2>
+<p>Dự &#225;n được tổ chức th&#224;nh <strong>4 project</strong> t&#225;ch biệt r&#245; r&#224;ng trong <code>BookStore2.sln</code> theo quy tắc phụ thuộc một chiều hướng v&#224;o l&#245;i nghiệp vụ (<code>Domain</code>):</p>
+<figure><img src="so_do/1-kien-truc.png" alt="H&#236;nh 2.1 – Sơ đồ kiến tr&#250;c 4 lớp Clean Architecture" /><figcaption>H&#236;nh 2.1 – Sơ đồ kiến tr&#250;c 4 lớp Clean Architecture</figcaption></figure>
+<table><thead><tr>
+<th>Project</th><th>Vai tr&#242;</th><th>Th&#224;nh phần ti&#234;u biểu</th><th>Phụ thuộc</th></tr></thead><tbody>
+<tr><td><strong><code>BookStore.Domain</code></strong></td><td>V&#242;ng 1 – L&#245;i nghiệp vụ</td><td>Entities (<code>Book</code>, <code>Category</code>, <code>Account</code>, <code>AdminMenu</code>, <code>Cart</code>, <code>Order</code>, <code>Payment</code>, <code>Review</code>, <code>PasswordReset</code>, <code>ChatMessage</code>), Enums, <code>DomainException</code></td><td>Kh&#244;ng phụ thuộc project n&#224;o; kh&#244;ng <code>using System.Web</code> hay <code>System.Data</code></td></tr>
+<tr><td><strong><code>BookStore.Application</code></strong></td><td>V&#242;ng 2 – Ca sử dụng</td><td>Use Cases (<code>CatalogUseCases</code>, <code>AccountUseCases</code>, <code>CartUseCases</code>, <code>OrderUseCases</code>, <code>PaymentUseCases</code>, <code>ReviewUseCases</code>, <code>ChatUseCases</code>, <code>ChatBotUseCases</code>, nh&#243;m <code>Admin/*</code>), DTOs, Ports (<code>IUnitOfWork</code>, <code>IRepositories</code>, <code>IServices</code>), <code>Result&lt;T&gt;</code></td><td>Chỉ phụ thuộc <code>BookStore.Domain</code></td></tr>
+<tr><td><strong><code>DataAccess</code></strong></td><td>V&#242;ng 3 – Hạ tầng dữ liệu &amp; dịch vụ</td><td>LINQ to SQL (<code>BookStore.dbml</code>, <code>AdminMenu.Mappings.cs</code>, <code>PasswordReset.Attempts.cs</code>), <code>LinqUnitOfWork</code>, 11 Repository, <code>Md5PasswordHasher</code>, <code>SmtpEmailSender</code>, <code>PickupDirectoryEmailSender</code>, <code>VnPayGateway</code>, <code>FileImageStorage</code></td><td><code>BookStore.Application</code>, <code>BookStore.Domain</code></td></tr>
+<tr><td><strong><code>BookStoreWeb</code></strong></td><td>V&#242;ng 4 – Tr&#236;nh b&#224;y &amp; API</td><td>C&#225;c trang <code>.aspx</code>, Master Pages (<code>Site.master</code>, <code>Admin.master</code>), Web API 2 Controllers (<code>/api/*</code>), <code>BasePage</code>/<code>AdminPage</code>, <code>SessionCurrentUser</code>, <code>CompositionRoot</code></td><td><code>Application</code>, <code>Domain</code> (<strong>duy nhất</strong> <code>App_Code/CompositionRoot.cs</code> được tham chiếu <code>DataAccess</code>)</td></tr>
+</tbody></table>
+<hr />
+<h2>3. Ph&#226;n t&#237;ch v&#224; thiết kế hệ thống</h2>
+<h3>3.1 Sơ đồ Use Case</h3>
+<figure><img src="so_do/5-use-case.png" alt="H&#236;nh 3.1 – Sơ đồ Use Case tổng qu&#225;t hệ thống Nh&#224; S&#225;ch SGK" /><figcaption>H&#236;nh 3.1 – Sơ đồ Use Case tổng qu&#225;t hệ thống Nh&#224; S&#225;ch SGK</figcaption></figure>
+<ul>
+<li><strong>Kh&#225;ch v&#227;ng lai:</strong> Xem trang chủ, duyệt bộ s&#225;ch theo lớp (1–12), xem s&#225;ch mới &amp; truyện tranh, xem chi tiết s&#225;ch v&#224; đ&#225;nh gi&#225;, t&#236;m kiếm kết hợp lọc lớp &amp; khoảng gi&#225;, th&#234;m/sửa/x&#243;a giỏ h&#224;ng lưu trong <code>Session</code>, hỏi chatbot C&#250; B&#244;ng, đăng k&#253; t&#224;i khoản, đăng nhập, qu&#234;n/đặt lại mật khẩu bằng m&#227; OTP 6 số.</li>
+<li><strong>Kh&#225;ch h&#224;ng:</strong> Kế thừa mọi quyền kh&#225;ch v&#227;ng lai + giỏ h&#224;ng lưu CSDL (tự động gộp giỏ Session khi đăng nhập), đặt h&#224;ng COD hoặc VNPay, theo d&#245;i tiến tr&#236;nh 5 bước của đơn h&#224;ng, hủy đơn khi c&#242;n chờ x&#225;c nhận, in h&#243;a đơn khổ A4, gửi đ&#225;nh gi&#225; 1–5 sao cho đơn đ&#227; giao th&#224;nh c&#244;ng, cập nhật hồ sơ &amp; đổi mật khẩu, chat trực tiếp với nh&#226;n vi&#234;n.</li>
+<li><strong>Quản trị vi&#234;n (ph&#226;n quyền đến từng menu):</strong> Tổng quan (<code>home</code>), Quản l&#253; danh mục (<code>categories</code>), Quản l&#253; s&#225;ch (<code>books</code>), Quản l&#253; đơn h&#224;ng (<code>orders</code>), Quản l&#253; t&#224;i khoản &amp; Ph&#226;n quyền menu (<code>accounts</code>), Chat với kh&#225;ch (<code>chat</code>), Thống k&#234; doanh thu (<code>dashboard</code>).</li>
+</ul>
+<h3>3.2 Sơ đồ tuần tự c&#225;c luồng nghiệp vụ trọng t&#226;m</h3>
+<p><strong>Luồng đặt h&#224;ng COD:</strong> To&#224;n bộ thao t&#225;c tạo đơn (<code>Orders</code>), ghi chi tiết (<code>OrderDetails</code>), trừ tồn kho (<code>PageItems.Stock</code>) v&#224; x&#243;a giỏ (<code>Carts</code>) được g&#243;i trong <strong>1 giao dịch duy nhất (<code>IUnitOfWork.Commit()</code>)</strong> k&#232;m cơ chế <code>RunWithRetry</code> xử l&#253; xung đột khi 2 người c&#249;ng mua cuốn cuối. Email x&#225;c nhận gửi sau khi lưu th&#224;nh c&#244;ng để lỗi mạng kh&#244;ng l&#224;m hỏng đơn.</p>
+<figure><img src="so_do/3-tuan-tu-dat-hang.png" alt="H&#236;nh 3.2 – Sơ đồ tuần tự đặt h&#224;ng COD" /><figcaption>H&#236;nh 3.2 – Sơ đồ tuần tự đặt h&#224;ng COD</figcaption></figure>
+<p><strong>Luồng thanh to&#225;n trực tuyến VNPay:</strong> Cả trang trả về (<code>PaymentReturn.aspx</code>) v&#224; IPN (<code>/api/payments/vnpay/ipn</code>) d&#249;ng chung 1 h&#224;m xử l&#253;: x&#225;c thực chữ k&#253; <code>HMAC-SHA512</code> → đối chiếu số tiền → kiểm tra chống tr&#249;ng <code>TxnRef</code> tr&#234;n bảng <code>Payments</code> → cập nhật trạng th&#225;i thanh to&#225;n hoặc ho&#224;n kho nếu thất bại/hủy.</p>
+<figure><img src="so_do/4-tuan-tu-vnpay.png" alt="H&#236;nh 3.3 – Sơ đồ tuần tự thanh to&#225;n VNPay" /><figcaption>H&#236;nh 3.3 – Sơ đồ tuần tự thanh to&#225;n VNPay</figcaption></figure>
+<h3>3.3 Thiết kế Cơ sở dữ liệu (12 bảng)</h3>
+<p>CSDL <code>BOOKSTORE</code> gồm <strong>12 bảng</strong> (10 bảng nghiệp vụ b&#225;n h&#224;ng gốc + 2 bảng mới <code>AdminMenus</code> v&#224; <code>AccountMenuPermissions</code> phục vụ ph&#226;n quyền đến từng menu quản trị):</p>
+<figure><img src="so_do/2-erd.png" alt="H&#236;nh 3.4 – Lược đồ cơ sở dữ liệu gốc BOOKSTORE" /><figcaption>H&#236;nh 3.4 – Lược đồ cơ sở dữ liệu gốc BOOKSTORE</figcaption></figure>
+<table><thead><tr>
+<th>STT</th><th>T&#234;n bảng</th><th>M&#244; tả</th><th>Kh&#243;a ch&#237;nh &amp; R&#224;ng buộc ch&#237;nh</th></tr></thead><tbody>
+<tr><td>1</td><td><code>Accounts</code></td><td>T&#224;i khoản kh&#225;ch h&#224;ng &amp; quản trị</td><td>PK <code>Username</code>; <code>Email</code> UNIQUE; <code>Permission</code> (<code>0</code> kh&#225;ch / <code>1</code> quản trị); <code>Lock</code> (<code>0/1</code>)</td></tr>
+<tr><td>2</td><td><code>Menus</code></td><td>Danh mục cấp học (<code>Parent = 0</code>) v&#224; lớp/thể loại</td><td>PK <code>ID_MN</code>; <code>Pos</code> thứ tự; <code>Hide</code> ẩn/hiện</td></tr>
+<tr><td>3</td><td><code>PageItems</code></td><td>Đầu s&#225;ch gi&#225;o khoa, tham khảo &amp; truyện tranh (338 cuốn)</td><td>PK <code>ID_P</code>; FK <code>ID_MN → Menus</code>; <code>Price &gt;= 0</code>, <code>Stock &gt;= 0</code>, <code>OrderKey</code> lượt xem</td></tr>
+<tr><td>4</td><td><code>Carts</code></td><td>Giỏ h&#224;ng của kh&#225;ch h&#224;ng đ&#227; đăng nhập</td><td>PK (<code>Username</code>, <code>ID_P</code>); FK <code>Accounts</code>, <code>PageItems</code></td></tr>
+<tr><td>5</td><td><code>Orders</code></td><td>Đơn đặt h&#224;ng (72 đơn mẫu)</td><td>PK <code>ID_OD</code>; FK <code>Username</code>; <code>Status</code> (0–5), <code>PaymentMethod</code> (COD/VNPay), <code>PaymentStatus</code></td></tr>
+<tr><td>6</td><td><code>OrderDetails</code></td><td>Chi tiết từng cuốn s&#225;ch trong đơn (chốt gi&#225; tại thời điểm mua)</td><td>PK (<code>ID_OD</code>, <code>ID_P</code>); FK <code>Orders</code>, <code>PageItems</code></td></tr>
+<tr><td>7</td><td><code>Payments</code></td><td>Lịch sử giao dịch VNPay (chống xử l&#253; tr&#249;ng)</td><td>PK <code>ID_PM</code>; <code>TxnRef</code> UNIQUE; FK <code>Orders</code></td></tr>
+<tr><td>8</td><td><code>PasswordResets</code></td><td>M&#227; OTP đặt lại mật khẩu (lưu băm SHA-256)</td><td>PK <code>ID_PR</code>; FK <code>Username</code>; hết hạn 10 ph&#250;t, tối đa 5 lần nhập sai (<code>Attempts</code>)</td></tr>
+<tr><td>9</td><td><code>Reviews</code></td><td>Đ&#225;nh gi&#225; đơn h&#224;ng đ&#227; giao (1–5 sao + nhận x&#233;t)</td><td>PK <code>ID_RV</code>; <code>ID_OD</code> UNIQUE (mỗi đơn đ&#225;nh gi&#225; 1 lần)</td></tr>
+<tr><td>10</td><td><code>ChatMessages</code></td><td>Tin nhắn trao đổi giữa kh&#225;ch h&#224;ng v&#224; nh&#226;n vi&#234;n</td><td>PK <code>ID_CM</code>; FK <code>Username</code>, <code>AdminUsername</code>; <code>IsRead</code></td></tr>
+<tr><td>11</td><td><strong><code>AdminMenus</code></strong> <em>(mới)</em></td><td>Danh mục <strong>7 menu quản trị</strong> (<code>/admin/*</code>)</td><td>PK <code>Code</code> (<code>home</code>, <code>categories</code>, <code>books</code>, <code>orders</code>, <code>accounts</code>, <code>chat</code>, <code>dashboard</code>); <code>Title</code>, <code>Url</code>, <code>Icon</code>, <code>Description</code>, <code>SortOrder</code></td></tr>
+<tr><td>12</td><td><strong><code>AccountMenuPermissions</code></strong> <em>(mới)</em></td><td>Bảng nối ph&#226;n quyền giữa t&#224;i khoản quản trị v&#224; từng menu</td><td>PK (<code>Username</code>, <code>MenuCode</code>); FK <code>Accounts(Username)</code> &amp; <code>AdminMenus(Code)</code> (<code>ON DELETE CASCADE</code>); lưu <code>GrantedAt</code>, <code>GrantedBy</code></td></tr>
+</tbody></table>
+<hr />
+<h2>4. Thiết kế REST API v&#224; cơ chế bảo mật</h2>
+<h3>4.1 Hệ thống REST API (ASP.NET Web API 2 — tiền tố <code>/api</code>)</h3>
+<table><thead><tr>
+<th>Nh&#243;m</th><th>Endpoint</th><th>Quyền truy cập</th></tr></thead><tbody>
+<tr><td><strong>S&#225;ch &amp; Danh mục</strong></td><td><code>GET books</code>, <code>GET books/{id}</code>, <code>GET books/search</code>, <code>GET books/{id}/reviews</code>, <code>GET books/new</code>, <code>GET books/popular</code>, <code>GET categories</code></td><td>C&#244;ng khai</td></tr>
+<tr><td><strong>Giỏ h&#224;ng</strong></td><td><code>GET cart</code>, <code>POST cart/items</code>, <code>PUT cart/items/{id}</code>, <code>DELETE cart/items/{id}</code></td><td>Kh&#225;ch (Quản trị → <code>403</code>)</td></tr>
+<tr><td><strong>Đơn h&#224;ng</strong></td><td><code>POST orders</code>, <code>GET orders/mine</code>, <code>GET orders/{id}</code>, <code>POST orders/{id}/cancel</code>, <code>POST orders/{id}/review</code></td><td><code>[RequireCustomer]</code></td></tr>
+<tr><td><strong>Thanh to&#225;n</strong></td><td><code>POST payments/vnpay/{orderId}</code>, <code>GET payments/vnpay/ipn</code></td><td>Kh&#225;ch / VNPay</td></tr>
+<tr><td><strong>Chat &amp; Chatbot</strong></td><td><code>POST chatbot/ask</code> (c&#244;ng khai); <code>GET/POST chat/messages</code>, <code>GET chat/unread</code></td><td><code>[RequireCustomer]</code></td></tr>
+<tr><td><strong>Quản trị theo menu</strong></td><td><code>POST admin/orders/{id}/next</code>, <code>POST admin/orders/{id}/cancel</code></td><td><code>[RequireAdmin(&quot;orders&quot;)]</code></td></tr>
+<tr><td><strong>Quản trị theo menu</strong></td><td><code>GET/POST admin/chat/threads</code>, <code>GET/POST admin/chat/{username}</code></td><td><code>[RequireAdmin(&quot;chat&quot;)]</code></td></tr>
+<tr><td><strong>Quản trị theo menu</strong></td><td><code>GET admin/dashboard?from=&amp;to=</code></td><td><code>[RequireAdmin(&quot;dashboard&quot;)]</code></td></tr>
+</tbody></table>
+<h3>4.2 C&#225;c lớp bảo mật đ&#227; triển khai</h3>
+<ol>
+<li><strong>Ph&#226;n quyền 3 tầng (UI + Page + Use Case / API):</strong></li>
+</ol>
+<ul>
+<li><code>Admin.master</code> đọc bảng <code>AdminMenus</code> v&#224; chỉ hiển thị những mục t&#224;i khoản được cấp.</li>
+<li>Mỗi trang <code>/admin/*.aspx.cs</code> kế thừa <code>AdminPage</code> v&#224; khai b&#225;o <code>RequiredMenuCode</code>: nếu người d&#249;ng g&#245; thẳng URL trang kh&#244;ng c&#243; quyền sẽ bị chặn v&#224; chuyển hướng (<code>302</code>) về menu đầu ti&#234;n được cấp k&#232;m th&#244;ng b&#225;o, hoặc về <code>admin/NoAccess.aspx</code> nếu c&#243; <code>0/7</code> menu.</li>
+<li>Mọi Use Case quản trị v&#224; API <code>[RequireAdmin(&quot;menuCode&quot;)]</code> đều kiểm tra lại quyền trực tiếp từ CSDL mỗi request (<code>BasePage.OnInit</code> / <code>RequireCustomerAttribute.OnAuthorization</code>) — thay đổi quyền hoặc kh&#243;a t&#224;i khoản <strong>c&#243; hiệu lực ngay lập tức</strong> kh&#244;ng cần đăng nhập lại.</li>
+<li>Chặn tự kh&#243;a, chặn tự bỏ quyền quản trị v&#224; chặn tự bỏ quyền menu <strong>T&#224;i khoản (<code>accounts</code>)</strong> của ch&#237;nh m&#236;nh.</li>
+</ul>
+<ol>
+<li><strong>Chống CSRF:</strong> Mọi API ghi (<code>POST</code>, <code>PUT</code>, <code>DELETE</code>) bắt buộc c&#243; header <code>X-Requested-With: XMLHttpRequest</code>, thiếu trả <code>403</code>.</li>
+<li><strong>Chống Session Fixation &amp; D&#242; mật khẩu:</strong> Sau khi đăng nhập th&#224;nh c&#244;ng, phi&#234;n cũ bị hủy v&#224; chuyển sang <code>ASP.NET_SessionId</code> mới qua token d&#249;ng 1 lần (<code>SessionCurrentUser.SignInWithNewSession</code>). Nhập sai mật khẩu 5 lần trong 10 ph&#250;t sẽ bị tạm kh&#243;a 5 ph&#250;t (<code>LoginThrottle</code>).</li>
+<li><strong>Chống XSS &amp; Upload độc hại:</strong> To&#224;n bộ m&#244; tả s&#225;ch được lọc HTML ở m&#225;y chủ (<code>HtmlSanitizer</code>), tin nhắn chat lu&#244;n m&#227; h&#243;a văn bản, ảnh b&#236;a tải l&#234;n được kiểm tra chữ k&#253; nhị ph&#226;n nội dung file v&#224; giới hạn ≤ 2 MB (<code>FileImageStorage</code>).</li>
+</ol>
+<hr />
+<h2>5. Minh họa to&#224;n bộ chức năng dự &#225;n (36 ảnh chụp m&#224;n h&#236;nh)</h2>
+<h3>5.1 Ph&#226;n hệ Kh&#225;ch v&#227;ng lai, T&#236;m kiếm &amp; Chatbot C&#250; B&#244;ng</h3>
+<p><strong>Trang chủ (<code>Default.aspx</code>):</strong> Hiển thị khu vực giới thiệu, lối tắt chọn nhanh theo lớp 1–12, mục s&#225;ch tham khảo/truyện tranh mới về, mục s&#225;ch được xem nhiều v&#224; bộ đếm lượt truy cập / người đang online ở ch&#226;n trang.</p>
+<figure><img src="anh/01-trang-chu.png" alt="Trang chủ Nh&#224; S&#225;ch SGK" /><figcaption>H&#236;nh 5.1 – Trang chủ Nh&#224; S&#225;ch SGK</figcaption></figure>
+<figure><img src="anh/02-bo-sach-theo-lop.png" alt="Khu vực chọn trọn bộ s&#225;ch gi&#225;o khoa theo lớp 1–12" /><figcaption>H&#236;nh 5.2 – Khu vực chọn trọn bộ s&#225;ch gi&#225;o khoa theo lớp 1–12</figcaption></figure>
+<figure><img src="anh/03-sach-moi.png" alt="Khu vực S&#225;ch tham khảo &amp; Truyện tranh mới về" /><figcaption>H&#236;nh 5.3 – Khu vực S&#225;ch tham khảo &amp; Truyện tranh mới về</figcaption></figure>
+<p><strong>Danh mục theo lớp &amp; Truyện tranh (<code>BookLists.aspx</code>):</strong> Xem to&#224;n bộ s&#225;ch của một lớp k&#232;m n&#250;t <strong>Th&#234;m trọn bộ v&#224;o giỏ</strong> (t&#237;nh sẵn tổng gi&#225; v&#224; số cuốn), hoặc duyệt danh mục Truyện tranh gồm 189 cuốn c&#243; ảnh b&#236;a thật.</p>
+<figure><img src="anh/04-danh-sach-lop-6.png" alt="Danh s&#225;ch trọn bộ s&#225;ch gi&#225;o khoa Lớp 6" /><figcaption>H&#236;nh 5.4 – Danh s&#225;ch trọn bộ s&#225;ch gi&#225;o khoa Lớp 6</figcaption></figure>
+<figure><img src="anh/04b-truyen-tranh.png" alt="Danh mục Truyện tranh c&#243; ảnh b&#236;a thật (189 cuốn)" /><figcaption>H&#236;nh 5.5 – Danh mục Truyện tranh c&#243; ảnh b&#236;a thật (189 cuốn)</figcaption></figure>
+<p><strong>Chi tiết s&#225;ch (<code>ViewBook.aspx</code>):</strong> Hiển thị ảnh b&#236;a, t&#225;c giả, nh&#224; xuất bản, gi&#225; b&#225;n, tồn kho, m&#244; tả chi tiết, điểm đ&#225;nh gi&#225; trung b&#236;nh, nhận x&#233;t của người mua (che t&#234;n bảo mật) v&#224; n&#250;t th&#234;m v&#224;o giỏ h&#224;ng bằng Ajax.</p>
+<figure><img src="anh/05-chi-tiet-sach.png" alt="Trang chi tiết s&#225;ch k&#232;m th&#244;ng tin tồn kho v&#224; đ&#225;nh gi&#225;" /><figcaption>H&#236;nh 5.6 – Trang chi tiết s&#225;ch k&#232;m th&#244;ng tin tồn kho v&#224; đ&#225;nh gi&#225;</figcaption></figure>
+<p><strong>T&#236;m kiếm &amp; Lọc đa ti&#234;u ch&#237; (<code>Search.aspx</code>):</strong> Hỗ trợ t&#236;m kh&#244;ng dấu theo t&#234;n/t&#225;c giả, lọc kết hợp theo lớp v&#224; khoảng gi&#225; (từ – đến), xử l&#253; an to&#224;n khi nhập k&#253; tự đặc biệt như <code>&lt;script&gt;</code>.</p>
+<figure><img src="anh/06-tim-kiem-loc-gia.png" alt="T&#236;m kiếm s&#225;ch kết hợp lọc theo lớp v&#224; khoảng gi&#225;" /><figcaption>H&#236;nh 5.7 – T&#236;m kiếm s&#225;ch kết hợp lọc theo lớp v&#224; khoảng gi&#225;</figcaption></figure>
+<p><strong>Chatbot C&#250; B&#244;ng:</strong> Gắn cố định ở g&#243;c phải mọi trang kh&#225;ch, trả lời tự động theo từ kh&#243;a (b&#225;o gi&#225; trọn bộ theo lớp, t&#236;m s&#225;ch theo m&#244;n/t&#234;n truyện, ch&#237;nh s&#225;ch giao h&#224;ng – thanh to&#225;n – đổi trả) m&#224; kh&#244;ng cần gọi API trả ph&#237;.</p>
+<figure><img src="anh/07-chatbot-cu-bong.png" alt="Khung trợ l&#253; Chatbot C&#250; B&#244;ng giải đ&#225;p gi&#225; bộ s&#225;ch v&#224; t&#236;m truyện" /><figcaption>H&#236;nh 5.8 – Khung trợ l&#253; Chatbot C&#250; B&#244;ng giải đ&#225;p gi&#225; bộ s&#225;ch v&#224; t&#236;m truyện</figcaption></figure>
+<hr />
+<h3>5.2 Ph&#226;n hệ T&#224;i khoản (Đăng k&#253;, Đăng nhập, Qu&#234;n mật khẩu, Hồ sơ)</h3>
+<p><strong>Đăng k&#253; &amp; Đăng nhập (<code>Register.aspx</code>, <code>Login.aspx</code>):</strong> Kiểm tra hợp lệ họ t&#234;n, email duy nhất, số điện thoại, độ d&#224;i mật khẩu; đăng nhập xong tự động gộp giỏ h&#224;ng từ Session v&#224;o CSDL v&#224; đổi m&#227; phi&#234;n bảo mật.</p>
+<figure><img src="anh/08-dang-ky.png" alt="Trang đăng k&#253; t&#224;i khoản kh&#225;ch h&#224;ng mới" /><figcaption>H&#236;nh 5.9 – Trang đăng k&#253; t&#224;i khoản kh&#225;ch h&#224;ng mới</figcaption></figure>
+<figure><img src="anh/08b-dang-nhap.png" alt="Trang đăng nhập c&#243; chống d&#242; mật khẩu v&#224; đổi m&#227; phi&#234;n" /><figcaption>H&#236;nh 5.10 – Trang đăng nhập c&#243; chống d&#242; mật khẩu v&#224; đổi m&#227; phi&#234;n</figcaption></figure>
+<p><strong>Qu&#234;n mật khẩu &amp; Đặt lại mật khẩu (<code>ForgotPassword.aspx</code>, <code>ResetPassword.aspx</code>):</strong> Sinh m&#227; OTP 6 chữ số an to&#224;n (lưu bản băm SHA-256, hiệu lực 10 ph&#250;t, tối đa 5 lần nhập sai) v&#224; gửi qua Gmail SMTP hoặc lưu file <code>.eml</code> khi chạy thử tr&#234;n m&#225;y.</p>
+<figure><img src="anh/08c-quen-mat-khau.png" alt="Trang y&#234;u cầu gửi m&#227; OTP qu&#234;n mật khẩu" /><figcaption>H&#236;nh 5.11 – Trang y&#234;u cầu gửi m&#227; OTP qu&#234;n mật khẩu</figcaption></figure>
+<figure><img src="anh/08d-dat-lai-mat-khau.png" alt="Trang nhập m&#227; OTP 6 số để đặt lại mật khẩu mới" /><figcaption>H&#236;nh 5.12 – Trang nhập m&#227; OTP 6 số để đặt lại mật khẩu mới</figcaption></figure>
+<p><strong>Quản l&#253; hồ sơ c&#225; nh&#226;n (<code>Account.aspx</code>):</strong> Cho ph&#233;p kh&#225;ch h&#224;ng cập nhật họ t&#234;n, email, số điện thoại, địa chỉ giao h&#224;ng mặc định v&#224; đổi mật khẩu.</p>
+<figure><img src="anh/16-tai-khoan.png" alt="Trang quản l&#253; th&#244;ng tin t&#224;i khoản v&#224; đổi mật khẩu" /><figcaption>H&#236;nh 5.13 – Trang quản l&#253; th&#244;ng tin t&#224;i khoản v&#224; đổi mật khẩu</figcaption></figure>
+<hr />
+<h3>5.3 Ph&#226;n hệ Mua h&#224;ng, Thanh to&#225;n COD / VNPay, Đơn h&#224;ng, H&#243;a đơn &amp; Chat</h3>
+<p><strong>Giỏ h&#224;ng (<code>Cart.aspx</code>) v&#224; Đặt h&#224;ng (<code>Checkout.aspx</code>):</strong> Tăng/giảm số lượng, x&#243;a d&#242;ng, tự động kiểm tra tồn kho v&#224; s&#225;ch ngừng b&#225;n; chọn phương thức thanh to&#225;n <strong>COD</strong> hoặc <strong>VNPay</strong>.</p>
+<figure><img src="anh/09-gio-hang.png" alt="Trang giỏ h&#224;ng kiểm tra tồn kho v&#224; tổng tiền" /><figcaption>H&#236;nh 5.14 – Trang giỏ h&#224;ng kiểm tra tồn kho v&#224; tổng tiền</figcaption></figure>
+<figure><img src="anh/10-dat-hang.png" alt="Trang x&#225;c nhận th&#244;ng tin giao h&#224;ng v&#224; chọn phương thức thanh to&#225;n" /><figcaption>H&#236;nh 5.15 – Trang x&#225;c nhận th&#244;ng tin giao h&#224;ng v&#224; chọn phương thức thanh to&#225;n</figcaption></figure>
+<p><strong>Thanh to&#225;n trực tuyến VNPay (<code>VnPaySimulator.aspx</code>, <code>PaymentReturn.aspx</code>):</strong> Khi chưa cấu h&#236;nh kh&#243;a sandbox thật, hệ thống chuyển sang cổng giả lập k&#253; <code>HMAC-SHA512</code> giống hệt VNPay cho ph&#233;p thử đủ 3 kịch bản <em>Th&#224;nh c&#244;ng / Hủy / Kh&#244;ng đủ số dư</em> rồi cập nhật đơn v&#224; gửi email x&#225;c nhận.</p>
+<figure><img src="anh/11-cong-thanh-toan-gia-lap.png" alt="Cổng thanh to&#225;n VNPay giả lập k&#253; HMAC-SHA512" /><figcaption>H&#236;nh 5.16 – Cổng thanh to&#225;n VNPay giả lập k&#253; HMAC-SHA512</figcaption></figure>
+<figure><img src="anh/12-thanh-toan-thanh-cong.png" alt="Trang kết quả thanh to&#225;n VNPay th&#224;nh c&#244;ng" /><figcaption>H&#236;nh 5.17 – Trang kết quả thanh to&#225;n VNPay th&#224;nh c&#244;ng</figcaption></figure>
+<p><strong>Đơn h&#224;ng của t&#244;i, Chi tiết đơn, Đ&#225;nh gi&#225; &amp; H&#243;a đơn A4 (<code>Orders.aspx</code>, <code>OrderDetail.aspx</code>, <code>Invoice.aspx</code>):</strong> Lọc đơn theo trạng th&#225;i, xem thanh tiến tr&#236;nh 5 bước, hủy đơn khi c&#242;n <em>Chờ x&#225;c nhận</em> (tự ho&#224;n kho), đ&#225;nh gi&#225; 1–5 sao khi đ&#227; giao th&#224;nh c&#244;ng v&#224; in h&#243;a đơn chuẩn khổ A4.</p>
+<figure><img src="anh/13-don-cua-toi.png" alt="Danh s&#225;ch đơn h&#224;ng của kh&#225;ch lọc theo trạng th&#225;i" /><figcaption>H&#236;nh 5.18 – Danh s&#225;ch đơn h&#224;ng của kh&#225;ch lọc theo trạng th&#225;i</figcaption></figure>
+<figure><img src="anh/14-chi-tiet-don-da-danh-gia.png" alt="Chi tiết đơn h&#224;ng 5 bước k&#232;m phần đ&#225;nh gi&#225; đ&#227; gửi" /><figcaption>H&#236;nh 5.19 – Chi tiết đơn h&#224;ng 5 bước k&#232;m phần đ&#225;nh gi&#225; đ&#227; gửi</figcaption></figure>
+<figure><img src="anh/15-hoa-don.png" alt="Mẫu h&#243;a đơn b&#225;n h&#224;ng chuẩn khổ A4 c&#243; thể in trực tiếp" /><figcaption>H&#236;nh 5.20 – Mẫu h&#243;a đơn b&#225;n h&#224;ng chuẩn khổ A4 c&#243; thể in trực tiếp</figcaption></figure>
+<p><strong>Chat trực tiếp với nh&#226;n vi&#234;n &amp; Email th&#244;ng b&#225;o đơn h&#224;ng:</strong> Kh&#225;ch h&#224;ng nhắn tin theo thời gian thực (tự l&#224;m mới mỗi 3 gi&#226;y, hiện chấm đỏ khi c&#243; tin chưa đọc); hệ thống tự động gửi email x&#225;c nhận khi đặt đơn hoặc khi quản trị đổi trạng th&#225;i.</p>
+<figure><img src="anh/17-chat-nhan-vien.png" alt="Tab chat trực tiếp với nh&#226;n vi&#234;n hỗ trợ trong khung C&#250; B&#244;ng" /><figcaption>H&#236;nh 5.21 – Tab chat trực tiếp với nh&#226;n vi&#234;n hỗ trợ trong khung C&#250; B&#244;ng</figcaption></figure>
+<figure><img src="anh/18-email-don-hang.png" alt="Mẫu email th&#244;ng b&#225;o x&#225;c nhận đơn h&#224;ng tự động" /><figcaption>H&#236;nh 5.22 – Mẫu email th&#244;ng b&#225;o x&#225;c nhận đơn h&#224;ng tự động</figcaption></figure>
+<hr />
+<h3>5.4 Ph&#226;n hệ Quản trị (7 menu &amp; Ph&#226;n quyền t&#224;i khoản đến từng menu)</h3>
+<p><strong>1. Tổng quan (<code>admin/Default.aspx</code>):</strong> Thống k&#234; nhanh số s&#225;ch đang b&#225;n, s&#225;ch sắp hết h&#224;ng (&lt; 10 cuốn), s&#225;ch đang ẩn, tổng cấp học/lớp v&#224; c&#225;c lối tắt xử l&#253; việc cần l&#224;m (tự động ẩn c&#225;c mục kh&#244;ng c&#243; quyền).</p>
+<figure><img src="anh/20-qt-tong-quan.png" alt="Trang Tổng quan khu vực quản trị" /><figcaption>H&#236;nh 5.23 – Trang Tổng quan khu vực quản trị</figcaption></figure>
+<p><strong>2. Thống k&#234; doanh thu (<code>admin/Dashboard.aspx</code>):</strong> Nạp dữ liệu JSON từ <code>GET /api/admin/dashboard</code> v&#224; vẽ biểu đồ bằng Chart.js (doanh thu theo ng&#224;y, 12 th&#225;ng gần nhất, theo cấp học, top 10 s&#225;ch b&#225;n chạy), c&#243; n&#250;t mở bảng số liệu chi tiết.</p>
+<figure><img src="anh/21-qt-thong-ke.png" alt="Trang Thống k&#234; doanh thu v&#224; KPI bằng Chart.js" /><figcaption>H&#236;nh 5.24 – Trang Thống k&#234; doanh thu v&#224; KPI bằng Chart.js</figcaption></figure>
+<p><strong>3. Quản l&#253; đơn h&#224;ng (<code>admin/Orders.aspx</code>, <code>admin/OrderDetail.aspx</code>):</strong> Lọc 6 trạng th&#225;i k&#232;m số lượng, t&#236;m theo m&#227; đơn/SĐT/t&#234;n; xử l&#253; đơn theo tr&#236;nh tự 1 chiều (<code>Chờ x&#225;c nhận → Đ&#227; x&#225;c nhận → Đang đ&#243;ng g&#243;i → Đang giao h&#224;ng → Giao th&#224;nh c&#244;ng</code>) hoặc hủy đơn ho&#224;n kho, tự động gửi email b&#225;o kh&#225;ch.</p>
+<figure><img src="anh/22-qt-don-hang.png" alt="Trang quản l&#253; danh s&#225;ch đơn h&#224;ng với 6 tab trạng th&#225;i" /><figcaption>H&#236;nh 5.25 – Trang quản l&#253; danh s&#225;ch đơn h&#224;ng với 6 tab trạng th&#225;i</figcaption></figure>
+<figure><img src="anh/23-qt-xu-ly-don.png" alt="Trang chi tiết xử l&#253; đơn h&#224;ng v&#224; chuyển bước trạng th&#225;i" /><figcaption>H&#236;nh 5.26 – Trang chi tiết xử l&#253; đơn h&#224;ng v&#224; chuyển bước trạng th&#225;i</figcaption></figure>
+<p><strong>4. Quản l&#253; s&#225;ch (<code>admin/Books.aspx</code>, <code>admin/BookEdit.aspx</code>):</strong> Lọc theo cấp/lớp, trạng th&#225;i (<em>đang b&#225;n / đang ẩn / sắp hết h&#224;ng</em>), thao t&#225;c ẩn/hiện/x&#243;a h&#224;ng loạt (chặn x&#243;a s&#225;ch đ&#227; nằm trong đơn h&#224;ng); form th&#234;m/sửa c&#243; tải ảnh b&#236;a kiểm tra nội dung file v&#224; tr&#236;nh soạn thảo m&#244; tả c&#243; lọc HTML chống XSS.</p>
+<figure><img src="anh/24-qt-sach.png" alt="Trang quản l&#253; danh s&#225;ch s&#225;ch, tồn kho v&#224; thao t&#225;c h&#224;ng loạt" /><figcaption>H&#236;nh 5.27 – Trang quản l&#253; danh s&#225;ch s&#225;ch, tồn kho v&#224; thao t&#225;c h&#224;ng loạt</figcaption></figure>
+<figure><img src="anh/25-qt-sua-sach.png" alt="Trang th&#234;m v&#224; sửa th&#244;ng tin s&#225;ch k&#232;m tải ảnh b&#236;a v&#224; soạn thảo m&#244; tả" /><figcaption>H&#236;nh 5.28 – Trang th&#234;m v&#224; sửa th&#244;ng tin s&#225;ch k&#232;m tải ảnh b&#236;a v&#224; soạn thảo m&#244; tả</figcaption></figure>
+<p><strong>5. Quản l&#253; danh mục (<code>admin/Categories.aspx</code>):</strong> Quản l&#253; 2 cấp (Cấp học / Nh&#243;m lớn → Lớp / Thể loại), hỗ trợ th&#234;m/sửa/ẩn/x&#243;a h&#224;ng loạt v&#224; chặn x&#243;a danh mục vẫn c&#242;n lớp con hoặc c&#242;n s&#225;ch.</p>
+<figure><img src="anh/26-qt-danh-muc.png" alt="Trang quản l&#253; danh mục cấp học v&#224; lớp" /><figcaption>H&#236;nh 5.29 – Trang quản l&#253; danh mục cấp học v&#224; lớp</figcaption></figure>
+<p><strong>6. Chat với kh&#225;ch h&#224;ng (<code>admin/Chat.aspx</code>):</strong> Hiển thị danh s&#225;ch c&#225;c cuộc tr&#242; chuyện k&#232;m số tin chưa đọc, tự l&#224;m mới định kỳ v&#224; cho ph&#233;p nh&#226;n vi&#234;n trả lời trực tiếp.</p>
+<figure><img src="anh/28-qt-chat.png" alt="Trang quản trị trả lời tin nhắn chat của kh&#225;ch h&#224;ng" /><figcaption>H&#236;nh 5.30 – Trang quản trị trả lời tin nhắn chat của kh&#225;ch h&#224;ng</figcaption></figure>
+<p><strong>7. Quản l&#253; t&#224;i khoản &amp; Ph&#226;n quyền đến từng menu (<code>admin/Accounts.aspx</code>, <code>admin/Permissions.aspx</code>, <code>admin/NoAccess.aspx</code>):</strong></p>
+<ul>
+<li>Trang <strong>T&#224;i khoản</strong> hỗ trợ t&#236;m kiếm, kh&#243;a/mở kh&#243;a, cấp/bỏ quyền quản trị, hiển thị trực quan số menu đang được cấp (<code>7/7 menu</code>, <code>2/7 menu</code>…) v&#224; n&#250;t <strong>Ph&#226;n quyền</strong>.</li>
+<li>Trang <strong>Ph&#226;n quyền menu</strong> cho ph&#233;p t&#237;ch chọn từng mục trong 7 menu quản trị (c&#243; n&#250;t <em>Chọn tất cả / Bỏ chọn tất cả</em>, kh&#243;a mục <em>T&#224;i khoản</em> khi đang chỉnh sửa ch&#237;nh m&#236;nh để tr&#225;nh tự kh&#243;a quyền).</li>
+<li>Khi một t&#224;i khoản quản trị chỉ được cấp 2 menu (<em>Đơn h&#224;ng</em> v&#224; <em>Chat với kh&#225;ch</em>), thanh menu b&#234;n tr&#225;i tự động ẩn 5 mục c&#242;n lại v&#224; chặn cả truy cập URL trực tiếp lẫn API. Nếu bị thu hồi hết <code>0/7</code> menu, hệ thống chuyển sang trang th&#244;ng b&#225;o <code>NoAccess.aspx</code> m&#224; kh&#244;ng g&#226;y v&#242;ng lặp.</li>
+</ul>
+<figure><img src="anh/27-qt-tai-khoan.png" alt="Trang quản l&#253; t&#224;i khoản hiển thị số menu được cấp v&#224; n&#250;t Ph&#226;n quyền" /><figcaption>H&#236;nh 5.31 – Trang quản l&#253; t&#224;i khoản hiển thị số menu được cấp v&#224; n&#250;t Ph&#226;n quyền</figcaption></figure>
+<figure><img src="anh/27b-qt-phan-quyen-menu.png" alt="Trang ph&#226;n quyền chi tiết đến từng menu quản trị" /><figcaption>H&#236;nh 5.32 – Trang ph&#226;n quyền chi tiết đến từng menu quản trị</figcaption></figure>
+<figure><img src="anh/27c-qt-nhan-vien-gioi-han.png" alt="Giao diện t&#224;i khoản nh&#226;n vi&#234;n chỉ được cấp 2 menu (Đơn h&#224;ng v&#224; Chat với kh&#225;ch)" /><figcaption>H&#236;nh 5.33 – Giao diện t&#224;i khoản nh&#226;n vi&#234;n chỉ được cấp 2 menu (Đơn h&#224;ng v&#224; Chat với kh&#225;ch)</figcaption></figure>
+<figure><img src="anh/27d-qt-chua-cap-quyen.png" alt="Trang th&#244;ng b&#225;o khi t&#224;i khoản quản trị chưa được cấp menu n&#224;o" /><figcaption>H&#236;nh 5.34 – Trang th&#244;ng b&#225;o khi t&#224;i khoản quản trị chưa được cấp menu n&#224;o</figcaption></figure>
+<hr />
+<h3>5.5 Giao diện tương th&#237;ch điện thoại (Responsive Mobile)</h3>
+<p>To&#224;n bộ giao diện kh&#225;ch h&#224;ng v&#224; quản trị được thiết kế responsive, tự động co gi&#227;n lưới s&#225;ch, thu gọn menu th&#224;nh thanh cuộn ngang tr&#234;n m&#224;n h&#236;nh điện thoại (390&#215;844) kh&#244;ng bị tr&#224;n ngang.</p>
+<figure><img class="mobile-shot" src="anh/30-dien-thoai-trang-chu.png" alt="Giao diện trang chủ tr&#234;n m&#224;n h&#236;nh điện thoại" /><figcaption>H&#236;nh 5.35 – Giao diện trang chủ tr&#234;n m&#224;n h&#236;nh điện thoại</figcaption></figure>
+<figure><img class="mobile-shot" src="anh/31-dien-thoai-chi-tiet.png" alt="Giao diện trang chi tiết s&#225;ch tr&#234;n m&#224;n h&#236;nh điện thoại" /><figcaption>H&#236;nh 5.36 – Giao diện trang chi tiết s&#225;ch tr&#234;n m&#224;n h&#236;nh điện thoại</figcaption></figure>
+<hr />
+<h2>6. Kết quả kiểm thử hệ thống (96/96 kịch bản đạt)</h2>
+<p>Sau khi ho&#224;n thiện t&#237;nh năng ph&#226;n quyền theo từng menu, to&#224;n bộ dự &#225;n đ&#227; được <strong>Rebuild</strong> sạch (0 lỗi bi&#234;n dịch) v&#224; kiểm thử tự động tr&#234;n <strong>96 kịch bản</strong> bao phủ mọi tầng (Database, API, trang <code>.aspx</code>, E2E mua h&#224;ng, bảo mật v&#224; ph&#226;n quyền menu):</p>
+<table><thead><tr>
+<th>Nh&#243;m kiểm thử</th><th>Số kịch bản</th><th>Kết quả</th><th>Chi tiết x&#225;c minh</th></tr></thead><tbody>
+<tr><td>Kiến tr&#250;c &amp; Bi&#234;n dịch</td><td>Kiểm tra tĩnh + Rebuild</td><td><strong>Đạt</strong></td><td>0 tham chiếu <code>DataAccess</code> ngo&#224;i <code>CompositionRoot</code>; 0 <code>System.Web</code>/<code>System.Data</code> trong Domain/Application; 0 lỗi build</td></tr>
+<tr><td>CSDL &amp; Ảnh b&#236;a</td><td>3/3</td><td><strong>Đạt</strong></td><td>338/338 ảnh b&#236;a tồn tại tr&#234;n đĩa; 0 lỗi kh&#243;a ngoại danh mục; đủ 7 menu <code>AdminMenus</code></td></tr>
+<tr><td>Public API &amp; Bảo mật</td><td>25/25</td><td><strong>Đạt</strong></td><td>S&#225;ch, danh mục, t&#236;m kiếm, giỏ Session, chống CSRF (<code>403</code>), chưa đăng nhập (<code>401</code>), IPN VNPay sai chữ k&#253; (<code>97</code>), chatbot</td></tr>
+<tr><td>Kh&#225;ch h&#224;ng &amp; Session</td><td>16/16</td><td><strong>Đạt</strong></td><td>Đổi <code>ASP.NET_SessionId</code> sau đăng nhập, v&#244; hiệu h&#243;a session cũ, chặn xem/hủy đơn người kh&#225;c (<code>404</code>), chặn gọi API admin (<code>403</code>), đặt/hủy COD</td></tr>
+<tr><td>E2E Mua h&#224;ng &amp; VNPay</td><td>20/20</td><td><strong>Đạt</strong></td><td>Trọn luồng COD → duyệt 4 bước → Giao th&#224;nh c&#244;ng → Đ&#225;nh gi&#225; 5 sao → chặn đ&#225;nh gi&#225; lần 2 → xem H&#243;a đơn; luồng VNPay → <code>VnPaySimulator.aspx</code></td></tr>
+<tr><td>Ma trận to&#224;n bộ trang <code>.aspx</code></td><td>24/24</td><td><strong>Đạt</strong></td><td>23 trang &#215; 3 vai (kh&#225;ch v&#227;ng lai / kh&#225;ch / admin) + <code>Invoice.aspx</code> + chống crash <code>&lt;script&gt;</code> — <strong>0 lỗi 500 / YSOD</strong></td></tr>
+<tr><td>Ph&#226;n quyền theo từng menu</td><td>7/7</td><td><strong>Đạt</strong></td><td>Kiểm tra giới hạn sidebar, chặn URL trực tiếp (<code>302</code>), chặn API (<code>403</code>), chặn xem h&#243;a đơn khi thiếu quyền <code>orders</code>, chặn tự bỏ quyền <code>accounts</code>, <code>0/7</code> menu → <code>NoAccess.aspx</code>, kh&#243;a t&#224;i khoản đ&#225; ra ngay</td></tr>
+<tr><td>Chống d&#242; mật khẩu</td><td>1/1</td><td><strong>Đạt</strong></td><td>Nhập sai 5 lần li&#234;n tiếp → lần 6 bị tạm kh&#243;a</td></tr>
+<tr><td><strong>Tổng cộng</strong></td><td><strong>96/96</strong></td><td><strong>100% Đạt</strong></td><td><strong>0 lỗi bug, 0 file exception trong <code>App_Data/Logs</code></strong></td></tr>
+</tbody></table>
+<hr />
+<h2>7. Hướng dẫn c&#224;i đặt, chạy dự &#225;n v&#224; hướng ph&#225;t triển</h2>
+<h3>7.1 Hướng dẫn chạy nhanh tr&#234;n m&#225;y cục bộ</h3>
+<ol>
+<li><strong>Khởi tạo CSDL SQL Server (<code>BOOKSTORE</code>):</strong></li>
+</ol>
+<p>   ```powershell</p>
+<p>   cd Database</p>
+<p>   sqlcmd -S .\SQLEXPRESS -E -C -f 65001 -i BOOKSTORE.sql</p>
+<p>   ```</p>
+<p>   <em>(Hoặc restore từ <code>Database\BOOKSTORE.bak</code> nếu d&#249;ng SQL Server 2025. Nếu m&#225;y d&#249;ng instance mặc định <code>.</code>, đổi <code>-S .\SQLEXPRESS</code> th&#224;nh <code>-S .</code> v&#224; cập nhật <code>Data Source=.</code> trong <code>BookStoreWeb\Web.config</code>.)</em></p>
+<ol>
+<li><strong>Build &amp; Chạy:</strong></li>
+</ol>
+<ul>
+<li>Mở <code>BookStore2.sln</code> bằng Visual Studio → <strong>Build Solution</strong> → đặt <code>BookStoreWeb</code> l&#224;m <strong>Startup Project</strong> → bấm <strong>F5</strong> (chạy tại <code><a href="http://localhost:8086/">http://localhost:8086/</a></code>).</li>
+</ul>
+<ol>
+<li><strong>T&#224;i khoản mẫu:</strong> Quản trị vi&#234;n <code>admin</code> / <code>123456</code> (đủ 7/7 menu), Kh&#225;ch h&#224;ng <code>khach</code> / <code>123456</code>.</li>
+</ol>
+<h3>7.2 Kết luận v&#224; hướng ph&#225;t triển</h3>
+<p>Dự &#225;n <strong>Nh&#224; S&#225;ch SGK (<code>BookStore2</code>)</strong> đ&#227; ho&#224;n th&#224;nh đầy đủ c&#225;c chức năng thương mại điện tử, quản trị v&#224; đặc biệt l&#224; cơ chế <strong>ph&#226;n quyền chi tiết đến từng menu</strong> &#225;p dụng đồng bộ từ cơ sở dữ liệu, tầng nghiệp vụ, API cho tới giao diện người d&#249;ng.</p>
+<p>Trong giai đoạn tiếp theo, hệ thống c&#243; thể mở rộng th&#234;m:</p>
+<ul>
+<li>Ph&#226;n quyền s&#226;u hơn theo từng <strong>h&#224;nh động CRUD</strong> (<em>Xem / Th&#234;m / Sửa / X&#243;a</em>) trong mỗi menu quản trị v&#224; hỗ trợ <strong>nh&#243;m quyền (Role Template)</strong> để g&#225;n nhanh cho nh&#226;n vi&#234;n mới.</li>
+<li>T&#237;ch hợp m&#227; giảm gi&#225; (voucher), quản l&#253; nhiều kho s&#225;ch v&#224; n&#226;ng cấp kết nối chat thời gian thực bằng SignalR/WebSocket.</li>
+</ul>
+</body></html>

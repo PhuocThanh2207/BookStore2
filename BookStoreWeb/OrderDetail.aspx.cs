@@ -10,13 +10,13 @@ public partial class OrderDetailPage : ShopperPage
     protected void Page_Load(object sender, EventArgs e)
     {
         long.TryParse(Request.QueryString["id"], out _id);
-        Load(null, null);
+        LoadOrder(null, null);
         if (!IsPostBack && O != null && Request.QueryString["new"] == "1")
             litMsg.Text = "<div class=\"alert alert--success form-alert\" role=\"status\"><b>Đã đặt hàng.</b> Mã đơn của bạn là <b>#"
                         + O.Id + "</b>. Cửa hàng sẽ gọi xác nhận trong giờ làm việc.</div>";
     }
 
-    private void Load(string ok, string error)
+    private void LoadOrder(string ok, string error)
     {
         O = _id > 0 ? CompositionRoot.Orders.GetOrder(_id) : null;
         if (O == null)
@@ -55,7 +55,7 @@ public partial class OrderDetailPage : ShopperPage
     protected void btnPay_Click(object sender, EventArgs e)
     {
         var pay = CompositionRoot.Payments.StartVnPay(_id, PaymentHelper.ClientIp(Request));
-        if (!pay.IsSuccess) { Load(null, pay.Error); return; }
+        if (!pay.IsSuccess) { LoadOrder(null, pay.Error); return; }
         Response.Redirect(pay.Value, false);
         Context.ApplicationInstance.CompleteRequest();
     }
@@ -65,14 +65,14 @@ public partial class OrderDetailPage : ShopperPage
         int stars;
         int.TryParse(rblStars.SelectedValue, out stars);
         var r = CompositionRoot.Reviews.Submit(_id, stars, txtReview.Text);
-        if (r.IsSuccess) Load("Cảm ơn bạn đã đánh giá đơn #" + _id + ".", null);
-        else Load(null, r.Error);
+        if (r.IsSuccess) LoadOrder("Cảm ơn bạn đã đánh giá đơn #" + _id + ".", null);
+        else LoadOrder(null, r.Error);
     }
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        var result = CompositionRoot.Orders.CancelMyOrder(_id);
-        if (result.IsSuccess) Load("Đã hủy đơn #" + _id + ".", null);
-        else Load(null, result.Error);
+        var result = CompositionRoot.Orders.CancelMyOrder(_id, hfCancelReason.Value);
+        if (result.IsSuccess) LoadOrder("Đã hủy đơn #" + _id + " và gửi email xác nhận.", null);
+        else LoadOrder(null, result.Error);
     }
 }

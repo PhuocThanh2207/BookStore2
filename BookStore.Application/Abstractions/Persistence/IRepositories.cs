@@ -132,17 +132,22 @@ namespace BookStore.Application.Abstractions.Persistence
     /// <summary>PORT: danh gia don hang (bang Reviews).</summary>
     public interface IReviewRepository
     {
+        Review Get(long id);
         Review GetByOrder(long orderId);
         long NextId();
 
         /// <summary>Trung don (UNIQUE ID_OD) -> Commit nem DuplicateKeyException.</summary>
         void Add(Review review);
+        void Update(Review review);
 
-        /// <summary>Diem trung binh va so danh gia cua cac don co chua cuon sach nay.</summary>
+        /// <summary>Diem trung binh va so danh gia (khong tinh danh gia bi an) cua cac don co chua cuon sach nay.</summary>
         System.Tuple<double, int> RatingForBook(long bookId);
 
-        /// <summary>Danh gia moi nhat (co nhan xet) cua cac don co chua cuon sach nay.</summary>
+        /// <summary>Danh gia moi nhat (co nhan xet, khong bi an) cua cac don co chua cuon sach nay.</summary>
         IReadOnlyList<Review> RecentForBook(long bookId, int take);
+
+        /// <summary>Quan tri: danh sach tat ca danh gia (filter: "", "visible", "hidden", "unreplied").</summary>
+        PagedResult<Review> ListAll(string filter, int skip, int take);
     }
 
     /// <summary>Tom tat 1 cuoc tro chuyen (danh sach ben trai trang quan tri chat).</summary>
@@ -201,5 +206,23 @@ namespace BookStore.Application.Abstractions.Persistence
 
         /// <summary>Xoa toan bo quyen menu cua tai khoan (khi bo quyen quan tri).</summary>
         void ClearForUser(string username);
+    }
+
+    /// <summary>PORT: danh sach sach yeu thich cua khach hang (bang Wishlists).</summary>
+    public interface IWishlistRepository
+    {
+        IReadOnlyList<long> GetBookIds(string username);
+        bool Contains(string username, long bookId);
+        int Count(string username);
+        void Add(string username, long bookId, System.DateTime now);
+        void Remove(string username, long bookId);
+    }
+
+    /// <summary>PORT: nhat ky thao tac quan tri (bang AuditLogs).</summary>
+    public interface IAuditLogRepository
+    {
+        long NextId();
+        void Add(AuditLog log);
+        PagedResult<AuditLog> Search(string keyword, int skip, int take);
     }
 }

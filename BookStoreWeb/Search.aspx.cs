@@ -7,16 +7,17 @@ public partial class SearchPage : BasePage
 {
     private const int PageSize = 20;
 
-    // Bo loc tren URL: ?q=&lop=&tu=&den=&sort=&page=
+    // Bo loc tren URL: ?q=&lop=&tu=&den=&conhang=1&sort=&page=
     private string Q { get { return Request.QueryString["q"]; } }
     private long Lop { get { long v; return long.TryParse(Request.QueryString["lop"], out v) ? v : 0; } }
     private decimal? Tu { get { decimal v; return decimal.TryParse(Request.QueryString["tu"], out v) ? v : (decimal?)null; } }
     private decimal? Den { get { decimal v; return decimal.TryParse(Request.QueryString["den"], out v) ? v : (decimal?)null; } }
+    private bool ConHang { get { return Request.QueryString["conhang"] == "1"; } }
 
     protected void Page_Load(object sender, EventArgs e)
     {
         if (!IsPostBack) FillFilter();
-        var result = CompositionRoot.Catalog.Search(Q, Lop, Tu, Den, Request.QueryString["sort"], Html.IntParam(Request, "page", 1), PageSize);
+        var result = CompositionRoot.Catalog.Search(Q, Lop, Tu, Den, Request.QueryString["sort"], Html.IntParam(Request, "page", 1), PageSize, ConHang);
         string k = result.Keyword;
         string kHtml = HttpUtility.HtmlEncode(k);
 
@@ -25,7 +26,7 @@ public partial class SearchPage : BasePage
         if (box != null && !IsPostBack) box.Text = k;
 
         var b = result.Books;
-        bool filtered = Lop > 0 || Tu.HasValue || Den.HasValue;
+        bool filtered = Lop > 0 || Tu.HasValue || Den.HasValue || ConHang;
         string what = k.Length > 0 ? "“" + kHtml + "”" : "bộ lọc đã chọn";
         Title = (k.Length > 0 ? "Tìm “" + k + "”" : "Tìm kiếm") + " – Nhà Sách SGK";
         litHeading.Text = k.Length == 0 && !filtered ? "Bạn muốn tìm sách gì?" : b.Total + " kết quả cho " + what;
@@ -49,7 +50,7 @@ public partial class SearchPage : BasePage
 
     private string Url(string sort, int page)
     {
-        return Html.Query("~/Search.aspx", "q", Q, "lop", Lop > 0 ? Lop.ToString() : "", "tu", Tu, "den", Den, "sort", sort, "page", page);
+        return Html.Query("~/Search.aspx", "q", Q, "lop", Lop > 0 ? Lop.ToString() : "", "tu", Tu, "den", Den, "conhang", ConHang ? "1" : "", "sort", sort, "page", page);
     }
 
     private void FillFilter()
@@ -65,12 +66,13 @@ public partial class SearchPage : BasePage
         if (ddlGrade.Items.FindByValue(Lop.ToString()) != null) ddlGrade.SelectedValue = Lop.ToString();
         txtMin.Text = Tu.HasValue ? Tu.Value.ToString("0") : "";
         txtMax.Text = Den.HasValue ? Den.Value.ToString("0") : "";
+        chkInStock.Checked = ConHang;
     }
 
     protected void btnFilter_Click(object sender, EventArgs e)
     {
         Response.Redirect(Html.Query("~/Search.aspx", "q", txtQ.Text.Trim(), "lop", ddlGrade.SelectedValue == "0" ? "" : ddlGrade.SelectedValue,
-                                     "tu", txtMin.Text.Trim(), "den", txtMax.Text.Trim()), false);
+                                     "tu", txtMin.Text.Trim(), "den", txtMax.Text.Trim(), "conhang", chkInStock.Checked ? "1" : ""), false);
         Context.ApplicationInstance.CompleteRequest();
     }
 

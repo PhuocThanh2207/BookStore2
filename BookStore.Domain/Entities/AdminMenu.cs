@@ -10,6 +10,8 @@ namespace BookStore.Domain.Entities
         public const string Accounts = "accounts";
         public const string Chat = "chat";
         public const string Dashboard = "dashboard";
+        public const string Reviews = "reviews";
+        public const string Audit = "audit";
 
         public static string Normalize(string code) => (code ?? "").Trim().ToLowerInvariant();
     }

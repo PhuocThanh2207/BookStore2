@@ -22,8 +22,9 @@
             <div class="order-head__actions">
                 <a class="btn btn--secondary btn--sm" href="<%= Html.Query("~/Invoice.aspx", "id", O.Id) %>" target="_blank" rel="noopener">Xem / in hóa đơn</a>
                 <asp:Button ID="btnPay" runat="server" CssClass="btn btn--cta btn--sm" Text="Thanh toán qua VNPay" OnClick="btnPay_Click" CausesValidation="false" />
+                <asp:HiddenField ID="hfCancelReason" runat="server" />
                 <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
-                    OnClientClick="return confirm('Hủy đơn hàng này? Sách sẽ được trả lại kho.');" />
+                    OnClientClick="var r = prompt('Lý do hủy đơn (không bắt buộc):', ''); if (r === null) return false; document.getElementById(this.id.replace('btnCancel','hfCancelReason')).value = r; return true;" />
             </div>
         </header>
 
@@ -80,7 +81,13 @@
                     <h2>Đánh giá của bạn</h2>
                     <p><span class="stars" style="--v:<%= O.Review.Stars %>" aria-label="<%= O.Review.Stars %> trên 5 sao"></span> <b><%= O.Review.Stars %>/5</b><br />
                        <span class="muted"><%: O.Review.Content ?? "" %></span></p>
+                    <% if (!string.IsNullOrEmpty(O.Review.AdminReply)) { %>
+                        <div class="alert alert--info" style="margin-top:var(--sp-2)"><b>Phản hồi từ cửa hàng:</b> <%: O.Review.AdminReply %></div>
+                    <% } %>
                     <hr style="border:0;border-top:1px dashed var(--c-line);margin:var(--sp-5) 0" />
+                <% } %>
+                <% if (O.Status == 5 && !string.IsNullOrEmpty(O.CancelReason)) { %>
+                    <div class="alert alert--warning" style="margin-bottom:var(--sp-4)"><b>Lý do hủy đơn:</b> <%: O.CancelReason %></div>
                 <% } %>
                 <h2>Giao tới</h2>
                 <p><b><%: O.RecipientName %></b><br /><%: O.Phone %><br /><%: O.Address %></p>

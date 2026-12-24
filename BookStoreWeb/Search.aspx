@@ -37,6 +37,12 @@
             <label class="field__label" for="<%= txtMax.ClientID %>">đến (đ)</label>
             <asp:TextBox ID="txtMax" runat="server" CssClass="input" TextMode="Number" min="0" step="1000" />
         </div>
+        <div class="field" style="align-self:center">
+            <label style="display:flex;align-items:center;gap:6px;font-size:var(--fs-sm);white-space:nowrap;cursor:pointer">
+                <asp:CheckBox ID="chkInStock" runat="server" />
+                <span>Chỉ còn hàng</span>
+            </label>
+        </div>
         <asp:Button ID="btnFilter" runat="server" CssClass="btn btn--primary" Text="Lọc" OnClick="btnFilter_Click" CausesValidation="false" />
     </asp:Panel>
 

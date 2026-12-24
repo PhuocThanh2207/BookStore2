@@ -31,6 +31,12 @@ public partial class BookListsPage : BasePage
         Title = Data.Name + (Data.IsLevel ? "" : " – " + Data.LevelName) + " – Nhà Sách SGK";
         _sort = Data.Books.Sort;
         phSet.Visible = Data.SetCount > 0 && (CurrentUser == null || !CurrentUser.IsAdmin);
+        phSetPicker.Visible = phSet.Visible && Data.Books.Items.Count > 0;
+        if (phSetPicker.Visible && !IsPostBack)
+        {
+            rptSetPicker.DataSource = Data.Books.Items;
+            rptSetPicker.DataBind();
+        }
 
         litCrumbs.Text = Data.IsLevel
             ? "<span aria-current=\"page\">" + HttpUtility.HtmlEncode(Data.LevelName) + "</span>"
@@ -67,7 +73,24 @@ public partial class BookListsPage : BasePage
     protected void btnAddSet_Click(object sender, EventArgs e)
     {
         if (Data == null) return;
-        var result = CompositionRoot.Cart.AddSet(Data.Id);
+        ShowSetResult(CompositionRoot.Cart.AddSet(Data.Id));
+    }
+
+    protected void btnAddSelected_Click(object sender, EventArgs e)
+    {
+        if (Data == null) return;
+        string raw = Request.Form["pickBook"] ?? "";
+        var ids = new System.Collections.Generic.List<long>();
+        foreach (var part in raw.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries))
+        {
+            long bid;
+            if (long.TryParse(part.Trim(), out bid)) ids.Add(bid);
+        }
+        ShowSetResult(CompositionRoot.Cart.AddMany(ids));
+    }
+
+    private void ShowSetResult(BookStore.Application.Common.Result<BookStore.Application.Features.Carts.CartSummaryDto> result)
+    {
         litSetMsg.Text = result.IsSuccess
             ? "<div class=\"alert alert--success form-alert\" role=\"status\">" + HttpUtility.HtmlEncode(result.Value.Message)
               + " <a href=\"" + ResolveUrl("~/Cart.aspx") + "\"><b>Xem giỏ hàng</b></a></div>"

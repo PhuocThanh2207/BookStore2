@@ -62,7 +62,10 @@
                         <div class="nav__drop nav__drop--right">
                             <asp:PlaceHolder ID="phAdminLink" runat="server"><a href="<%= ResolveUrl("~/admin/Default.aspx") %>">Trang quản trị</a></asp:PlaceHolder>
                             <a href="<%= ResolveUrl("~/Account.aspx") %>">Tài khoản của tôi</a>
-                            <asp:PlaceHolder ID="phOrdersLink" runat="server"><a href="<%= ResolveUrl("~/Orders.aspx") %>">Đơn hàng của tôi</a></asp:PlaceHolder>
+                            <asp:PlaceHolder ID="phOrdersLink" runat="server">
+                                <a href="<%= ResolveUrl("~/Orders.aspx") %>">Đơn hàng của tôi</a>
+                                <a href="<%= ResolveUrl("~/Wishlist.aspx") %>">Sách yêu thích</a>
+                            </asp:PlaceHolder>
                             <asp:LinkButton ID="lnkLogout" runat="server" OnClick="lnkLogout_Click" CausesValidation="false">Đăng xuất</asp:LinkButton>
                         </div>
                     </div>

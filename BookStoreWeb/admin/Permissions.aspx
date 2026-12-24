@@ -19,6 +19,9 @@
                     <p class="muted" style="margin:4px 0 0">@<%: TargetUsername %> · <%: TargetEmail %></p>
                 </div>
                 <div class="form-actions">
+                    <button type="button" class="btn btn--ghost btn--sm" onclick="applyRoleTemplate(['home','orders','chat','reviews'])">Mẫu: NV Bán hàng</button>
+                    <button type="button" class="btn btn--ghost btn--sm" onclick="applyRoleTemplate(['home','categories','books'])">Mẫu: NV Kho</button>
+                    <button type="button" class="btn btn--ghost btn--sm" onclick="applyRoleTemplate(['home','chat','reviews'])">Mẫu: CSKH</button>
                     <button type="button" class="btn btn--ghost btn--sm" onclick="toggleAllMenus(true)">Chọn tất cả</button>
                     <button type="button" class="btn btn--ghost btn--sm" onclick="toggleAllMenus(false)">Bỏ chọn tất cả</button>
                 </div>
@@ -56,6 +59,19 @@
 
 <asp:Content ContentPlaceHolderID="scripts" runat="server">
     <script>
+        function applyRoleTemplate(codes) {
+            var set = {};
+            for (var i = 0; i < codes.length; i++) set[codes[i]] = true;
+            var items = document.querySelectorAll('.perm-grid .perm-item');
+            for (var j = 0; j < items.length; j++) {
+                var hf = items[j].querySelector('input[type="hidden"]');
+                var cb = items[j].querySelector('input[type="checkbox"]');
+                if (!hf || !cb || cb.disabled) continue;
+                var on = !!set[hf.value];
+                cb.checked = on;
+                items[j].classList.toggle('is-checked', on);
+            }
+        }
         function toggleAllMenus(checked) {
             var boxes = document.querySelectorAll('.perm-grid input[type="checkbox"]');
             for (var i = 0; i < boxes.length; i++) {

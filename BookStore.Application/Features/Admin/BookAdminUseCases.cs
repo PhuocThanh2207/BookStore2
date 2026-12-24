@@ -188,6 +188,7 @@ namespace BookStore.Application.Features.Admin
                         b = new Book(uow.Books.NextId(), r.CategoryId, r.Title, summary, r.ContentHtml, newImage,
                                      author, publisher, new Money(r.Price), r.Stock, 0, _clock.Now, null, r.IsHidden);
                         uow.Books.Add(b);
+                        AuditLogUseCases.Record(uow, _user.Username, "Thêm sách", "Sách #" + b.Id, b.Title + " (Giá " + r.Price.ToString("N0") + "đ, kho " + r.Stock + ")", _clock.Now);
                     }
                     else
                     {
@@ -200,6 +201,7 @@ namespace BookStore.Application.Features.Admin
                         if (r.IsHidden) b.Hide(); else b.Show();
                         b.Touch(_clock.Now);
                         uow.Books.Update(b);
+                        AuditLogUseCases.Record(uow, _user.Username, "Cập nhật sách", "Sách #" + b.Id, b.Title + " (Giá " + r.Price.ToString("N0") + "đ, kho " + r.Stock + ")", _clock.Now);
                     }
                     return Result.Ok(b.Id);
                 });
@@ -245,6 +247,7 @@ namespace BookStore.Application.Features.Admin
                     if (b == null) continue;
                     if (uow.Books.IsOrdered(id)) { report.Skipped.Add("“" + b.Title + "” đã có trong đơn hàng (hãy ẩn thay vì xóa)"); continue; }
                     uow.Books.Delete(id);
+                    AuditLogUseCases.Record(uow, _user.Username, "Xóa sách", "Sách #" + id, b.Title, _clock.Now);
                     report.Done++;
                 }
                 return Result.Ok(report);

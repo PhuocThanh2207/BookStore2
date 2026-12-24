@@ -53,6 +53,7 @@
                             <button type="button" class="qty__btn" data-step="1" aria-label="Thêm 1">+</button>
                         </div>
                         <asp:Button ID="btnAdd" runat="server" Text="Thêm vào giỏ" CssClass="btn btn--cta btn--lg" OnClick="btnAdd_Click" />
+                        <asp:Button ID="btnWishlist" runat="server" Text="♡ Yêu thích" CssClass="btn btn--secondary btn--lg" OnClick="btnWishlist_Click" CausesValidation="false" Visible="false" />
                     </asp:Panel>
                     <asp:Literal ID="litQtyError" runat="server" />
 
@@ -81,6 +82,11 @@
                         <span class="stars" style="--v:<%= rv.Stars %>" aria-label="<%= rv.Stars %> trên 5 sao"></span>
                         <blockquote><%: rv.Content %></blockquote>
                         <figcaption class="muted"><%: rv.Username %> · <%= rv.CreatedAt.ToString("dd/MM/yyyy") %></figcaption>
+                        <% if (!string.IsNullOrEmpty(rv.AdminReply)) { %>
+                            <div style="margin-top:8px;padding:8px 10px;border-left:3px solid var(--c-primary);background:var(--c-paper);font-size:var(--fs-sm)">
+                                <b>Phản hồi từ Nhà Sách SGK:</b> <%: rv.AdminReply %>
+                            </div>
+                        <% } %>
                     </figure>
                 <% } %>
             </div>

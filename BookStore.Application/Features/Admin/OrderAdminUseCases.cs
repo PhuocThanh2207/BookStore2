@@ -45,10 +45,11 @@ namespace BookStore.Application.Features.Admin
         private const string NotAdmin = "Chỉ quản trị viên mới được làm việc này.";
         private readonly ICurrentUser _user;
         private readonly OrderEmails _emails;
+        private readonly IClock _clock;
 
-        public OrderAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user, OrderEmails emails) : base(uowFactory)
+        public OrderAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user, OrderEmails emails, IClock clock) : base(uowFactory)
         {
-            _user = user; _emails = emails;
+            _user = user; _emails = emails; _clock = clock;
         }
 
         /// <summary>Tab loc: "" tat ca, "0".."5" tung trang thai.</summary>
@@ -88,7 +89,7 @@ namespace BookStore.Application.Features.Admin
             });
         }
 
-        /// <summary>Chuyen don sang buoc ke tiep, roi email cho khach.</summary>
+        /// <summary>Chuyen don sang buoc ke tiep, ghi nhat ky, roi email cho khach.</summary>
         public Result<string> Advance(long orderId)
         {
             if (!_user.HasMenu(AdminMenuCodes.Orders)) return Result.Fail<string>(NotAdmin);
@@ -98,14 +99,16 @@ namespace BookStore.Application.Features.Admin
                 if (o == null) return Result.NotFound<string>("Không tìm thấy đơn hàng.");
                 o.MoveNext();
                 uow.Orders.Update(o);
-                return Result.Ok(OrderTexts.Status(o.Status));
+                string statusText = OrderTexts.Status(o.Status);
+                AuditLogUseCases.Record(uow, _user.Username, "Chuyển trạng thái đơn", "Đơn #" + o.Id, "→ " + statusText, _clock.Now);
+                return Result.Ok(statusText);
             });
             if (r.IsSuccess && _emails != null) _emails.StatusChanged(orderId);
             return r;
         }
 
-        /// <summary>Cua hang huy don (chua giao xong): hoan kho neu don dang giu hang, email cho khach.</summary>
-        public Result<string> Cancel(long orderId)
+        /// <summary>Cua hang huy don (chua giao xong): hoan kho neu don dang giu hang, luu ly do, ghi nhat ky, email cho khach.</summary>
+        public Result<string> Cancel(long orderId, string reason = null)
         {
             if (!_user.HasMenu(AdminMenuCodes.Orders)) return Result.Fail<string>(NotAdmin);
             var r = RunWithRetry(uow =>
@@ -113,7 +116,7 @@ namespace BookStore.Application.Features.Admin
                 var o = uow.Orders.Get(orderId);
                 if (o == null) return Result.NotFound<string>("Không tìm thấy đơn hàng.");
                 bool paidOnline = o.PaymentStatus == PaymentStatus.Paid && o.PaymentMethod == PaymentMethod.VnPay;
-                foreach (var line in o.Cancel())
+                foreach (var line in o.Cancel(reason))
                 {
                     var b = uow.Books.Get(line.BookId);
                     if (b == null) continue;
@@ -121,6 +124,8 @@ namespace BookStore.Application.Features.Admin
                     uow.Books.Update(b);
                 }
                 uow.Orders.Update(o);
+                AuditLogUseCases.Record(uow, _user.Username, "Hủy đơn hàng", "Đơn #" + o.Id,
+                    string.IsNullOrWhiteSpace(o.CancelReason) ? "Cửa hàng hủy đơn" : "Lý do: " + o.CancelReason, _clock.Now);
                 return Result.Ok(paidOnline
                     ? "Đã hủy đơn #" + o.Id + ". Đơn đã thanh toán qua VNPay: nhớ hoàn tiền cho khách."
                     : "Đã hủy đơn #" + o.Id + " và trả sách lại kho.");

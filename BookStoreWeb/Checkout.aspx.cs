@@ -48,6 +48,12 @@ public partial class CheckoutPage : ShopperPage
             litMsg.Text = "<div class=\"alert alert--danger form-alert\" role=\"alert\">" + Server.HtmlEncode(result.Error) + "</div>";
             return;
         }
+        if (chkSaveAddr.Checked)
+        {
+            var me = CompositionRoot.Accounts.GetProfile(CurrentUser.Username);
+            if (me != null)
+                CompositionRoot.Accounts.UpdateProfile(CurrentUser.Username, me.FullName, me.Email, txtPhone.Text, txtAddress.Text);
+        }
         string next = ResolveUrl("~/OrderDetail.aspx?id=" + result.Value + "&new=1");
         if (rbVnPay.Checked)
         {

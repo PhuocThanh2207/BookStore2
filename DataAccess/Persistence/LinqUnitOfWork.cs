@@ -23,6 +23,8 @@ namespace DataAccess.Persistence
         private IReportRepository _reports;
         private IChatRepository _chats;
         private IAdminMenuRepository _adminMenus;
+        private IWishlistRepository _wishlists;
+        private IAuditLogRepository _auditLogs;
 
         public LinqUnitOfWork(string connectionString)
         {
@@ -40,6 +42,8 @@ namespace DataAccess.Persistence
         public IReportRepository Reports => _reports ?? (_reports = new LinqReportRepository(_db));
         public IChatRepository Chats => _chats ?? (_chats = new LinqChatRepository(_db));
         public IAdminMenuRepository AdminMenus => _adminMenus ?? (_adminMenus = new LinqAdminMenuRepository(_db));
+        public IWishlistRepository Wishlists => _wishlists ?? (_wishlists = new LinqWishlistRepository(_db));
+        public IAuditLogRepository AuditLogs => _auditLogs ?? (_auditLogs = new LinqAuditLogRepository(_db));
 
         public void Commit()
         {

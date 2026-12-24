@@ -10,6 +10,7 @@
         <div class="field"><label class="field__label" for="dFrom">Từ ngày</label><input id="dFrom" type="date" class="input" /></div>
         <div class="field"><label class="field__label" for="dTo">Đến ngày</label><input id="dTo" type="date" class="input" /></div>
         <button type="button" class="btn btn--primary" id="dApply">Xem</button>
+        <button type="button" class="btn btn--secondary" id="dExport" onclick="exportDashCsv()">⬇ Xuất Excel (CSV)</button>
         <div class="dash-quick" role="group" aria-label="Chọn nhanh">
             <button type="button" class="btn btn--ghost btn--sm" data-days="7">7 ngày</button>
             <button type="button" class="btn btn--ghost btn--sm" data-days="30">30 ngày</button>
@@ -173,5 +174,11 @@
     from.value = p.get('from') || ''; to.value = p.get('to') || '';
     load();
 })();
+function exportDashCsv() {
+    var f = document.getElementById('dFrom').value;
+    var t = document.getElementById('dTo').value;
+    var q = '?export=csv' + (f ? '&from=' + encodeURIComponent(f) : '') + (t ? '&to=' + encodeURIComponent(t) : '');
+    window.location.href = '<%= ResolveUrl("~/admin/Dashboard.aspx") %>' + q;
+}
 </script>
 </asp:Content>

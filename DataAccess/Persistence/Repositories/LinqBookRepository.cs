@@ -18,9 +18,10 @@ namespace DataAccess.Persistence.Repositories
             _db = db;
         }
 
-        /// <summary>Sach dang ban: khong bi an va lop chua bi an.</summary>
+        /// <summary>Sach dang ban: khong bi an, lop chua bi an va cap hoc cha chua bi an.</summary>
         private IQueryable<PageItem> OnSale =>
-            _db.PageItems.Where(p => !p.Hide && !p.Menu.Hide);
+            _db.PageItems.Where(p => !p.Hide && !p.Menu.Hide
+                                  && !_db.Menus.Any(parent => parent.ID_MN == p.Menu.Parent && parent.Hide));
 
         public Book Get(long id)
         {
@@ -58,6 +59,7 @@ namespace DataAccess.Persistence.Repositories
             }
             if (query.MinPrice.HasValue) { var min = query.MinPrice.Value; rows = rows.Where(p => p.Price >= min); }
             if (query.MaxPrice.HasValue) { var max = query.MaxPrice.Value; rows = rows.Where(p => p.Price <= max); }
+            if (query.InStockOnly) { rows = rows.Where(p => p.Stock > 0); }
 
             if (!string.IsNullOrWhiteSpace(query.Keyword))
             {

@@ -59,7 +59,7 @@ public partial class AdminOrderDetailPage : AdminPage
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        var r = CompositionRoot.OrderAdmin.Cancel(_id);
+        var r = CompositionRoot.OrderAdmin.Cancel(_id, hfCancelReason.Value);
         Bind();
         Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
     }
