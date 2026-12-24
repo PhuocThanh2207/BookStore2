@@ -90,12 +90,16 @@ public static class CompositionRoot
             ? new VnPayGateway(tmn, secret, cfg["VnPay:Url"] ?? "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html")
             : new VnPayGateway("DEMOSGK1", NewDemoSecret(),
                                System.Web.HttpRuntime.AppDomainAppVirtualPath.TrimEnd('/') + "/VnPaySimulator.aspx");
-        Payments = new PaymentUseCases(uow, _vnPay, new SessionCurrentUser(), Clock, links, OrderEmails);
+        // ----- SePay: co token thi tu xac nhan tien chuyen khoan QR, khong thi cua hang bam tay -----
+        string sepay = cfg["SePay:Token"];
+        IBankTransactionFeed bank = string.IsNullOrWhiteSpace(sepay)
+            ? null : new SePayTransactionFeed(cfg["SePay:Url"], sepay, cfg["Bank:AccountNo"]);
+        Payments = new PaymentUseCases(uow, _vnPay, new SessionCurrentUser(), Clock, links, OrderEmails, bank, log);
 
         CategoryAdmin = new CategoryAdminUseCases(uow, new SessionCurrentUser());
         BookAdmin = new BookAdminUseCases(uow, new SessionCurrentUser(),
                                           new FileImageStorage(HostingEnvironment.MapPath("~/uploads/iconpages")), Clock);
-        OrderAdmin = new OrderAdminUseCases(uow, new SessionCurrentUser(), OrderEmails);
+        OrderAdmin = new OrderAdminUseCases(uow, new SessionCurrentUser(), OrderEmails, Clock);
         AccountAdmin = new AccountAdminUseCases(uow, new SessionCurrentUser(), Clock);
         Reviews = new ReviewUseCases(uow, new SessionCurrentUser(), Clock);
         Reports = new ReportUseCases(uow, new SessionCurrentUser(), Clock);

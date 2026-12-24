@@ -10,6 +10,7 @@ public partial class AdminOrdersPage : AdminPage
     protected void Page_Load(object sender, EventArgs e)
     {
         if (IsPostBack) return;
+        CompositionRoot.Payments.SyncTransfers();
         string loc = Request.QueryString["tt"] ?? "", q = Request.QueryString["q"] ?? "";
         txtKey.Text = q;
         var data = CompositionRoot.OrderAdmin.List(loc, q, Html.IntParam(Request, "page", 1), PageSize);

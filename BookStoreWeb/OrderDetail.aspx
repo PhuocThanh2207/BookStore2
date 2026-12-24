@@ -21,7 +21,7 @@
             </div>
             <div class="order-head__actions">
                 <a class="btn btn--secondary btn--sm" href="<%= Html.Query("~/Invoice.aspx", "id", O.Id) %>" target="_blank" rel="noopener">Xem / in hóa đơn</a>
-                <asp:Button ID="btnPay" runat="server" CssClass="btn btn--cta btn--sm" Text="Thanh toán qua VNPay" OnClick="btnPay_Click" CausesValidation="false" />
+                <asp:Button ID="btnPay" runat="server" CssClass="btn btn--cta btn--sm" Text="Thanh toán chuyển khoản (QR)" OnClick="btnPay_Click" CausesValidation="false" />
                 <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
                     OnClientClick="return confirm('Hủy đơn hàng này? Sách sẽ được trả lại kho.');" />
             </div>

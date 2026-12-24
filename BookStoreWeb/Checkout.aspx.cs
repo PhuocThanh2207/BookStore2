@@ -7,8 +7,12 @@ public partial class CheckoutPage : ShopperPage
 {
     protected CartDto Data;
 
+    /// <summary>Da khai bao tai khoan ngan hang (Bank:*) hoac khoa VNPay that.</summary>
+    protected bool OnlineReady { get { return BankTransfer.IsConfigured || CompositionRoot.RealVnPay; } }
+
     protected void Page_Load(object sender, EventArgs e)
     {
+        rbOnline.Enabled = OnlineReady;
         var cart = CompositionRoot.Cart.GetCart();
         Data = cart.IsSuccess ? cart.Value : new CartDto();
 
@@ -40,7 +44,7 @@ public partial class CheckoutPage : ShopperPage
             Phone = txtPhone.Text,
             Address = txtAddress.Text,
             Note = txtNote.Text,
-            PaymentMethod = rbVnPay.Checked ? PaymentMethod.VnPay : PaymentMethod.Cod
+            PaymentMethod = rbOnline.Checked ? PaymentMethod.VnPay : PaymentMethod.Cod
         });
 
         if (!result.IsSuccess)
@@ -49,13 +53,7 @@ public partial class CheckoutPage : ShopperPage
             return;
         }
         string next = ResolveUrl("~/OrderDetail.aspx?id=" + result.Value + "&new=1");
-        if (rbVnPay.Checked)
-        {
-            // R9: chuyen sang cong VNPay; loi tao link thi ve trang don (con nut "Thanh toan VNPay" de thu lai)
-            var pay = CompositionRoot.Payments.StartVnPay(result.Value, PaymentHelper.ClientIp(Request));
-            if (pay.IsSuccess) next = pay.Value;
-            else Flash.Set(pay.Error);
-        }
+        if (rbOnline.Checked) next = ResolveUrl("~/TransferPay.aspx?id=" + result.Value);   // R9: hien ma QR chuyen khoan
         Response.Redirect(next, false);
         Context.ApplicationInstance.CompleteRequest();
     }

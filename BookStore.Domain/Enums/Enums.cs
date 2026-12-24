@@ -22,7 +22,7 @@ namespace BookStore.Domain.Enums
     public enum PaymentMethod : byte
     {
         Cod = 0,
-        VnPay = 1
+        VnPay = 1        // thanh toan truc tuyen: chuyen khoan ma QR (mac dinh) hoac cong VNPay
     }
 
     /// <summary>Cot Orders.PaymentStatus</summary>

@@ -118,6 +118,25 @@ namespace BookStore.Application.Abstractions.Services
         PaymentCallback ParseCallback(System.Collections.Generic.IDictionary<string, string> query);
     }
 
+    /// <summary>1 giao dich TIEN VAO tai khoan ngan hang cua cua hang.</summary>
+    public class BankTransaction
+    {
+        public string Id { get; set; }
+        public decimal Amount { get; set; }          // VND
+        public string Content { get; set; }
+        public string BankCode { get; set; }
+        public DateTime Time { get; set; }
+    }
+
+    /// <summary>
+    /// PORT: doc giao dich moi cua tai khoan ngan hang. Hien thuc: DataAccess.Services.SePayTransactionFeed.
+    /// Loi mang / sai token thi nem Exception.
+    /// </summary>
+    public interface IBankTransactionFeed
+    {
+        System.Collections.Generic.IReadOnlyList<BankTransaction> RecentIncoming();
+    }
+
     /// <summary>File anh nguoi dung tai len (chua kiem tra).</summary>
     public class ImageUpload
     {

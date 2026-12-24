@@ -140,7 +140,7 @@ namespace BookStore.Domain.Entities
         {
             DomainException.When(IsCancelled || IsDelivered, "Đơn đã kết thúc, không chuyển trạng thái được nữa.");
             DomainException.When(PaymentMethod == PaymentMethod.VnPay && PaymentStatus != PaymentStatus.Paid,
-                "Đơn VNPay chưa thanh toán xong nên chưa xử lý được. Chờ khách thanh toán hoặc hủy đơn.");
+                "Đơn thanh toán trực tuyến chưa thanh toán xong nên chưa xử lý được. Chờ khách thanh toán hoặc hủy đơn.");
             Status = (OrderStatus)((byte)Status + 1);
             if (IsDelivered && PaymentMethod == PaymentMethod.Cod) PaymentStatus = PaymentStatus.Paid;
         }
@@ -170,7 +170,15 @@ namespace BookStore.Domain.Entities
             return _lines;
         }
 
-        /// <summary>VNPay bao thanh cong (so tien da duoc kiem truoc).</summary>
+        /// <summary>
+        /// Lan truoc that bai nen kho da duoc tra lai: truoc khi MarkPaid() phai TRU KHO LAI cac dong cua don.
+        /// </summary>
+        public bool MustRetakeStock => PaymentMethod == PaymentMethod.VnPay && !IsCancelled && PaymentStatus == PaymentStatus.Failed;
+
+        /// <summary>Don da huy nhung tien online da ve: cua hang phai hoan tien cho khach.</summary>
+        public bool NeedsRefund => PaymentMethod == PaymentMethod.VnPay && IsCancelled && PaymentStatus == PaymentStatus.Paid;
+
+        /// <summary>Da nhan tien online (so tien da duoc kiem truoc). Don da huy van ghi nhan de hoan tien (NeedsRefund).</summary>
         public void MarkPaid()
         {
             DomainException.When(PaymentMethod != PaymentMethod.VnPay, "Đơn này không thanh toán online.");

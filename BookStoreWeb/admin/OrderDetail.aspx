@@ -17,6 +17,7 @@
                 <p class="muted" style="margin:var(--sp-2) 0 0">Đặt lúc <%= O.CreatedAt.ToString("HH:mm, dd/MM/yyyy") %> · tài khoản @<%: O.Username %></p>
             </div>
             <div class="form-actions">
+                <asp:Button ID="btnPaid" runat="server" CssClass="btn btn--cta" Text="✓ Đã nhận tiền chuyển khoản" OnClick="btnPaid_Click" CausesValidation="false" />
                 <asp:Button ID="btnNext" runat="server" CssClass="btn btn--primary" OnClick="btnNext_Click" CausesValidation="false" />
                 <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger" Text="Hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
                     OnClientClick="return confirm('Hủy đơn này? Sách được trả lại kho và khách nhận email thông báo.');" />

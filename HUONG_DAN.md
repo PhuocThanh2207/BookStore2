@@ -109,6 +109,15 @@ Chưa có `Secrets.config` → web **không gửi thật** mà lưu mỗi email 
 - **Email đơn hàng:** gửi sau khi đơn đã lưu (`OrderEmails.OrderPlaced`). Gửi lỗi thì đơn vẫn thành công, lỗi ghi vào `App_Data/Logs/yyyy-MM-dd.log`. `OrderEmails.StatusChanged` để dùng ở trang quản trị (ngày 9).
 - Link trong email lấy theo địa chỉ web đang chạy; khi đưa lên mạng có thể đặt `Site:Url` trong `Secrets.config`.
 
+## Thanh toán trực tuyến bằng mã QR
+
+- Điền `Bank:Code`, `Bank:Name`, `Bank:AccountNo`, `Bank:AccountName` trong `Web.config` (hoặc `Secrets.config`). Để trống thì trang đặt hàng khóa lựa chọn này.
+- Khách chọn "Thanh toán trực tuyến" → `TransferPay.aspx?id=` hiện mã VietQR có sẵn số tiền và nội dung `DH<mã đơn>`. Ảnh QR lấy từ `img.vietqr.io` nên máy khách cần có mạng; không tải được thì vẫn chuyển khoản theo thông tin chữ.
+- **Tự xác nhận bằng SePay:** điền `SePay:Token` trong `Secrets.config` rồi chạy lại web. Trang QR (5 giây/lần) và trang đơn của quản trị sẽ đọc giao dịch mới; đúng nội dung `DH<mã đơn>`, đúng số tiền, chuyển sau lúc đặt đơn thì đơn tự thành "Đã thanh toán". Sai số tiền hoặc thiếu nội dung thì cửa hàng xác nhận tay.
+- Chưa có token SePay, chuyển khoản không tự báo về web: cửa hàng kiểm tra tài khoản rồi bấm **Đã nhận tiền chuyển khoản** ở `admin/OrderDetail.aspx`. Đơn thành "Đã thanh toán", ghi 1 dòng `Payments` (`CK-<mã đơn>`), khách nhận email và trang QR tự hiện "Bạn đã thanh toán thành công".
+- Đơn chuyển khoản dùng chung `PaymentMethod = 1` với VNPay nên không phải sửa CSDL. Khi có khóa VNPay thật, trang QR hiện thêm nút "Trả bằng thẻ qua VNPay".
+- Tiền VNPay về sau khi đơn đã hủy: đơn vẫn hủy, ghi nhận tiền và nhắc cửa hàng hoàn tiền.
+
 ## Thanh toán VNPay (ngày 7)
 
 **Chưa có khóa sandbox** (mặc định): chọn "Thanh toán online qua VNPay" ở trang đặt hàng sẽ chuyển sang `VnPaySimulator.aspx`, một **cổng giả lập** có ghi rõ "GIẢ LẬP – KHÔNG PHẢI VNPAY", chỉ chạy trên máy. Trang này kiểm chữ ký của link, cho chọn *Thành công / Hủy (24) / Không đủ số dư (51)* rồi trả kết quả về `PaymentReturn.aspx`, ký bằng HMAC-SHA512 giống hệt VNPay (khóa thử tạo ngẫu nhiên mỗi lần chạy web).
