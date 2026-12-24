@@ -85,7 +85,7 @@ old = Client(); old.jar.set_cookie(http.cookiejar.Cookie(0, "ASP.NET_SessionId",
 check("Ma phien cu khong dung duoc -> 401", old.api("GET", "orders/mine")[0], 401)
 check("GET orders/mine", k.api("GET", "orders/mine")[0], 200)
 check("GET orders/1 cua nguoi khac -> 404", k.api("GET", "orders/1")[0], 404)
-check("POST orders/1/cancel cua nguoi khac -> 404", k.api("POST", "orders/1/cancel")[0], 404)
+check("POST orders/1/cancel cua nguoi khac -> 404", k.api("POST", "orders/1/cancel", {"reason": "Dat nham"})[0], 404)
 check("POST admin/orders/1/next la khach -> 403", k.api("POST", "admin/orders/1/next")[0], 403)
 check("POST orders gio trong -> 400", k.api("POST", "orders", {"recipientName": "A", "phone": "0900000002", "address": "Cao Lanh"})[0], 400)
 k.api("POST", "cart/items", {"bookId": 12, "quantity": 1})
@@ -95,15 +95,16 @@ check("POST orders (COD)", s, 200)
 order_id = json.loads(body).get("orderId") if s == 200 else None
 if order_id:
     check("POST orders/{id}/review chua giao -> 400", k.api("POST", "orders/%d/review" % order_id, {"stars": 5})[0], 400)
-    check("POST orders/{id}/cancel", k.api("POST", "orders/%d/cancel" % order_id)[0], 200)
-    check("POST orders/{id}/cancel lan 2 -> 400", k.api("POST", "orders/%d/cancel" % order_id)[0], 400)
+    check("POST orders/{id}/cancel", k.api("POST", "orders/%d/cancel" % order_id, {"reason": "Dat nham"})[0], 200)
+    check("POST orders/{id}/cancel lan 2 -> 400", k.api("POST", "orders/%d/cancel" % order_id, {"reason": "Dat nham"})[0], 400)
 
 print("== Quan tri (admin) ==")
 a = Client(); a.login("admin", "123456")
 check("GET cart la quan tri -> 403", a.api("GET", "cart")[0], 403)
 check("POST admin/orders/99999/next -> 404", a.api("POST", "admin/orders/99999/next")[0], 404)
 if order_id:
-    check("POST admin/orders/{id}/next don da huy -> 400", a.api("POST", "admin/orders/%d/next" % order_id)[0], 400)
+    check("POST admin/orders/{id}/next don dang cho duyet huy -> 400", a.api("POST", "admin/orders/%d/next" % order_id)[0], 400)
+    a.api("POST", "admin/orders/%d/approve-cancel" % order_id)   # duyet huy de hoan kho (khong tinh la 1 phep thu)
 
 s, body = a.api("GET", "admin/dashboard?from=2026-10-15&to=2026-12-14")
 check("GET admin/dashboard (quan tri)", s, 200, "doanh thu " + str(json.loads(body)["kpis"]["revenueInRange"]) if s == 200 else "")
