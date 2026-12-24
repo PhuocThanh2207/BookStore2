@@ -232,12 +232,22 @@ namespace BookStore.Application.Features.Payments
                                              cb.ResponseCode, cb.PayDate, cb.RawData, _clock.Now));
                 if (order.IsCancelled)
                 {
-                    // Don da bi huy truoc khi callback VNPay ve: van ghi bang Payments de doi soat hoan tien, KHONG doi trang thai / kho
-                    outcome.Kind = PaymentOutcomeKind.Failed;
-                    outcome.OrderIsPaid = false;
-                    outcome.Message = cb.IsSuccess
-                        ? "Đơn #" + order.Id + " đã bị hủy trước khi thanh toán hoàn tất. Giao dịch đã được ghi nhận, vui lòng liên hệ cửa hàng để hoàn tiền."
-                        : "Đơn #" + order.Id + " đã bị hủy.";
+                    // Don da bi huy truoc khi callback VNPay ve: van ghi bang Payments; neu tien da ve thi bat NeedsRefund de cua hang hoan tien
+                    if (cb.IsSuccess)
+                    {
+                        order.MarkPaid();
+                        uow.Orders.Update(order);
+                        outcome.Kind = PaymentOutcomeKind.Paid;
+                        outcome.OrderIsPaid = true;
+                        outcome.NeedsRefund = order.NeedsRefund;
+                        outcome.Message = "Đơn #" + order.Id + " đã bị hủy trước khi thanh toán hoàn tất. Giao dịch đã được ghi nhận, cửa hàng sẽ hoàn tiền cho bạn.";
+                    }
+                    else
+                    {
+                        outcome.Kind = PaymentOutcomeKind.Failed;
+                        outcome.OrderIsPaid = false;
+                        outcome.Message = "Đơn #" + order.Id + " đã bị hủy.";
+                    }
                     return Result.Ok(outcome);
                 }
                 if (cb.IsSuccess)

@@ -49,6 +49,7 @@ public partial class SiteMaster : System.Web.UI.MasterPage
         phCart.Visible = !IsAdminUser;
         phAdminLink.Visible = IsAdminUser;
         phOrdersLink.Visible = user != null && !IsAdminUser;
+        phTrackOrder.Visible = user != null && !IsAdminUser;
         if (!IsAdminUser) litCartCount.Text = CompositionRoot.Cart.Count().ToString();
 
         // Thong bao 1 lan (flash) do trang truoc de lai, vd. sau khi gop gio luc dang nhap

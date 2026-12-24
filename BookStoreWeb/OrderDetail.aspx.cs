@@ -27,14 +27,13 @@ public partial class OrderDetailPage : ShopperPage
             return;
         }
         Title = "Đơn #" + O.Id + " – Nhà Sách SGK";
-        btnCancel.Visible = O.CanCancel;
+        phCancelBtn.Visible = O.CanCancel;
+        phCancelModal.Visible = O.CanCancel;
         phReview.Visible = O.CanReview;
         btnPay.Visible = O.CanPayOnline;
         if (O.CanPayOnline && O.PaymentStatus == 2 && ok == null && error == null)
             litMsg.Text = "<div class=\"alert alert--warning form-alert\" role=\"status\"><b>Thanh toán chưa thành công.</b> "
                         + "Sách đã được trả lại kho. Bạn bấm <b>Thanh toán chuyển khoản</b> để thử lại, hoặc hủy đơn.</div>";
-        if (O.CanPayOnline)
-            btnCancel.OnClientClick = "return confirm('Nếu đã chuyển khoản thì bạn ĐỪNG hủy, hãy chờ cửa hàng xác nhận. Vẫn hủy đơn này?');";
         if (O.NeedsRefund && ok == null && error == null)
             litMsg.Text = "<div class=\"alert alert--warning form-alert\" role=\"status\"><b>Đơn đã hủy nhưng cửa hàng đã nhận tiền.</b> "
                         + "Cửa hàng sẽ hoàn tiền cho bạn, bạn có thể nhắn nhân viên để được hỗ trợ nhanh hơn.</div>";
@@ -76,7 +75,13 @@ public partial class OrderDetailPage : ShopperPage
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        var result = CompositionRoot.Orders.CancelMyOrder(_id, hfCancelReason.Value);
+        string reason = (hfCancelReason.Value ?? "").Trim();
+        if (reason.Length == 0)
+        {
+            LoadOrder(null, "Vui lòng chọn lý do hủy đơn.");
+            return;
+        }
+        var result = CompositionRoot.Orders.CancelMyOrder(_id, reason);
         if (result.IsSuccess) LoadOrder("Đã hủy đơn #" + _id + " và gửi email xác nhận.", null);
         else LoadOrder(null, result.Error);
     }

@@ -206,20 +206,20 @@ a.book-card__title:focus-visible { outline: none; }
 
 /* ---------- 11. Thanh tren ---------- */
 .topbar { position: sticky; top: 0; z-index: var(--z-sticky); background: rgba(255, 255, 255, .96); border-bottom: var(--bw) solid var(--c-line); }
-.topbar__in { display: flex; align-items: center; gap: var(--sp-5); height: 68px; }
+.topbar__in { display: flex; align-items: center; gap: var(--sp-3); height: 68px; }
 .logo { flex: 0 0 auto; white-space: nowrap; display: inline-flex; align-items: center; gap: var(--sp-2); font-weight: var(--fw-black); font-size: var(--fs-lg); color: var(--c-ink); text-decoration: none !important; }
 .logo__mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: var(--r-md); background: var(--c-primary); box-shadow: inset 0 -3px 0 var(--c-leaf-800); }
 .logo b { color: var(--c-primary); }
-.search { flex: 1 1 auto; min-width: 0; max-width: 480px; margin: 0 auto; display: flex; align-items: center; gap: var(--sp-2); height: 44px; padding: 0 var(--sp-1) 0 var(--sp-4); border-radius: var(--r-sm); background: var(--c-sunken); border: var(--bw) solid var(--c-line); }
+.search { flex: 1 1 200px; min-width: 170px; max-width: 360px; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 4px 0 12px; border-radius: var(--r-sm); background: var(--c-sunken); border: var(--bw) solid var(--c-line); overflow: hidden; }
 .search:focus-within { border-color: var(--c-focus); box-shadow: var(--ring); background: var(--c-surface); }
-.search input[type=text], .search input[type=search] { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font: var(--fs-sm) var(--font-sans); color: var(--c-ink); }
-.search .btn { height: 36px; }
-.nav { display: flex; gap: var(--sp-1); }
-.nav a { padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); color: var(--c-ink-2); font-weight: var(--fw-semi); font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
+.search input[type=text], .search input[type=search] { flex: 1 1 auto; width: 0; min-width: 0; border: 0; outline: none; background: transparent; font: var(--fs-sm) var(--font-sans); color: var(--c-ink); }
+.search .btn { flex: 0 0 auto; height: 32px; padding: 0 12px; }
+.nav { display: flex; align-items: center; gap: 2px; flex: 0 0 auto; }
+.nav a { display: inline-flex; align-items: center; padding: var(--sp-2) 10px; border-radius: var(--r-sm); color: var(--c-ink-2); font-weight: var(--fw-semi); font-size: var(--fs-sm); text-decoration: none; white-space: nowrap; }
 .nav a:hover, .nav a.active { background: var(--c-primary-soft); color: var(--c-primary); }
 
 /* Menu cap hoc -> lop (tha xuong khi re chuot / dung phim Tab) */
-.nav__item { position: relative; }
+.nav__item { position: relative; display: inline-flex; align-items: center; }
 .nav__drop {
     position: absolute; left: 0; top: 100%; z-index: var(--z-dropdown); min-width: 180px; margin-top: 6px; padding: var(--sp-2);
     display: grid; gap: 2px; background: var(--c-surface); border: var(--bw) solid var(--c-line); border-radius: var(--r-lg); box-shadow: var(--sh-3);
@@ -227,8 +227,10 @@ a.book-card__title:focus-visible { outline: none; }
 }
 .nav__drop::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; }
 .nav__item:hover .nav__drop, .nav__item:focus-within .nav__drop { opacity: 1; visibility: visible; transform: none; }
-.nav__drop a { border-radius: var(--r-md); }
-.topbar__actions { display: flex; align-items: center; gap: var(--sp-2); flex: 0 0 auto; }
+.nav__drop a { display: block; border-radius: var(--r-md); }
+.topbar__actions { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+.topbar__actions .btn { white-space: nowrap; }
+.topbar__actions .btn--ghost { padding: 0 10px; }
 
 /* ---------- Khung trang ---------- */
 .section { padding: var(--sp-14) 0 0; }
@@ -292,7 +294,7 @@ a.book-card__title:focus-visible { outline: none; }
 @media (prefers-reduced-motion: reduce) {
     .owl *, .mascot__btn, .book3d__cover, .btn, .book-card { animation: none !important; transition: none !important; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
     .nav { display: none; }
     .topbar__in { gap: var(--sp-3); }
 }

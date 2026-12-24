@@ -22,11 +22,75 @@
             <div class="order-head__actions">
                 <a class="btn btn--secondary btn--sm" href="<%= Html.Query("~/Invoice.aspx", "id", O.Id) %>" target="_blank" rel="noopener">Xem / in hóa đơn</a>
                 <asp:Button ID="btnPay" runat="server" CssClass="btn btn--cta btn--sm" Text="Thanh toán chuyển khoản (QR)" OnClick="btnPay_Click" CausesValidation="false" />
-                <asp:HiddenField ID="hfCancelReason" runat="server" />
-                <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
-                    OnClientClick="var r = prompt('Lý do hủy đơn (không bắt buộc):', ''); if (r === null) return false; document.getElementById(this.id.replace('btnCancel','hfCancelReason')).value = r; return true;" />
+                <asp:PlaceHolder ID="phCancelBtn" runat="server">
+                    <button type="button" class="btn btn--danger btn--sm" onclick="openCancelModal()">Hủy đơn</button>
+                </asp:PlaceHolder>
             </div>
         </header>
+
+        <asp:PlaceHolder ID="phCancelModal" runat="server">
+            <div id="cancelModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.45);place-items:center;padding:16px">
+                <div class="card" style="width:min(94vw,460px);display:grid;gap:12px">
+                    <h2 style="margin:0;font-size:var(--fs-lg)">Chọn lý do hủy đơn #<%= O.Id %></h2>
+                    <% if (O.CanPayOnline) { %>
+                        <p class="alert alert--warning" style="margin:0;font-size:var(--fs-sm)">Nếu bạn đã chuyển khoản thì <b>đừng hủy</b>, hãy chờ cửa hàng xác nhận nhé.</p>
+                    <% } %>
+                    <p class="muted" style="margin:0;font-size:var(--fs-sm)">Vui lòng chọn 1 lý do bên dưới (bắt buộc):</p>
+                    <div id="cancelChoices" style="display:grid;gap:8px;font-size:var(--fs-sm)">
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="cancelOpt" value="Muốn thay đổi địa chỉ / số điện thoại nhận hàng" /> Muốn thay đổi địa chỉ / số điện thoại nhận hàng</label>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="cancelOpt" value="Muốn thay đổi sách hoặc số lượng trong đơn" /> Muốn thay đổi sách hoặc số lượng trong đơn</label>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="cancelOpt" value="Đặt nhầm lớp / nhầm bộ sách" /> Đặt nhầm lớp / nhầm bộ sách</label>
+                        <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="radio" name="cancelOpt" value="__other__" /> Lý do khác</label>
+                    </div>
+                    <input id="txtOtherReason" type="text" class="input" maxlength="250" placeholder="Nhập lý do khác…" style="display:none" />
+                    <p id="cancelErr" class="field__error" style="display:none;margin:0"></p>
+                    <asp:HiddenField ID="hfCancelReason" runat="server" />
+                    <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
+                        <button type="button" class="btn btn--secondary btn--sm" onclick="closeCancelModal()">Đóng</button>
+                        <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Xác nhận hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
+                            OnClientClick="return submitCancelModal();" />
+                    </div>
+                </div>
+            </div>
+            <script>
+                function openCancelModal() {
+                    var m = document.getElementById('cancelModal');
+                    if (m) m.style.display = 'grid';
+                }
+                function closeCancelModal() {
+                    var m = document.getElementById('cancelModal');
+                    if (m) m.style.display = 'none';
+                }
+                document.addEventListener('change', function (e) {
+                    if (e.target && e.target.name === 'cancelOpt') {
+                        var other = document.getElementById('txtOtherReason');
+                        if (other) other.style.display = e.target.value === '__other__' ? 'block' : 'none';
+                        var err = document.getElementById('cancelErr');
+                        if (err) err.style.display = 'none';
+                    }
+                });
+                function submitCancelModal() {
+                    var sel = document.querySelector('input[name="cancelOpt"]:checked');
+                    var err = document.getElementById('cancelErr');
+                    if (!sel) {
+                        err.textContent = 'Vui lòng chọn lý do hủy đơn.';
+                        err.style.display = 'block';
+                        return false;
+                    }
+                    var val = sel.value;
+                    if (val === '__other__') {
+                        val = (document.getElementById('txtOtherReason').value || '').trim();
+                        if (!val) {
+                            err.textContent = 'Vui lòng nhập cụ thể lý do hủy đơn.';
+                            err.style.display = 'block';
+                            return false;
+                        }
+                    }
+                    document.getElementById('<%= hfCancelReason.ClientID %>').value = val;
+                    return true;
+                }
+            </script>
+        </asp:PlaceHolder>
 
         <div class="card order-progress">
             <asp:Literal ID="litSteps" runat="server" />

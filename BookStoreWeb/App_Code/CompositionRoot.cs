@@ -99,7 +99,7 @@ public static class CompositionRoot
             ? null : new SePayTransactionFeed(cfg["SePay:Url"], sepay, cfg["Bank:AccountNo"]);
         Payments = new PaymentUseCases(uow, _vnPay, new SessionCurrentUser(), Clock, links, OrderEmails, bank, log);
 
-        CategoryAdmin = new CategoryAdminUseCases(uow, new SessionCurrentUser());
+        CategoryAdmin = new CategoryAdminUseCases(uow, new SessionCurrentUser(), Clock);
         BookAdmin = new BookAdminUseCases(uow, new SessionCurrentUser(),
                                           new FileImageStorage(HostingEnvironment.MapPath("~/uploads/iconpages")), Clock);
         OrderAdmin = new OrderAdminUseCases(uow, new SessionCurrentUser(), OrderEmails, Clock);

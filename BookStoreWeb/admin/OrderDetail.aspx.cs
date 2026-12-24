@@ -31,7 +31,8 @@ public partial class AdminOrderDetailPage : AdminPage
         btnNext.Visible = O.NextStatusName != null;
         btnNext.Enabled = O.CanAdvance;
         btnNext.Text = "→ Chuyển sang “" + O.NextStatusName + "”";
-        btnCancel.Visible = O.CanStoreCancel;
+        phCancelBtn.Visible = O.CanStoreCancel;
+        phCancelModal.Visible = O.CanStoreCancel;
         btnPaid.Visible = O.CanPayOnline;
         btnPaid.OnClientClick = "return confirm('Bạn đã thấy " + Format.Money(O.Total) + " với nội dung " + BankTransfer.Memo(O.Id) + " trong tài khoản ngân hàng?');";
         litWait.Text = O.NextStatusName != null && !O.CanAdvance
@@ -72,7 +73,14 @@ public partial class AdminOrderDetailPage : AdminPage
 
     protected void btnCancel_Click(object sender, EventArgs e)
     {
-        var r = CompositionRoot.OrderAdmin.Cancel(_id, hfCancelReason.Value);
+        string reason = (hfCancelReason.Value ?? "").Trim();
+        if (reason.Length == 0)
+        {
+            Bind();
+            Msg("danger", "Vui lòng chọn lý do hủy đơn.");
+            return;
+        }
+        var r = CompositionRoot.OrderAdmin.Cancel(_id, reason);
         Bind();
         Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
     }

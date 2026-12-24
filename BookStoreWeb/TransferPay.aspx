@@ -16,7 +16,8 @@
         <section class="card qr-pay">
             <% if (BankTransfer.IsConfigured) { %>
             <div class="qr-pay__code">
-                <img src="<%: BankTransfer.QrUrl(O.Id, O.Total) %>" width="280" height="280" referrerpolicy="no-referrer"
+                <img src="<%= ResolveUrl(Format.Asset("~/Layout/img/qr-thanh-toan.png")) %>" width="280" height="280"
+                     style="border:1px solid var(--c-line);border-radius:10px;background:#fff;padding:6px"
                      alt="Mã QR chuyển khoản <%: Format.Money(O.Total) %>, nội dung <%: BankTransfer.Memo(O.Id) %>"
                      onerror="this.hidden = true; document.getElementById('qrErr').hidden = false;" />
                 <p id="qrErr" class="alert alert--warning" hidden>Không tải được mã QR. Bạn chuyển khoản theo thông tin bên cạnh nhé.</p>
@@ -25,7 +26,7 @@
             <div class="qr-pay__info">
                 <h1>Đã đặt đơn #<%= O.Id %>. Mời bạn thanh toán</h1>
                 <% if (BankTransfer.IsConfigured) { %>
-                <p class="muted">Mở app ngân hàng, chọn quét mã QR. Số tiền và nội dung đã được điền sẵn.</p>
+                <p class="muted">Mở app ngân hàng, quét mã QR bên cạnh rồi nhập đúng số tiền và nội dung chuyển khoản bên dưới.</p>
                 <dl class="qr-pay__rows">
                     <dt>Ngân hàng</dt><dd><%: BankTransfer.BankName %></dd>
                     <dt>Số tài khoản</dt><dd><b><%: BankTransfer.AccountNo %></b> <button type="button" class="btn btn--ghost btn--sm" data-copy="<%: BankTransfer.AccountNo %>">Chép</button></dd>

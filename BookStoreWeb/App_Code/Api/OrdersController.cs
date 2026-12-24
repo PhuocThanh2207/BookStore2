@@ -21,6 +21,11 @@ public class ReviewBody
     public string Content { get; set; }
 }
 
+public class CancelOrderBody
+{
+    public string Reason { get; set; }
+}
+
 /// <summary>
 /// API don hang cua khach (muc 9 spec), can dang nhap:
 ///  POST orders                 - dat hang tu gio CSDL; VNPay thi tra them paymentUrl
@@ -67,9 +72,11 @@ public class OrdersController : ApiControllerBase
     }
 
     [HttpPost, Route("{id:long}/cancel")]
-    public IHttpActionResult Cancel(long id)
+    public IHttpActionResult Cancel(long id, [FromBody] CancelOrderBody body)
     {
-        return FromResult(CompositionRoot.Orders.CancelMyOrder(id));
+        string reason = body == null || body.Reason == null ? "" : body.Reason.Trim();
+        if (reason.Length == 0) return Error(HttpStatusCode.BadRequest, "Vui lòng chọn lý do hủy đơn.");
+        return FromResult(CompositionRoot.Orders.CancelMyOrder(id, reason));
     }
 
     [HttpPost, Route("{id:long}/review")]
@@ -96,9 +103,11 @@ public class AdminOrdersController : ApiControllerBase
     }
 
     [HttpPost, Route("{id:long}/cancel")]
-    public IHttpActionResult Cancel(long id)
+    public IHttpActionResult Cancel(long id, [FromBody] CancelOrderBody body)
     {
-        var r = CompositionRoot.OrderAdmin.Cancel(id);
+        string reason = body == null || body.Reason == null ? "" : body.Reason.Trim();
+        if (reason.Length == 0) return Error(HttpStatusCode.BadRequest, "Vui lòng chọn lý do hủy đơn.");
+        var r = CompositionRoot.OrderAdmin.Cancel(id, reason);
         return r.IsSuccess ? (IHttpActionResult)Ok(new { message = r.Value }) : FromResult(r);
     }
 }

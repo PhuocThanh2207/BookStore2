@@ -46,6 +46,9 @@
 
             <div class="topbar__actions">
                 <%-- Quan tri vien khong mua hang -> khong thay gio (R13) --%>
+                <asp:PlaceHolder ID="phTrackOrder" runat="server" Visible="false">
+                    <a class="btn btn--ghost btn--sm" href="<%= ResolveUrl("~/Orders.aspx") %>">Theo dõi đơn</a>
+                </asp:PlaceHolder>
                 <asp:PlaceHolder ID="phCart" runat="server">
                     <a class="btn btn--ghost btn--sm" href="<%= ResolveUrl("~/Cart.aspx") %>">Giỏ hàng <span class="badge-count" data-cart-count><asp:Literal ID="litCartCount" runat="server" Text="0" /></span></a>
                 </asp:PlaceHolder>

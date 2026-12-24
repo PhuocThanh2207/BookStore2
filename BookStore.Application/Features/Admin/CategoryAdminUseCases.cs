@@ -42,10 +42,12 @@ namespace BookStore.Application.Features.Admin
     {
         private const string NotAdmin = "Chỉ quản trị viên mới được làm việc này.";
         private readonly ICurrentUser _user;
+        private readonly IClock _clock;
 
-        public CategoryAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user) : base(uowFactory)
+        public CategoryAdminUseCases(IUnitOfWorkFactory uowFactory, ICurrentUser user, IClock clock = null) : base(uowFactory)
         {
             _user = user;
+            _clock = clock;
         }
 
         /// <summary>Cac danh muc con cua parentId (0 = cac cap hoc), kem so sach / so lop.</summary>
@@ -94,10 +96,12 @@ namespace BookStore.Application.Features.Admin
                 }
 
                 Category c;
+                var now = _clock != null ? _clock.Now : System.DateTime.Now;
                 if (r.Id == 0)
                 {
                     c = new Category(uow.Categories.NextId(), r.ParentId, r.Position, r.Name, r.IsHidden);
                     uow.Categories.Add(c);
+                    AuditLogUseCases.Record(uow, _user.Username, "Thêm danh mục", "Danh mục #" + c.Id, c.Name, now);
                 }
                 else
                 {
@@ -109,6 +113,7 @@ namespace BookStore.Application.Features.Admin
                     c.MoveTo(r.Position);
                     if (r.IsHidden) c.Hide(); else c.Show();
                     uow.Categories.Update(c);
+                    AuditLogUseCases.Record(uow, _user.Username, "Cập nhật danh mục", "Danh mục #" + c.Id, c.Name + (c.IsHidden ? " (Ẩn)" : " (Hiện)"), now);
                 }
                 return Result.Ok(c.Id);
             });
@@ -139,6 +144,7 @@ namespace BookStore.Application.Features.Admin
                     uow.Categories.Delete(c.Id);
                     deleted.Add(c.Id);
                     report.Done++;
+                    AuditLogUseCases.Record(uow, _user.Username, "Xóa danh mục", "Danh mục #" + c.Id, c.Name, _clock != null ? _clock.Now : System.DateTime.Now);
                 }
                 return Result.Ok(report);
             });

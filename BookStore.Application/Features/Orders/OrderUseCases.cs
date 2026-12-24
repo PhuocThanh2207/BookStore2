@@ -243,7 +243,11 @@ namespace BookStore.Application.Features.Orders
                 dto.NeedsRefund = order.NeedsRefund;
                 var review = uow.Reviews.GetByOrder(order.Id);
                 if (review != null)
-                    dto.Review = new ReviewDto { Stars = review.Rating.Stars, Content = review.Content, Username = review.Username, CreatedAt = review.CreatedAt };
+                    dto.Review = new ReviewDto
+                    {
+                        Id = review.Id, Stars = review.Rating.Stars, Content = review.Content, Username = review.Username,
+                        CreatedAt = review.CreatedAt, IsHidden = review.IsHidden, AdminReply = review.AdminReply, RepliedAt = review.RepliedAt
+                    };
                 dto.CanReview = review == null && order.IsDelivered && order.Username == Account.NormalizeUsername(_user.Username);
                 dto.Lines = order.Lines.Select(l =>
                 {

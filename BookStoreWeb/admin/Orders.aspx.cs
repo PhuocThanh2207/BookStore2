@@ -57,7 +57,7 @@ public partial class AdminOrdersPage : AdminPage
               .Append(Csv(o.Phone)).Append(',')
               .Append(o.TotalQuantity).Append(',')
               .Append(o.Total.ToString("0")).Append(',')
-              .Append(o.IsOnline ? "VNPay" : "COD").Append(',')
+              .Append(Csv(o.IsOnline ? "Chuyển khoản (QR)" : "COD")).Append(',')
               .Append(Csv(o.PaymentStatusName)).Append(',')
               .AppendLine(Csv(o.StatusName));
         }

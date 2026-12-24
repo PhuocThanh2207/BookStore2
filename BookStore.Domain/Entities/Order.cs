@@ -187,7 +187,6 @@ namespace BookStore.Domain.Entities
         public void MarkPaid()
         {
             DomainException.When(PaymentMethod != PaymentMethod.VnPay, "Đơn này không thanh toán online.");
-            DomainException.When(IsCancelled, "Đơn hàng đã bị hủy, không thể đánh dấu đã thanh toán.");
             PaymentStatus = PaymentStatus.Paid;
         }
 

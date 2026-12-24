@@ -222,7 +222,7 @@ namespace BookStore.Application.Features.Admin
                         if (r.IsHidden) b.Hide(); else b.Show();
                         b.Touch(_clock.Now);
                         uow.Books.Update(b);
-                        AuditLogUseCases.Record(uow, _user.Username, "Cập nhật sách", "Sách #" + b.Id, b.Title + " (Giá " + r.Price.ToString("N0") + "đ, kho " + r.Stock + ")", _clock.Now);
+                        AuditLogUseCases.Record(uow, _user.Username, "Cập nhật sách", "Sách #" + b.Id, b.Title + " (Giá " + r.Price.ToString("N0") + "đ, kho " + stock + ")", _clock.Now);
                     }
                     return Result.Ok(b.Id);
                 });
