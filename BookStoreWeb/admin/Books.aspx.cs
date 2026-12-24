@@ -28,10 +28,10 @@ public partial class AdminBooksPage : AdminPage
     private void FillCategories()
     {
         ddlCat.Items.Add(new ListItem("Tất cả", "0"));
-        foreach (var level in CompositionRoot.CategoryAdmin.List(0))
+        foreach (var level in CompositionRoot.BookAdmin.Categories(0))
         {
             ddlCat.Items.Add(new ListItem(level.Name + " (cả cấp)", level.Id.ToString()));
-            foreach (var g in CompositionRoot.CategoryAdmin.List(level.Id))
+            foreach (var g in CompositionRoot.BookAdmin.Categories(level.Id))
                 ddlCat.Items.Add(new ListItem("\u00A0\u00A0\u00A0" + level.Name + " › " + g.Name, g.Id.ToString()));
         }
     }

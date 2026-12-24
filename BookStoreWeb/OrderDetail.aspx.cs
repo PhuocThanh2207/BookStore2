@@ -32,7 +32,12 @@ public partial class OrderDetailPage : ShopperPage
         btnPay.Visible = O.CanPayOnline;
         if (O.CanPayOnline && O.PaymentStatus == 2 && ok == null && error == null)
             litMsg.Text = "<div class=\"alert alert--warning form-alert\" role=\"status\"><b>Thanh toán chưa thành công.</b> "
-                        + "Sách đã được trả lại kho. Bạn bấm <b>Thanh toán VNPay</b> để thử lại, hoặc hủy đơn.</div>";
+                        + "Sách đã được trả lại kho. Bạn bấm <b>Thanh toán chuyển khoản</b> để thử lại, hoặc hủy đơn.</div>";
+        if (O.CanPayOnline)
+            btnCancel.OnClientClick = "return confirm('Nếu đã chuyển khoản thì bạn ĐỪNG hủy, hãy chờ cửa hàng xác nhận. Vẫn hủy đơn này?');";
+        if (O.NeedsRefund && ok == null && error == null)
+            litMsg.Text = "<div class=\"alert alert--warning form-alert\" role=\"status\"><b>Đơn đã hủy nhưng cửa hàng đã nhận tiền.</b> "
+                        + "Cửa hàng sẽ hoàn tiền cho bạn, bạn có thể nhắn nhân viên để được hỗ trợ nhanh hơn.</div>";
         rptLines.DataSource = O.Lines;
         rptLines.DataBind();
         litSteps.Text = Steps(O.Status);
@@ -54,9 +59,9 @@ public partial class OrderDetailPage : ShopperPage
 
     protected void btnPay_Click(object sender, EventArgs e)
     {
-        var pay = CompositionRoot.Payments.StartVnPay(_id, PaymentHelper.ClientIp(Request));
+        var pay = CompositionRoot.Payments.StartTransfer(_id);
         if (!pay.IsSuccess) { LoadOrder(null, pay.Error); return; }
-        Response.Redirect(pay.Value, false);
+        Response.Redirect("~/TransferPay.aspx?id=" + _id, false);
         Context.ApplicationInstance.CompleteRequest();
     }
 

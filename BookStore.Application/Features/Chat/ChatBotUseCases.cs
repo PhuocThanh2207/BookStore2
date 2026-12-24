@@ -92,7 +92,7 @@ namespace BookStore.Application.Features.Chat
                 if (Has(q, "giao hang", "ship", "van chuyen", "bao lau", "may ngay", "phi giao"))
                     return new BotReply { Text = "Cửa hàng giao tận nhà trong 2 – 3 ngày, miễn phí giao hàng. Đơn được xác nhận qua điện thoại trước khi giao." };
                 if (Has(q, "thanh toan", "tra tien", "vnpay", "cod", "chuyen khoan", "the atm", "visa"))
-                    return new BotReply { Text = "Bạn chọn trả tiền khi nhận hàng (COD) hoặc thanh toán online qua VNPay (thẻ ATM, Visa/Master, QR ngân hàng) ở bước đặt hàng." };
+                    return new BotReply { Text = "Bạn chọn trả tiền khi nhận hàng (COD) hoặc chuyển khoản bằng mã QR ở bước đặt hàng." };
                 if (Has(q, "doi tra", "doi sach", "tra hang", "hoan tien", "loi sach", "rach"))
                     return new BotReply { Text = "Sách bị lỗi in hoặc rách khi nhận, bạn nhắn nhân viên kèm mã đơn để được đổi mới nhé.", SuggestStaff = true };
                 if (Has(q, "dia chi", "lien he", "so dien thoai", "hotline", "o dau", "cua hang"))

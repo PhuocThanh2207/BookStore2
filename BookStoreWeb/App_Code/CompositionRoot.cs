@@ -93,7 +93,11 @@ public static class CompositionRoot
             ? new VnPayGateway(tmn, secret, cfg["VnPay:Url"] ?? "https://sandbox.vnpayment.vn/paymentv2/vpcpay.html")
             : new VnPayGateway("DEMOSGK1", NewDemoSecret(),
                                System.Web.HttpRuntime.AppDomainAppVirtualPath.TrimEnd('/') + "/VnPaySimulator.aspx");
-        Payments = new PaymentUseCases(uow, _vnPay, new SessionCurrentUser(), Clock, links, OrderEmails);
+        // ----- SePay: co token thi tu xac nhan tien chuyen khoan QR, khong thi cua hang bam tay -----
+        string sepay = cfg["SePay:Token"];
+        IBankTransactionFeed bank = string.IsNullOrWhiteSpace(sepay)
+            ? null : new SePayTransactionFeed(cfg["SePay:Url"], sepay, cfg["Bank:AccountNo"]);
+        Payments = new PaymentUseCases(uow, _vnPay, new SessionCurrentUser(), Clock, links, OrderEmails, bank, log);
 
         CategoryAdmin = new CategoryAdminUseCases(uow, new SessionCurrentUser());
         BookAdmin = new BookAdminUseCases(uow, new SessionCurrentUser(),

@@ -70,6 +70,9 @@ namespace BookStore.Application.Features.Orders
         public bool CanAdvance { get; set; }
         public bool CanStoreCancel { get; set; }
 
+        /// <summary>Don da huy nhung khach da tra tien online: phai hoan tien.</summary>
+        public bool NeedsRefund { get; set; }
+
         public ReviewDto Review { get; set; }
 
         /// <summary>Khach: don giao thanh cong, chua danh gia.</summary>
@@ -105,7 +108,7 @@ namespace BookStore.Application.Features.Orders
         public static string Status(OrderStatus s) => StatusNames[(int)s];
 
         public static string Method(PaymentMethod m) =>
-            m == PaymentMethod.VnPay ? "Thanh toán qua VNPay" : "Trả tiền khi nhận hàng (COD)";
+            m == PaymentMethod.VnPay ? "Thanh toán trực tuyến (chuyển khoản)" : "Trả tiền khi nhận hàng (COD)";
 
         public static string Payment(PaymentStatus p, PaymentMethod m)
         {
@@ -237,6 +240,7 @@ namespace BookStore.Application.Features.Orders
                 dto.NextStatusName = next.HasValue ? OrderTexts.Status(next.Value) : null;
                 dto.CanAdvance = next.HasValue && !(order.PaymentMethod == PaymentMethod.VnPay && order.PaymentStatus != PaymentStatus.Paid);
                 dto.CanStoreCancel = order.CanStoreCancel;
+                dto.NeedsRefund = order.NeedsRefund;
                 var review = uow.Reviews.GetByOrder(order.Id);
                 if (review != null)
                     dto.Review = new ReviewDto { Stars = review.Rating.Stars, Content = review.Content, Username = review.Username, CreatedAt = review.CreatedAt };

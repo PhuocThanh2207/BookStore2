@@ -10,6 +10,12 @@ public partial class PaymentReturnPage : BasePage
     {
         var o = CompositionRoot.Payments.HandleCallback(PaymentHelper.QueryOf(Request));
         OrderId = o.OrderId;
+        if (o.NeedsRefund)
+        {
+            Set("fail", "!", "Đã nhận tiền nhưng đơn đã hủy", "Đơn #" + o.OrderId + " đã hủy hoặc hết hàng. Cửa hàng sẽ hoàn tiền cho bạn.");
+            Title = Heading + " – Nhà Sách SGK";
+            return;
+        }
         switch (o.Kind)
         {
             case PaymentOutcomeKind.Paid:

@@ -73,6 +73,12 @@ namespace BookStore.Application.Features.Admin
         public string Publisher { get; set; }
         public decimal Price { get; set; }
         public int Stock { get; set; }
+
+        /// <summary>
+        /// Ton kho luc mo form. Khi luu chi cong / tru phan chenh lech (Stock - OriginalStock) vao kho hien tai,
+        /// nen don dat trong luc dang sua khong bi ghi de. Bo trong = dat thang bang Stock.
+        /// </summary>
+        public int? OriginalStock { get; set; }
         public bool IsHidden { get; set; }
 
         /// <summary>Anh bia moi (null = giu anh cu).</summary>
@@ -140,6 +146,18 @@ namespace BookStore.Application.Features.Admin
             });
         }
 
+        /// <summary>
+        /// Danh muc cho o chon lop cua trang sach (0 = cac cap hoc). Chi can quyen "Sach", khong can quyen "Danh muc".
+        /// </summary>
+        public List<CategoryRowDto> Categories(long parentId)
+        {
+            if (!_user.HasMenu(AdminMenuCodes.Books)) return new List<CategoryRowDto>();
+            return Query(uow => uow.Categories.GetAll().Where(c => c.ParentId == parentId)
+                .OrderBy(c => c.Position).ThenBy(c => c.Id)
+                .Select(c => new CategoryRowDto { Id = c.Id, ParentId = c.ParentId, Name = c.Name, Position = c.Position, IsHidden = c.IsHidden })
+                .ToList());
+        }
+
         public BookEditDto Get(long id)
         {
             if (!_user.HasMenu(AdminMenuCodes.Books)) return null;
@@ -196,7 +214,10 @@ namespace BookStore.Application.Features.Admin
                         if (b == null) return Result.Fail<long>("Không tìm thấy sách.");
                         b.UpdateDetails(r.CategoryId, r.Title, summary, r.ContentHtml, author, publisher);
                         b.ChangePrice(new Money(r.Price));
-                        b.SetStock(r.Stock);
+                        int stock = r.OriginalStock.HasValue ? b.Stock + (r.Stock - r.OriginalStock.Value) : r.Stock;
+                        if (stock < 0)
+                            return Result.Fail<long>("Vừa có khách mua nên kho chỉ còn " + b.Stock + " cuốn. Bạn mở lại trang để xem số mới nhé.");
+                        b.SetStock(stock);
                         if (newImage != null) b.ChangeImage(newImage);
                         if (r.IsHidden) b.Hide(); else b.Show();
                         b.Touch(_clock.Now);

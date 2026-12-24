@@ -13,6 +13,7 @@ public partial class AdminOrderDetailPage : AdminPage
     {
         long.TryParse(Request.QueryString["id"], out _id);
         litId.Text = _id.ToString();
+        if (!IsPostBack) CompositionRoot.Payments.SyncTransfers();   // khach da dong trang QR: van cap nhat duoc
         Bind();
     }
 
@@ -31,8 +32,13 @@ public partial class AdminOrderDetailPage : AdminPage
         btnNext.Enabled = O.CanAdvance;
         btnNext.Text = "→ Chuyển sang “" + O.NextStatusName + "”";
         btnCancel.Visible = O.CanStoreCancel;
+        btnPaid.Visible = O.CanPayOnline;
+        btnPaid.OnClientClick = "return confirm('Bạn đã thấy " + Format.Money(O.Total) + " với nội dung " + BankTransfer.Memo(O.Id) + " trong tài khoản ngân hàng?');";
         litWait.Text = O.NextStatusName != null && !O.CanAdvance
-            ? "<div class=\"alert alert--warning\">Đơn thanh toán VNPay <b>chưa thanh toán xong</b> nên chưa xử lý được. Chờ khách thanh toán hoặc hủy đơn.</div>"
+            ? "<div class=\"alert alert--warning\">Đơn thanh toán trực tuyến <b>chưa nhận được tiền</b> nên chưa xử lý được. Kiểm tra tài khoản ngân hàng: "
+              + Format.Money(O.Total) + ", nội dung <b>" + BankTransfer.Memo(O.Id) + "</b>. Thấy tiền thì bấm “Đã nhận tiền chuyển khoản”.</div>"
+            : O.NeedsRefund
+            ? "<div class=\"alert alert--danger\"><b>Cần hoàn tiền:</b> đơn đã hủy nhưng khách đã thanh toán trực tuyến " + Format.Money(O.Total) + ".</div>"
             : "";
         rptLines.DataSource = O.Lines;
         rptLines.DataBind();
@@ -55,6 +61,13 @@ public partial class AdminOrderDetailPage : AdminPage
         Bind();
         if (r.IsSuccess) Msg("success", "Đơn #" + _id + " đã chuyển sang “" + r.Value + "”. Khách đã được gửi email.");
         else Msg("danger", r.Error);
+    }
+
+    protected void btnPaid_Click(object sender, EventArgs e)
+    {
+        var r = CompositionRoot.OrderAdmin.ConfirmTransfer(_id);
+        Bind();
+        Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
     }
 
     protected void btnCancel_Click(object sender, EventArgs e)

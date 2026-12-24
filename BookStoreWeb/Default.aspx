@@ -10,7 +10,7 @@
         <div class="container hero__in">
             <div>
                 <h1>Đủ bộ sách giáo khoa cho lớp của con</h1>
-                <p class="hero__lead">Chọn lớp 1 đến 12, cửa hàng gom đủ sách các môn và giao tận nhà trong Đồng Tháp. Trả tiền khi nhận sách hoặc qua VNPay.</p>
+                <p class="hero__lead">Chọn lớp 1 đến 12, cửa hàng gom đủ sách các môn và giao tận nhà trong Đồng Tháp. Trả tiền khi nhận sách hoặc chuyển khoản bằng mã QR.</p>
                 <div class="hero__cta">
                     <a class="btn btn--cta btn--lg" href="#bo-sach">Chọn bộ sách theo lớp</a>
                     <a class="btn btn--secondary btn--lg" href="#sach-moi">Truyện tranh và sách giải bài tập</a>
@@ -31,7 +31,7 @@
         <dl class="facts">
             <div><dt><asp:Literal ID="litBookTotal" runat="server" /> đầu sách</dt><dd>Sách giáo khoa lớp 1 đến 12 và sách tham khảo</dd></div>
             <div><dt>Giao trong 2 – 3 ngày</dt><dd>Miễn phí giao hàng khắp Đồng Tháp</dd></div>
-            <div><dt>Trả tiền khi nhận sách</dt><dd>Hoặc thanh toán trước qua VNPay</dd></div>
+            <div><dt>Trả tiền khi nhận sách</dt><dd>Hoặc chuyển khoản trước bằng mã QR</dd></div>
             <div><dt>Hỏi Cú Bông</dt><dd>Nhân viên trả lời từ 7h30 đến 21h</dd></div>
         </dl>
     </div>

@@ -61,9 +61,10 @@
                         <span><b>Trả tiền khi nhận hàng (COD)</b><br /><span class="muted">Kiểm tra sách rồi mới trả tiền cho người giao.</span></span>
                     </label>
                     <label class="pay-option">
-                        <asp:RadioButton ID="rbVnPay" runat="server" GroupName="pay" />
-                        <span><b>Thanh toán online qua mã QR ngân hàng / VNPay</b> <span class="chip chip--new">VietQR</span><br />
-                            <span class="muted">Quét mã QR chuyển khoản tự điền đúng số tiền &amp; mã đơn, hoặc thẻ ATM / Visa / Master.</span></span>
+                        <asp:RadioButton ID="rbOnline" runat="server" GroupName="pay" />
+                        <span><b>Thanh toán trực tuyến (chuyển khoản mã QR)</b> <span class="chip chip--new">VietQR</span><br />
+                            <span class="muted"><%= OnlineReady ? "Đặt hàng xong sẽ hiện mã QR. Quét bằng app ngân hàng, số tiền và nội dung được điền sẵn."
+                                : "Cửa hàng chưa khai báo tài khoản nhận tiền nên tạm thời chưa dùng được." %></span></span>
                     </label>
                 </div>
             </section>

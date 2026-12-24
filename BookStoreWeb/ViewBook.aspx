@@ -59,7 +59,7 @@
 
                     <ul class="detail__perks">
                         <li>Giao tận nhà trong 2 – 3 ngày</li>
-                        <li>Trả tiền khi nhận hàng hoặc qua VNPay</li>
+                        <li>Trả tiền khi nhận hàng hoặc chuyển khoản mã QR</li>
                     </ul>
                 </div>
 

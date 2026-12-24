@@ -101,3 +101,13 @@
 .star-input__list label { padding: var(--sp-2) var(--sp-3); border: var(--bw) solid var(--c-line); border-radius: var(--r-pill); cursor: pointer; font-weight: var(--fw-semi); color: var(--c-ink-2); }
 .star-input__list input:checked + label { background: var(--c-sun-100); border-color: var(--c-sun-400); color: var(--c-sun-700); }
 .star-input__list input:focus-visible + label { box-shadow: var(--ring); }
+
+/* ---------- Trang ma QR chuyen khoan (TransferPay.aspx) ---------- */
+.qr-pay { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-6); align-items: start; max-width: 860px; margin: 0 auto; }
+.qr-pay__code { width: 280px; }
+.qr-pay__code img { display: block; width: 100%; height: auto; border-radius: var(--r-md); }
+.qr-pay h1 { font-size: var(--fs-2xl); }
+.qr-pay__rows { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); align-items: center; margin: var(--sp-4) 0; }
+.qr-pay__rows dd { margin: 0; overflow-wrap: anywhere; }
+.qr-pay__actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-4); }
+@media (max-width: 720px) { .qr-pay { grid-template-columns: minmax(0, 1fr); } .qr-pay__code { margin: 0 auto; } }

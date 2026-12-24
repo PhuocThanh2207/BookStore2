@@ -107,6 +107,36 @@ namespace BookStore.Application.Features.Admin
             return r;
         }
 
+        /// <summary>
+        /// Cua hang doi chieu tai khoan ngan hang, thay tien chuyen khoan cua don roi moi bam: ghi Payments, don "Da thanh toan".
+        /// Bam 2 lan: lan sau bao "da duoc thanh toan" (StartPayment).
+        /// </summary>
+        public Result<string> ConfirmTransfer(long orderId)
+        {
+            if (!_user.HasMenu(AdminMenuCodes.Orders)) return Result.Fail<string>(NotAdmin);
+            var r = RunWithRetry(uow =>
+            {
+                var o = uow.Orders.Get(orderId);
+                if (o == null) return Result.NotFound<string>("Không tìm thấy đơn hàng.");
+                foreach (var line in o.StartPayment())       // lan VNPay truoc that bai da tra kho: tru lai
+                {
+                    var b = uow.Books.Get(line.BookId);
+                    if (b == null) return Result.Fail<string>("Có sách trong đơn không còn bán. Hãy hủy đơn và hoàn tiền cho khách.");
+                    b.TakeStock(line.Quantity);
+                    uow.Books.Update(b);
+                }
+                o.MarkPaid();
+                uow.Payments.Add(new Payment(uow.Payments.NextId(), o.Id, o.Total.Amount, "CK-" + o.Id, null, "00",
+                                             _clock.Now, "Chuyen khoan, xac nhan boi " + _user.Username, _clock.Now));
+                uow.Orders.Update(o);
+                AuditLogUseCases.Record(uow, _user.Username, "Xác nhận chuyển khoản", "Đơn #" + o.Id,
+                    "Số tiền " + o.Total.Amount.ToString("N0") + "đ", _clock.Now);
+                return Result.Ok("Đã xác nhận nhận tiền cho đơn #" + o.Id + ". Khách đã được gửi email.");
+            });
+            if (r.IsSuccess && _emails != null) _emails.OrderPlaced(orderId);
+            return r;
+        }
+
         /// <summary>Cua hang huy don (chua giao xong): hoan kho neu don dang giu hang, luu ly do, ghi nhat ky, email cho khach.</summary>
         public Result<string> Cancel(long orderId, string reason = null)
         {
@@ -127,7 +157,7 @@ namespace BookStore.Application.Features.Admin
                 AuditLogUseCases.Record(uow, _user.Username, "Hủy đơn hàng", "Đơn #" + o.Id,
                     string.IsNullOrWhiteSpace(o.CancelReason) ? "Cửa hàng hủy đơn" : "Lý do: " + o.CancelReason, _clock.Now);
                 return Result.Ok(paidOnline
-                    ? "Đã hủy đơn #" + o.Id + ". Đơn đã thanh toán qua VNPay: nhớ hoàn tiền cho khách."
+                    ? "Đã hủy đơn #" + o.Id + ". Đơn đã thanh toán trực tuyến: nhớ hoàn tiền cho khách."
                     : "Đã hủy đơn #" + o.Id + " và trả sách lại kho.");
             });
             if (r.IsSuccess && _emails != null) _emails.StatusChanged(orderId);

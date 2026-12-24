@@ -19,8 +19,8 @@ public partial class AdminBookEditPage : AdminPage
         if (IsPostBack) { LoadCover(); return; }
 
         ddlCat.Items.Add(new ListItem("— Chọn lớp —", "0"));
-        foreach (var level in CompositionRoot.CategoryAdmin.List(0))
-            foreach (var g in CompositionRoot.CategoryAdmin.List(level.Id))
+        foreach (var level in CompositionRoot.BookAdmin.Categories(0))
+            foreach (var g in CompositionRoot.BookAdmin.Categories(level.Id))
                 ddlCat.Items.Add(new ListItem(level.Name + " › " + g.Name, g.Id.ToString()));
 
         if (_id == 0)
@@ -47,6 +47,7 @@ public partial class AdminBookEditPage : AdminPage
         txtPublisher.Text = b.Publisher;
         txtPrice.Text = b.Price.ToString("0");
         txtStock.Text = b.Stock.ToString();
+        ViewState["KhoLucMo"] = b.Stock;     // de luu chi cong / tru phan chenh lech
         txtSummary.Text = b.Summary;
         txtContent.Text = HtmlSanitizer.Clean(b.ContentHtml);
         chkHidden.Checked = b.IsHidden;
@@ -88,6 +89,7 @@ public partial class AdminBookEditPage : AdminPage
             Publisher = txtPublisher.Text,
             Price = price,
             Stock = stock,
+            OriginalStock = ViewState["KhoLucMo"] as int?,
             IsHidden = chkHidden.Checked,
             NewImage = upload
         });

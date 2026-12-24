@@ -30,7 +30,7 @@
                             <td><b><%#: Eval("RecipientName") %></b><br /><span class="muted"><%#: Eval("Phone") %> · @<%#: Eval("Username") %></span></td>
                             <td class="num"><%# Eval("TotalQuantity") %></td>
                             <td class="num"><b><%#: Format.Money(Eval("Total")) %></b></td>
-                            <td><%# (bool)Eval("IsOnline") ? "VNPay" : "COD" %><br />
+                            <td><%# (bool)Eval("IsOnline") ? "Chuyển khoản" : "COD" %><br />
                                 <span class="pill <%# (int)Eval("PaymentStatus") == 1 ? "pill--on" : (int)Eval("PaymentStatus") == 2 ? "pill--bad" : "pill--off" %>"><%#: Eval("PaymentStatusName") %></span></td>
                             <td><span class="chip status--<%# Eval("Status") %>"><%#: Eval("StatusName") %></span></td>
                             <td><div class="row-actions"><a href="<%# ResolveUrl("~/admin/OrderDetail.aspx?id=" + Eval("Id")) %>">Xử lý →</a></div></td>
