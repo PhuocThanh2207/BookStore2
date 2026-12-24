@@ -13,6 +13,7 @@
         <div class="card order-admin-head">
             <div>
                 <span class="chip status--<%= O.Status %>"><%: O.StatusName %></span>
+                <% if (O.IsCancelRequested) { %><span class="pill pill--bad">⚠ Khách yêu cầu hủy</span><% } %>
                 <span class="pill <%= O.PaymentStatus == 1 ? "pill--on" : O.PaymentStatus == 2 ? "pill--bad" : "pill--off" %>"><%: O.PaymentMethodName %> · <%: O.PaymentStatusName %></span>
                 <p class="muted" style="margin:var(--sp-2) 0 0">Đặt lúc <%= O.CreatedAt.ToString("HH:mm, dd/MM/yyyy") %> · tài khoản @<%: O.Username %></p>
             </div>
@@ -70,6 +71,22 @@
                     return true;
                 }
             </script>
+        </asp:PlaceHolder>
+        <asp:PlaceHolder ID="phCancelRequest" runat="server" Visible="false">
+            <div class="alert alert--warning" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+                <div>
+                    <b>⚠ Khách hàng yêu cầu hủy đơn #<%= O.Id %></b><br />
+                    Lý do khách chọn: <b><%: O.CancelReason %></b>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                    <asp:Button ID="btnApproveCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="✓ Xác nhận hủy đơn"
+                        OnClick="btnApproveCancel_Click" CausesValidation="false"
+                        OnClientClick="return confirm('Xác nhận HỦY đơn hàng này và hoàn lại tồn kho cho khách?');" />
+                    <asp:Button ID="btnRejectCancel" runat="server" CssClass="btn btn--secondary btn--sm" Text="✕ Từ chối hủy (giữ đơn)"
+                        OnClick="btnRejectCancel_Click" CausesValidation="false"
+                        OnClientClick="return confirm('Từ chối yêu cầu hủy và giữ lại đơn hàng để tiếp tục xử lý?');" />
+                </div>
+            </div>
         </asp:PlaceHolder>
         <asp:Literal ID="litWait" runat="server" />
 

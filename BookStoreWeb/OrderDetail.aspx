@@ -16,17 +16,26 @@
 
         <header class="order-head">
             <div>
-                <h1>Đơn #<%= O.Id %> <span class="chip status--<%= O.Status %>"><%: O.StatusName %></span></h1>
+                <h1>Đơn #<%= O.Id %> <span class="chip status--<%= O.Status %>"><%: O.StatusName %></span><% if (O.IsCancelRequested) { %> <span class="pill pill--bad" style="font-size:var(--fs-xs);vertical-align:middle">Chờ duyệt hủy</span><% } %></h1>
                 <p class="muted">Đặt lúc <%= O.CreatedAt.ToString("HH:mm, dd/MM/yyyy") %> · <%: O.PaymentMethodName %> · <%: O.PaymentStatusName %></p>
             </div>
             <div class="order-head__actions">
                 <a class="btn btn--secondary btn--sm" href="<%= Html.Query("~/Invoice.aspx", "id", O.Id) %>" target="_blank" rel="noopener">Xem / in hóa đơn</a>
                 <asp:Button ID="btnPay" runat="server" CssClass="btn btn--cta btn--sm" Text="Thanh toán chuyển khoản (QR)" OnClick="btnPay_Click" CausesValidation="false" />
                 <asp:PlaceHolder ID="phCancelBtn" runat="server">
-                    <button type="button" class="btn btn--danger btn--sm" onclick="openCancelModal()">Hủy đơn</button>
+                    <button type="button" class="btn btn--danger btn--sm" onclick="openCancelModal()">Yêu cầu hủy đơn</button>
                 </asp:PlaceHolder>
+                <asp:Button ID="btnWithdrawCancel" runat="server" Visible="false" CssClass="btn btn--secondary btn--sm" Text="Rút lại yêu cầu hủy"
+                    OnClick="btnWithdrawCancel_Click" CausesValidation="false"
+                    OnClientClick="return confirm('Bạn muốn rút lại yêu cầu hủy và tiếp tục giữ đơn hàng này?');" />
             </div>
         </header>
+
+        <% if (O.IsCancelRequested) { %>
+            <div class="alert alert--warning form-alert" role="status">
+                <b>Đang chờ cửa hàng xác nhận hủy đơn.</b> Lý do bạn đã chọn: <i><%: O.CancelReason %></i>. Đơn hàng sẽ chính thức hủy sau khi quản trị viên xác nhận.
+            </div>
+        <% } %>
 
         <asp:PlaceHolder ID="phCancelModal" runat="server">
             <div id="cancelModal" style="display:none;position:fixed;inset:0;z-index:1000;background:rgba(15,23,42,.45);place-items:center;padding:16px">
@@ -47,7 +56,7 @@
                     <asp:HiddenField ID="hfCancelReason" runat="server" />
                     <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:4px">
                         <button type="button" class="btn btn--secondary btn--sm" onclick="closeCancelModal()">Đóng</button>
-                        <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Xác nhận hủy đơn" OnClick="btnCancel_Click" CausesValidation="false"
+                        <asp:Button ID="btnCancel" runat="server" CssClass="btn btn--danger btn--sm" Text="Gửi yêu cầu hủy" OnClick="btnCancel_Click" CausesValidation="false"
                             OnClientClick="return submitCancelModal();" />
                     </div>
                 </div>

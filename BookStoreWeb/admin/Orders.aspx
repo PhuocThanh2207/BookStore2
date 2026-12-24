@@ -32,7 +32,7 @@
                             <td class="num"><b><%#: Format.Money(Eval("Total")) %></b></td>
                             <td><%# (bool)Eval("IsOnline") ? "Chuyển khoản" : "COD" %><br />
                                 <span class="pill <%# (int)Eval("PaymentStatus") == 1 ? "pill--on" : (int)Eval("PaymentStatus") == 2 ? "pill--bad" : "pill--off" %>"><%#: Eval("PaymentStatusName") %></span></td>
-                            <td><span class="chip status--<%# Eval("Status") %>"><%#: Eval("StatusName") %></span></td>
+                            <td><span class="chip status--<%# Eval("Status") %>"><%#: Eval("StatusName") %></span><%# (bool)Eval("IsCancelRequested") ? "<br /><span class=\"pill pill--bad\" style=\"margin-top:4px\">⚠ Khách yêu cầu hủy</span>" : "" %></td>
                             <td><div class="row-actions"><a href="<%# ResolveUrl("~/admin/OrderDetail.aspx?id=" + Eval("Id")) %>">Xử lý →</a></div></td>
                         </tr>
                     </ItemTemplate>

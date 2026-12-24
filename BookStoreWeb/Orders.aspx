@@ -22,6 +22,7 @@
                     <strong>Đơn #<%# Eval("Id") %></strong>
                     <span class="muted"><%# ((DateTime)Eval("CreatedAt")).ToString("HH:mm · dd/MM/yyyy") %></span>
                     <span class="chip status--<%# Eval("Status") %>"><%#: Eval("StatusName") %></span>
+                    <%# (bool)Eval("IsCancelRequested") ? "<span class=\"pill pill--bad\">Chờ duyệt hủy</span>" : "" %>
                 </div>
                 <div class="order-card__body">
                     <div class="order-card__covers"><%# Covers(Eval("Covers")) %></div>

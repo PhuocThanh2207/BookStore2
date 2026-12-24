@@ -29,8 +29,9 @@ public partial class OrderDetailPage : ShopperPage
         Title = "Đơn #" + O.Id + " – Nhà Sách SGK";
         phCancelBtn.Visible = O.CanCancel;
         phCancelModal.Visible = O.CanCancel;
+        btnWithdrawCancel.Visible = O.IsCancelRequested;
         phReview.Visible = O.CanReview;
-        btnPay.Visible = O.CanPayOnline;
+        btnPay.Visible = O.CanPayOnline && !O.IsCancelRequested;
         if (O.CanPayOnline && O.PaymentStatus == 2 && ok == null && error == null)
             litMsg.Text = "<div class=\"alert alert--warning form-alert\" role=\"status\"><b>Thanh toán chưa thành công.</b> "
                         + "Sách đã được trả lại kho. Bạn bấm <b>Thanh toán chuyển khoản</b> để thử lại, hoặc hủy đơn.</div>";
@@ -82,7 +83,14 @@ public partial class OrderDetailPage : ShopperPage
             return;
         }
         var result = CompositionRoot.Orders.CancelMyOrder(_id, reason);
-        if (result.IsSuccess) LoadOrder("Đã hủy đơn #" + _id + " và gửi email xác nhận.", null);
+        if (result.IsSuccess) LoadOrder("Đã gửi yêu cầu hủy đơn #" + _id + ". Vui lòng chờ quản trị viên xác nhận.", null);
+        else LoadOrder(null, result.Error);
+    }
+
+    protected void btnWithdrawCancel_Click(object sender, EventArgs e)
+    {
+        var result = CompositionRoot.Orders.WithdrawCancelRequest(_id);
+        if (result.IsSuccess) LoadOrder("Đã rút lại yêu cầu hủy đơn #" + _id + ". Đơn hàng sẽ tiếp tục được xử lý.", null);
         else LoadOrder(null, result.Error);
     }
 }

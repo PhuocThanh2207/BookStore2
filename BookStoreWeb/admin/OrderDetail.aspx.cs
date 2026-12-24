@@ -31,11 +31,14 @@ public partial class AdminOrderDetailPage : AdminPage
         btnNext.Visible = O.NextStatusName != null;
         btnNext.Enabled = O.CanAdvance;
         btnNext.Text = "→ Chuyển sang “" + O.NextStatusName + "”";
-        phCancelBtn.Visible = O.CanStoreCancel;
-        phCancelModal.Visible = O.CanStoreCancel;
+        phCancelRequest.Visible = O.IsCancelRequested;
+        phCancelBtn.Visible = O.CanStoreCancel && !O.IsCancelRequested;
+        phCancelModal.Visible = O.CanStoreCancel && !O.IsCancelRequested;
         btnPaid.Visible = O.CanPayOnline;
         btnPaid.OnClientClick = "return confirm('Bạn đã thấy " + Format.Money(O.Total) + " với nội dung " + BankTransfer.Memo(O.Id) + " trong tài khoản ngân hàng?');";
-        litWait.Text = O.NextStatusName != null && !O.CanAdvance
+        litWait.Text = O.IsCancelRequested
+            ? ""
+            : O.NextStatusName != null && !O.CanAdvance
             ? "<div class=\"alert alert--warning\">Đơn thanh toán trực tuyến <b>chưa nhận được tiền</b> nên chưa xử lý được. Kiểm tra tài khoản ngân hàng: "
               + Format.Money(O.Total) + ", nội dung <b>" + BankTransfer.Memo(O.Id) + "</b>. Thấy tiền thì bấm “Đã nhận tiền chuyển khoản”.</div>"
             : O.NeedsRefund
@@ -67,6 +70,20 @@ public partial class AdminOrderDetailPage : AdminPage
     protected void btnPaid_Click(object sender, EventArgs e)
     {
         var r = CompositionRoot.OrderAdmin.ConfirmTransfer(_id);
+        Bind();
+        Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
+    }
+
+    protected void btnApproveCancel_Click(object sender, EventArgs e)
+    {
+        var r = CompositionRoot.OrderAdmin.ApproveCancel(_id);
+        Bind();
+        Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
+    }
+
+    protected void btnRejectCancel_Click(object sender, EventArgs e)
+    {
+        var r = CompositionRoot.OrderAdmin.RejectCancel(_id);
         Bind();
         Msg(r.IsSuccess ? "success" : "danger", r.IsSuccess ? r.Value : r.Error);
     }

@@ -42,6 +42,8 @@ namespace BookStore.Application.Features.Orders
         public int TotalQuantity { get; set; }
         public int LineCount { get; set; }
         public bool CanCancel { get; set; }
+        /// <summary>Khach da gui yeu cau huy va dang cho quan tri vien xac nhan.</summary>
+        public bool IsCancelRequested { get; set; }
 
         /// <summary>Don VNPay chua tra tien (hoac lan truoc that bai) -> hien nut "Thanh toan VNPay".</summary>
         public bool CanPayOnline { get; set; }
@@ -238,7 +240,7 @@ namespace BookStore.Application.Features.Orders
                 }, order, uow, books);
                 var next = order.NextStatus;
                 dto.NextStatusName = next.HasValue ? OrderTexts.Status(next.Value) : null;
-                dto.CanAdvance = next.HasValue && !(order.PaymentMethod == PaymentMethod.VnPay && order.PaymentStatus != PaymentStatus.Paid);
+                dto.CanAdvance = next.HasValue && !order.IsCancelRequested && !(order.PaymentMethod == PaymentMethod.VnPay && order.PaymentStatus != PaymentStatus.Paid);
                 dto.CanStoreCancel = order.CanStoreCancel;
                 dto.NeedsRefund = order.NeedsRefund;
                 var review = uow.Reviews.GetByOrder(order.Id);
@@ -266,7 +268,7 @@ namespace BookStore.Application.Features.Orders
             });
         }
 
-        /// <summary>Khach tu huy don con "Cho xac nhan" (kem ly do), hoan kho va gui email xac nhan (R11).</summary>
+        /// <summary>Khach gui yeu cau huy don (kem ly do bat buoc), cho quan tri vien xac nhan truoc khi huy that su.</summary>
         public Result CancelMyOrder(long id, string reason = null)
         {
             if (!_user.IsAuthenticated) return Result.Fail("Bạn cần đăng nhập.");
@@ -276,17 +278,27 @@ namespace BookStore.Application.Features.Orders
                 if (order == null || order.Username != Account.NormalizeUsername(_user.Username))
                     return Result.NotFound<bool>("Không tìm thấy đơn hàng.");
 
-                foreach (var line in order.CancelByCustomer(reason))
-                {
-                    var book = uow.Books.Get(line.BookId);
-                    if (book == null) continue;
-                    book.ReturnStock(line.Quantity);
-                    uow.Books.Update(book);
-                }
+                order.RequestCancelByCustomer(reason);
                 uow.Orders.Update(order);
                 return Result.Ok(true);
             });
-            if (result.IsSuccess && _emails != null) _emails.StatusChanged(id);
+            return result.WithoutValue();
+        }
+
+        /// <summary>Khach rut lai yeu cau huy don truoc khi quan tri vien duyet.</summary>
+        public Result WithdrawCancelRequest(long id)
+        {
+            if (!_user.IsAuthenticated) return Result.Fail("Bạn cần đăng nhập.");
+            var result = RunWithRetry(uow =>
+            {
+                var order = uow.Orders.Get(id);
+                if (order == null || order.Username != Account.NormalizeUsername(_user.Username))
+                    return Result.NotFound<bool>("Không tìm thấy đơn hàng.");
+
+                order.RejectCancelRequest();
+                uow.Orders.Update(order);
+                return Result.Ok(true);
+            });
             return result.WithoutValue();
         }
 
@@ -314,6 +326,7 @@ namespace BookStore.Application.Features.Orders
             dto.TotalQuantity = o.TotalQuantity;
             dto.LineCount = o.Lines.Count;
             dto.CanCancel = o.CanCustomerCancel;
+            dto.IsCancelRequested = o.IsCancelRequested;
             dto.CanPayOnline = o.CanPayOnline;
             dto.IsOnlinePayment = o.PaymentMethod == PaymentMethod.VnPay;
             dto.Covers = o.Lines.Take(3).Select(l => BookOf(uow, books, l.BookId)).Where(b => b != null).Select(b => b.Image).ToList();

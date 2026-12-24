@@ -110,6 +110,20 @@ public class AdminOrdersController : ApiControllerBase
         var r = CompositionRoot.OrderAdmin.Cancel(id, reason);
         return r.IsSuccess ? (IHttpActionResult)Ok(new { message = r.Value }) : FromResult(r);
     }
+
+    [HttpPost, Route("{id:long}/approve-cancel")]
+    public IHttpActionResult ApproveCancel(long id)
+    {
+        var r = CompositionRoot.OrderAdmin.ApproveCancel(id);
+        return r.IsSuccess ? (IHttpActionResult)Ok(new { message = r.Value }) : FromResult(r);
+    }
+
+    [HttpPost, Route("{id:long}/reject-cancel")]
+    public IHttpActionResult RejectCancel(long id)
+    {
+        var r = CompositionRoot.OrderAdmin.RejectCancel(id);
+        return r.IsSuccess ? (IHttpActionResult)Ok(new { message = r.Value }) : FromResult(r);
+    }
 }
 
 

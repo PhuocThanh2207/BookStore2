@@ -56,10 +56,13 @@ namespace BookStore.Domain.Entities
         /// <summary>Buoc ke tiep (de trang quan tri hien dung 1 nut); null neu don da ket thuc.</summary>
         public OrderStatus? NextStatus => IsCancelled || IsDelivered ? (OrderStatus?)null : (OrderStatus)((byte)Status + 1);
 
+        /// <summary>Khach da gui yeu cau huy don va dang cho quan tri vien xac nhan.</summary>
+        public bool IsCancelRequested => !IsCancelled && !IsDelivered && !string.IsNullOrWhiteSpace(CancelReason);
+
         /// <summary>Cua hang duoc huy khi don chua giao thanh cong / chua huy.</summary>
         public bool CanStoreCancel => !IsCancelled && !IsDelivered;
-        /// <summary>Khach tu huy khi con "Cho xac nhan" va chua tra tien online (da tra thi lien he cua hang de hoan tien).</summary>
-        public bool CanCustomerCancel => Status == OrderStatus.Pending && PaymentStatus != PaymentStatus.Paid;
+        /// <summary>Khach gui yeu cau huy khi con "Cho xac nhan", chua tra tien online va chua gui yeu cau huy truoc do.</summary>
+        public bool CanCustomerCancel => Status == OrderStatus.Pending && PaymentStatus != PaymentStatus.Paid && !IsCancelRequested;
         public int TotalQuantity => _lines.Sum(l => l.Quantity.Value);
 
         /// <summary>Dung khi doc tu CSDL.</summary>
@@ -117,6 +120,26 @@ namespace BookStore.Domain.Entities
                              total, now, OrderStatus.Pending, method, PaymentStatus.Unpaid, lines);
         }
 
+        /// <summary>Khach gui yeu cau huy don (chua huy ngay, cho cua hang xac nhan; chua hoan kho).</summary>
+        public void RequestCancelByCustomer(string reason)
+        {
+            DomainException.When(IsCancelRequested, "Đơn này đã gửi yêu cầu hủy và đang chờ cửa hàng xác nhận.");
+            DomainException.When(PaymentStatus == PaymentStatus.Paid && Status == OrderStatus.Pending,
+                "Đơn đã thanh toán online nên không tự gửi hủy được. Bạn liên hệ cửa hàng để được hoàn tiền nhé.");
+            DomainException.When(!CanCustomerCancel, "Đơn đã được cửa hàng xác nhận nên không gửi yêu cầu hủy được. Bạn liên hệ cửa hàng nhé.");
+            reason = (reason ?? "").Trim();
+            DomainException.When(reason.Length == 0, "Vui lòng chọn lý do hủy đơn.");
+            DomainException.When(reason.Length > 300, "Lý do hủy đơn tối đa 300 ký tự.");
+            CancelReason = reason;
+        }
+
+        /// <summary>Tu choi / rut lai yeu cau huy don (don tiep tuc duoc xu ly binh thuong).</summary>
+        public void RejectCancelRequest()
+        {
+            DomainException.When(!IsCancelRequested, "Đơn này không có yêu cầu hủy đang chờ duyệt.");
+            CancelReason = null;
+        }
+
         /// <summary>Khach tu huy: chi khi con "Cho xac nhan". Tra ve cac dong can hoan kho.</summary>
         public IReadOnlyList<OrderLine> CancelByCustomer(string reason = null)
         {
@@ -144,6 +167,7 @@ namespace BookStore.Domain.Entities
         public void MoveNext()
         {
             DomainException.When(IsCancelled || IsDelivered, "Đơn đã kết thúc, không chuyển trạng thái được nữa.");
+            DomainException.When(IsCancelRequested, "Đơn đang có yêu cầu hủy từ khách hàng. Vui lòng duyệt hủy hoặc từ chối yêu cầu hủy trước khi xử lý tiếp.");
             DomainException.When(PaymentMethod == PaymentMethod.VnPay && PaymentStatus != PaymentStatus.Paid,
                 "Đơn thanh toán trực tuyến chưa thanh toán xong nên chưa xử lý được. Chờ khách thanh toán hoặc hủy đơn.");
             Status = (OrderStatus)((byte)Status + 1);

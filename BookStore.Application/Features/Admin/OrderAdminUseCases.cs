@@ -24,6 +24,7 @@ namespace BookStore.Application.Features.Admin
         public bool IsOnline { get; set; }
         public int PaymentStatus { get; set; }
         public string PaymentStatusName { get; set; }
+        public bool IsCancelRequested { get; set; }
     }
 
     public class AdminOrderListDto
@@ -79,7 +80,8 @@ namespace BookStore.Application.Features.Admin
                         Id = o.Id, CreatedAt = o.CreatedAt, Username = o.Username, RecipientName = o.RecipientName, Phone = o.Phone,
                         Total = o.Total.Amount, TotalQuantity = o.TotalQuantity, Status = (int)o.Status, StatusName = OrderTexts.Status(o.Status),
                         IsOnline = o.PaymentMethod == PaymentMethod.VnPay, PaymentStatus = (int)o.PaymentStatus,
-                        PaymentStatusName = OrderTexts.Payment(o.PaymentStatus, o.PaymentMethod)
+                        PaymentStatusName = OrderTexts.Payment(o.PaymentStatus, o.PaymentMethod),
+                        IsCancelRequested = o.IsCancelRequested
                     }).ToList(),
                     Total = result.Total, Page = req.Page, PageCount = pageCount, Filter = filter
                 };
@@ -135,6 +137,51 @@ namespace BookStore.Application.Features.Admin
             });
             if (r.IsSuccess && _emails != null) _emails.OrderPlaced(orderId);
             return r;
+        }
+
+        /// <summary>Quan tri vien duyet yeu cau huy don cua khach: huy don, hoan kho, ghi nhat ky va gui email.</summary>
+        public Result<string> ApproveCancel(long orderId)
+        {
+            if (!_user.HasMenu(AdminMenuCodes.Orders)) return Result.Fail<string>(NotAdmin);
+            var r = RunWithRetry(uow =>
+            {
+                var o = uow.Orders.Get(orderId);
+                if (o == null) return Result.NotFound<string>("Không tìm thấy đơn hàng.");
+                if (!o.IsCancelRequested) return Result.Fail<string>("Đơn này không có yêu cầu hủy đang chờ duyệt.");
+                bool paidOnline = o.PaymentStatus == PaymentStatus.Paid && o.PaymentMethod == PaymentMethod.VnPay;
+                foreach (var line in o.Cancel(o.CancelReason))
+                {
+                    var b = uow.Books.Get(line.BookId);
+                    if (b == null) continue;
+                    b.ReturnStock(line.Quantity);
+                    uow.Books.Update(b);
+                }
+                uow.Orders.Update(o);
+                AuditLogUseCases.Record(uow, _user.Username, "Duyệt yêu cầu hủy đơn", "Đơn #" + o.Id,
+                    "Lý do khách chọn: " + o.CancelReason, _clock.Now);
+                return Result.Ok(paidOnline
+                    ? "Đã xác nhận hủy đơn #" + o.Id + ". Đơn đã thanh toán trực tuyến: nhớ hoàn tiền cho khách."
+                    : "Đã xác nhận hủy đơn #" + o.Id + " và trả sách lại kho.");
+            });
+            if (r.IsSuccess && _emails != null) _emails.StatusChanged(orderId);
+            return r;
+        }
+
+        /// <summary>Quan tri vien tu choi yeu cau huy don cua khach (giu don de tiep tuc xu ly).</summary>
+        public Result<string> RejectCancel(long orderId)
+        {
+            if (!_user.HasMenu(AdminMenuCodes.Orders)) return Result.Fail<string>(NotAdmin);
+            return RunWithRetry(uow =>
+            {
+                var o = uow.Orders.Get(orderId);
+                if (o == null) return Result.NotFound<string>("Không tìm thấy đơn hàng.");
+                string prevReason = o.CancelReason;
+                o.RejectCancelRequest();
+                uow.Orders.Update(o);
+                AuditLogUseCases.Record(uow, _user.Username, "Từ chối yêu cầu hủy đơn", "Đơn #" + o.Id,
+                    "Giữ đơn (lý do khách gửi: " + prevReason + ")", _clock.Now);
+                return Result.Ok("Đã từ chối yêu cầu hủy đơn #" + o.Id + ". Bạn có thể tiếp tục xử lý đơn.");
+            });
         }
 
         /// <summary>Cua hang huy don (chua giao xong): hoan kho neu don dang giu hang, luu ly do, ghi nhat ky, email cho khach.</summary>
